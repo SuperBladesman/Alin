@@ -1,0 +1,41 @@
+# Alin
+
+**Shannon's ionic radii, checked against measured bond lengths.**
+
+Open it at **https://superbladesman.github.io/Alin/**
+
+Alin compares Shannon's 1976 effective ionic radii, the bond valence model and Gagné's measured bond lengths, ion by ion, and says where each one holds up. Short version: the radii Shannon marked as most reliable still match measured bond lengths to within 0.3%. Most of the error people see comes from adding 1.40 Å for oxygen, when the measurements imply about 1.37.
+
+On the page:
+
+- **A periodic table explorer.** Pick an element and an anion to see what is known about each of its ions: measured mean bond lengths, Shannon's radii with his flags, and the bond length a regular polyhedron would have by bond valence.
+- **Every published bond valence parameter set** for each cation–anion pair, with the one Eir uses marked.
+- **Calculators that say what they used:** tolerance factors and the octahedral factor, dopant size mismatch, and a bond valence sum for one site. Each shows the radii, flags and parameters behind its answer, and refuses a coordination number Shannon didn't list rather than borrowing a nearby one.
+- **Three short tours:** why Co³⁺ in oxides measures low spin, why Se⁴⁺ has no single radius, and how little the oxygen radius moves a tolerance factor.
+- **An audit of the reference data,** including four copies of Shannon's table that software commonly imports, and the errors it found and fixed in [Eir](https://github.com/SuperBladesman/Eir).
+
+Alin is a companion to Eir, which checks whole crystal structures. Alin is for one ion or one site at a time.
+
+## How it is built
+
+`index.html` is one self-contained page: the data are embedded, and the only other files it loads are the fonts in `fonts/`. Nothing is sent anywhere; there are no cookies and no tracking.
+
+- `template.html` is the page, with `__DATA__` where the data go.
+- `data/alin-data.json` holds the data: radii, measured means, bond valence parameters and the audit figures.
+- `python build.py` puts them together as `index.html`.
+
+## Sources
+
+Every number on the page is traced to its source, listed at the foot of the page. The main ones:
+
+- R. D. Shannon, *Acta Cryst.* A**32** (1976) 751–767.
+- O. C. Gagné and F. C. Hawthorne, *Acta Cryst.* B**71** (2015) 562–578, and Gagné and Hawthorne's bond length surveys (2016 to 2020); O. C. Gagné, *Chem. Sci.* **12** (2021) 4599–4622.
+- F. C. Hawthorne and O. C. Gagné, *Acta Cryst.* B**80** (2024) 326–339.
+- I. D. Brown, bvparm2020.cif (IUCr), redistributed under its notice: see [NOTICE.md](NOTICE.md), which also records the changes made here.
+- H. Chen and S. Adams, *IUCrJ* **4** (2017) 614–625.
+
+## Licence
+
+The code is MIT licensed (see [LICENSE](LICENSE)). The data and fonts come from the sources in [NOTICE.md](NOTICE.md), under their own terms.
+
+Nik Reeves-McLaren, University of Sheffield.
