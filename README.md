@@ -18,7 +18,7 @@ Alin is a companion to Eir, which checks whole crystal structures. Alin is for o
 
 ## How it is built
 
-`index.html` is one self-contained page: the data are embedded, and the only other files it loads are the fonts in `fonts/`. Nothing is sent anywhere; there are no cookies and no tracking.
+`index.html` is one self-contained page: the data are embedded, and the only other files it loads are the fonts in `fonts/` and the visit counter in `js/`. There are no cookies. Each visit is counted by [GoatCounter](https://www.goatcounter.com), which receives the page, its title, the referring page and the screen width, and keeps no personal data. The counter script is a copy of GoatCounter's `count.js`, served from this repository.
 
 - `template.html` is the page, with `__DATA__` where the data go.
 - `data/alin-data.json` holds the data: radii, measured means, bond valence parameters and the audit figures.

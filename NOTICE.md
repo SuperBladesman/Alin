@@ -37,6 +37,10 @@ Alin's bond valence tables include parameter values, reference codes and notes f
 
 Shannon's radii (1976), Gagné's measured bond lengths and parameters, Hawthorne and Gagné's (2024) table and Chen and Adams's (2017) parameters are published values, cited on the page where they are used. The raw bond lengths behind the corrected means are not redistributed: they are in the supporting information of the original papers.
 
+## Visit counter
+
+`js/count.js` is GoatCounter's counting script (https://github.com/arp242/goatcounter, `public/count.js`), released under the ISC licence, copied unchanged.
+
 ## Fonts
 
 Atkinson Hyperlegible, copyright 2020 Braille Institute of America, Inc., is served from `fonts/` under the SIL Open Font License 1.1 (`fonts/OFL.txt`).
