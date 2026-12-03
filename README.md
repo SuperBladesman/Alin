@@ -16,13 +16,16 @@ On the page:
 
 Alin is a companion to Eir, which checks whole crystal structures. Alin is for one ion or one site at a time.
 
+**Without JavaScript.** The page above needs JavaScript. Every bond length and radius its ion panels recommend is also in [plain tables](https://superbladesman.github.io/Alin/values.html), one per anion plus one for radii, and in [`data/recommended.csv`](data/recommended.csv), and [`llms.txt`](https://superbladesman.github.io/Alin/llms.txt) describes the site for language models and other tools that read pages as text.
+
 ## How it is built
 
 `index.html` is one self-contained page: the data are embedded, and the only other files it loads are the fonts in `fonts/` and the visit counter in `js/`. There are no cookies. Each visit is counted by [GoatCounter](https://www.goatcounter.com), which receives the page, its title, the referring page and the screen width, and keeps no personal data. The counter script is a copy of GoatCounter's `count.js`, served from this repository.
 
 - `template.html` is the page, with `__DATA__` where the data go.
 - `data/alin-data.json` holds the data: radii, measured means, bond valence parameters and the audit figures.
-- `python build.py` puts them together as `index.html`.
+- `python build.py` puts them together as `index.html`, with the headline figures and the guide's numbers written into its HTML, and writes the plain tables (`values.html`, `values-O.html` to `values-Te.html`, `values-radii.html`), `data/recommended.csv` and `llms.txt` (`tools/plain.py`).
+- `tools/recommend.py` holds the page's "Which value should I use?" rules in Python; `python tools/check_parity.py` (Playwright and Chrome) checks it against the page for every ion, anion and coordination number.
 
 ## Sources
 

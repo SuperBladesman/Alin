@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alin: recommended ionic radii (Shannon, 1976)</title>
+<meta name="description" content="Shannon&#x27;s 1976 effective ionic radius for every cation and coordination number, with his flag and the reason it is or is not recommended.">
+<link rel="canonical" href="https://superbladesman.github.io/Alin/values-radii.html">
+<link rel="alternate" type="text/csv" href="data/recommended.csv" title="All recommended values as CSV">
+<style>
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:dark;--bg:#0D1925;--band:#0F2236;--rule:#1A446D;--div:#122D48;--ink:#ECEDEE;--body:#C5C9D2;--lab:#A3B1CA;--quiet:#7494C9;--acc:#F29D6D;--acc2:#FDAFA7;--on:#011959;--meas:#ECEDEE;--sh:#F19D6B;--bvc:#FACCFA}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--body);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--ink);line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:20ch}
+h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:12px}
+h3{font-size:19px;margin-bottom:6px}
+a{color:var(--acc)}
+a:hover{color:var(--acc2)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--body);max-width:68ch;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{color:var(--lab);font-weight:400;text-align:left;border-bottom:1px solid var(--rule);padding:6px 8px;vertical-align:bottom}
+td{border-bottom:1px solid var(--div);padding:6px 8px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td b{color:var(--ink)}
+.kick{color:var(--acc);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px;margin:0 0 10px}
+footer{padding:22px max(5vw,16px) 40px;color:var(--lab);font-size:14px}
+footer .wrap{border-top:1px solid var(--div);padding-top:14px}
+
+main.wrap{padding:8px 24px 40px}
+.band .wrap,footer .wrap{padding-left:24px;padding-right:24px}
+.rules{max-width:80ch}
+.rules li{margin:.4em 0}
+.jump{display:flex;flex-wrap:wrap;gap:4px 12px;margin:14px 0 22px;font-size:15px}
+.scroll{overflow-x:auto}
+table.plain{font-size:14px}
+table.plain td.why{color:var(--lab);font-size:13px;min-width:18em}
+table.plain td.nil{color:var(--quiet)}
+table.plain tr.first td{border-top:1px solid var(--rule)}
+
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<p class="kick"><a href="./">Alin</a> · <a href="values.html">plain tables</a></p>
+<h1>Recommended ionic radii</h1>
+<p class="lede">The radius Alin recommends for each cation and coordination number: Shannon's (1976) effective ionic radius, with his flag and the reason. How each is chosen, and the cautions, are on the <a href="values.html">plain tables</a> page.</p>
+</div></header>
+<main class="wrap">
+<nav class="jump" aria-label="Ions"><a href="#H1">H⁺</a> <a href="#Li1">Li⁺</a> <a href="#Be2">Be²⁺</a> <a href="#B3">B³⁺</a> <a href="#C4">C⁴⁺</a> <a href="#N3">N³⁺</a> <a href="#N5">N⁵⁺</a> <a href="#F7">F⁷⁺</a> <a href="#Na1">Na⁺</a> <a href="#Mg2">Mg²⁺</a> <a href="#Al3">Al³⁺</a> <a href="#Si4">Si⁴⁺</a> <a href="#P3">P³⁺</a> <a href="#P5">P⁵⁺</a> <a href="#S4">S⁴⁺</a> <a href="#S6">S⁶⁺</a> <a href="#Cl3">Cl³⁺</a> <a href="#Cl5">Cl⁵⁺</a> <a href="#Cl7">Cl⁷⁺</a> <a href="#K1">K⁺</a> <a href="#Ca2">Ca²⁺</a> <a href="#Sc3">Sc³⁺</a> <a href="#Ti2">Ti²⁺</a> <a href="#Ti3">Ti³⁺</a> <a href="#Ti4">Ti⁴⁺</a> <a href="#V2">V²⁺</a> <a href="#V3">V³⁺</a> <a href="#V4">V⁴⁺</a> <a href="#V5">V⁵⁺</a> <a href="#Cr2">Cr²⁺</a> <a href="#Cr3">Cr³⁺</a> <a href="#Cr4">Cr⁴⁺</a> <a href="#Cr5">Cr⁵⁺</a> <a href="#Cr6">Cr⁶⁺</a> <a href="#Mn2">Mn²⁺</a> <a href="#Mn3">Mn³⁺</a> <a href="#Mn4">Mn⁴⁺</a> <a href="#Mn5">Mn⁵⁺</a> <a href="#Mn6">Mn⁶⁺</a> <a href="#Mn7">Mn⁷⁺</a> <a href="#Fe2">Fe²⁺</a> <a href="#Fe3">Fe³⁺</a> <a href="#Fe4">Fe⁴⁺</a> <a href="#Fe6">Fe⁶⁺</a> <a href="#Co1">Co⁺</a> <a href="#Co2">Co²⁺</a> <a href="#Co3">Co³⁺</a> <a href="#Co4">Co⁴⁺</a> <a href="#Ni2">Ni²⁺</a> <a href="#Ni3">Ni³⁺</a> <a href="#Ni4">Ni⁴⁺</a> <a href="#Cu1">Cu⁺</a> <a href="#Cu2">Cu²⁺</a> <a href="#Cu3">Cu³⁺</a> <a href="#Zn2">Zn²⁺</a> <a href="#Ga3">Ga³⁺</a> <a href="#Ge2">Ge²⁺</a> <a href="#Ge4">Ge⁴⁺</a> <a href="#As3">As³⁺</a> <a href="#As5">As⁵⁺</a> <a href="#Se4">Se⁴⁺</a> <a href="#Se6">Se⁶⁺</a> <a href="#Br3">Br³⁺</a> <a href="#Br5">Br⁵⁺</a> <a href="#Br7">Br⁷⁺</a> <a href="#Rb1">Rb⁺</a> <a href="#Sr2">Sr²⁺</a> <a href="#Y3">Y³⁺</a> <a href="#Zr4">Zr⁴⁺</a> <a href="#Nb3">Nb³⁺</a> <a href="#Nb4">Nb⁴⁺</a> <a href="#Nb5">Nb⁵⁺</a> <a href="#Mo3">Mo³⁺</a> <a href="#Mo4">Mo⁴⁺</a> <a href="#Mo5">Mo⁵⁺</a> <a href="#Mo6">Mo⁶⁺</a> <a href="#Tc4">Tc⁴⁺</a> <a href="#Tc5">Tc⁵⁺</a> <a href="#Tc7">Tc⁷⁺</a> <a href="#Ru3">Ru³⁺</a> <a href="#Ru4">Ru⁴⁺</a> <a href="#Ru5">Ru⁵⁺</a> <a href="#Ru7">Ru⁷⁺</a> <a href="#Ru8">Ru⁸⁺</a> <a href="#Rh3">Rh³⁺</a> <a href="#Rh4">Rh⁴⁺</a> <a href="#Rh5">Rh⁵⁺</a> <a href="#Pd1">Pd⁺</a> <a href="#Pd2">Pd²⁺</a> <a href="#Pd3">Pd³⁺</a> <a href="#Pd4">Pd⁴⁺</a> <a href="#Ag1">Ag⁺</a> <a href="#Ag2">Ag²⁺</a> <a href="#Ag3">Ag³⁺</a> <a href="#Cd2">Cd²⁺</a> <a href="#In3">In³⁺</a> <a href="#Sn2">Sn²⁺</a> <a href="#Sn4">Sn⁴⁺</a> <a href="#Sb3">Sb³⁺</a> <a href="#Sb5">Sb⁵⁺</a> <a href="#Te4">Te⁴⁺</a> <a href="#Te6">Te⁶⁺</a> <a href="#I5">I⁵⁺</a> <a href="#I7">I⁷⁺</a> <a href="#Xe8">Xe⁸⁺</a> <a href="#Cs1">Cs⁺</a> <a href="#Ba2">Ba²⁺</a> <a href="#La3">La³⁺</a> <a href="#Ce3">Ce³⁺</a> <a href="#Ce4">Ce⁴⁺</a> <a href="#Pr3">Pr³⁺</a> <a href="#Pr4">Pr⁴⁺</a> <a href="#Nd2">Nd²⁺</a> <a href="#Nd3">Nd³⁺</a> <a href="#Pm3">Pm³⁺</a> <a href="#Sm2">Sm²⁺</a> <a href="#Sm3">Sm³⁺</a> <a href="#Eu2">Eu²⁺</a> <a href="#Eu3">Eu³⁺</a> <a href="#Gd3">Gd³⁺</a> <a href="#Tb3">Tb³⁺</a> <a href="#Tb4">Tb⁴⁺</a> <a href="#Dy2">Dy²⁺</a> <a href="#Dy3">Dy³⁺</a> <a href="#Ho3">Ho³⁺</a> <a href="#Er3">Er³⁺</a> <a href="#Tm2">Tm²⁺</a> <a href="#Tm3">Tm³⁺</a> <a href="#Yb2">Yb²⁺</a> <a href="#Yb3">Yb³⁺</a> <a href="#Lu3">Lu³⁺</a> <a href="#Hf4">Hf⁴⁺</a> <a href="#Ta3">Ta³⁺</a> <a href="#Ta4">Ta⁴⁺</a> <a href="#Ta5">Ta⁵⁺</a> <a href="#W4">W⁴⁺</a> <a href="#W5">W⁵⁺</a> <a href="#W6">W⁶⁺</a> <a href="#Re4">Re⁴⁺</a> <a href="#Re5">Re⁵⁺</a> <a href="#Re6">Re⁶⁺</a> <a href="#Re7">Re⁷⁺</a> <a href="#Os4">Os⁴⁺</a> <a href="#Os5">Os⁵⁺</a> <a href="#Os6">Os⁶⁺</a> <a href="#Os7">Os⁷⁺</a> <a href="#Os8">Os⁸⁺</a> <a href="#Ir3">Ir³⁺</a> <a href="#Ir4">Ir⁴⁺</a> <a href="#Ir5">Ir⁵⁺</a> <a href="#Pt2">Pt²⁺</a> <a href="#Pt4">Pt⁴⁺</a> <a href="#Pt5">Pt⁵⁺</a> <a href="#Au1">Au⁺</a> <a href="#Au3">Au³⁺</a> <a href="#Au5">Au⁵⁺</a> <a href="#Hg1">Hg⁺</a> <a href="#Hg2">Hg²⁺</a> <a href="#Tl1">Tl⁺</a> <a href="#Tl3">Tl³⁺</a> <a href="#Pb2">Pb²⁺</a> <a href="#Pb4">Pb⁴⁺</a> <a href="#Bi3">Bi³⁺</a> <a href="#Bi5">Bi⁵⁺</a> <a href="#Po4">Po⁴⁺</a> <a href="#Po6">Po⁶⁺</a> <a href="#At7">At⁷⁺</a> <a href="#Fr1">Fr⁺</a> <a href="#Ra2">Ra²⁺</a> <a href="#Ac3">Ac³⁺</a> <a href="#Th4">Th⁴⁺</a> <a href="#Pa3">Pa³⁺</a> <a href="#Pa4">Pa⁴⁺</a> <a href="#Pa5">Pa⁵⁺</a> <a href="#U3">U³⁺</a> <a href="#U4">U⁴⁺</a> <a href="#U5">U⁵⁺</a> <a href="#U6">U⁶⁺</a> <a href="#Np2">Np²⁺</a> <a href="#Np3">Np³⁺</a> <a href="#Np4">Np⁴⁺</a> <a href="#Np5">Np⁵⁺</a> <a href="#Np6">Np⁶⁺</a> <a href="#Np7">Np⁷⁺</a> <a href="#Pu3">Pu³⁺</a> <a href="#Pu4">Pu⁴⁺</a> <a href="#Pu5">Pu⁵⁺</a> <a href="#Pu6">Pu⁶⁺</a> <a href="#Am2">Am²⁺</a> <a href="#Am3">Am³⁺</a> <a href="#Am4">Am⁴⁺</a> <a href="#Cm3">Cm³⁺</a> <a href="#Cm4">Cm⁴⁺</a> <a href="#Bk3">Bk³⁺</a> <a href="#Bk4">Bk⁴⁺</a> <a href="#Cf3">Cf³⁺</a> <a href="#Cf4">Cf⁴⁺</a> <a href="#No2">No²⁺</a></nav>
+<div class="scroll"><table class="plain">
+<thead><tr><th>Ion</th><th class="n">CN</th><th class="n">Radius</th><th>Why</th></tr></thead>
+<tbody>
+<tr id="H1" class="first"><td>H⁺ (H+)</td><td class="n">CN 1</td><td class="n"><b>radius −0.380 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN I; no flag</td></tr>
+<tr><td>H⁺ (H+)</td><td class="n">CN 2</td><td class="n"><b>radius −0.180 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN II; no flag</td></tr>
+<tr><td>H⁺ (H+)</td><td class="n">CN 3</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>H⁺ (H+)</td><td class="n">CN 4</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Li1" class="first"><td>Li⁺ (Li+)</td><td class="n">CN 2</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Li⁺ (Li+)</td><td class="n">CN 3</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Li⁺ (Li+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.590 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag *: starred, most reliable</td></tr>
+<tr><td>Li⁺ (Li+)</td><td class="n">CN 5</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Li⁺ (Li+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.760 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag *: starred, most reliable</td></tr>
+<tr><td>Li⁺ (Li+)</td><td class="n">CN 7</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Li⁺ (Li+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.920 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag C: calculated</td></tr>
+<tr id="Be2" class="first"><td>Be²⁺ (Be2+)</td><td class="n">CN 3</td><td class="n"><b>radius 0.160 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN III; no flag</td></tr>
+<tr><td>Be²⁺ (Be2+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.270 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag *: starred, most reliable</td></tr>
+<tr><td>Be²⁺ (Be2+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.450 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag C: calculated</td></tr>
+<tr id="B3" class="first"><td>B³⁺ (B3+)</td><td class="n">CN 2</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>B³⁺ (B3+)</td><td class="n">CN 3</td><td class="n"><b>radius 0.010 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN III; flag *: starred, most reliable</td></tr>
+<tr><td>B³⁺ (B3+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.110 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag *: starred, most reliable</td></tr>
+<tr><td>B³⁺ (B3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.270 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag C: calculated</td></tr>
+<tr id="C4" class="first"><td>C⁴⁺ (C4+)</td><td class="n">CN 2</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>C⁴⁺ (C4+)</td><td class="n">CN 3</td><td class="n"><b>radius −0.080 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN III; no flag</td></tr>
+<tr><td>C⁴⁺ (C4+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.150 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag P: Pauling (1960)</td></tr>
+<tr><td>C⁴⁺ (C4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.160 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag A: Ahrens (1952)</td></tr>
+<tr id="N3" class="first"><td>N³⁺ (N3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.160 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag A: Ahrens (1952)</td></tr>
+<tr id="N5" class="first"><td>N⁵⁺ (N5+)</td><td class="n">CN 2</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>N⁵⁺ (N5+)</td><td class="n">CN 3</td><td class="n"><b>radius −0.104 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN III; no flag</td></tr>
+<tr><td>N⁵⁺ (N5+)</td><td class="n">CN 4</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>N⁵⁺ (N5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.130 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag A: Ahrens (1952)</td></tr>
+<tr id="F7" class="first"><td>F⁷⁺ (F7+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.080 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag A: Ahrens (1952)</td></tr>
+<tr id="Na1" class="first"><td>Na⁺ (Na+)</td><td class="n">CN 3</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Na⁺ (Na+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.990 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>Na⁺ (Na+)</td><td class="n">CN 5</td><td class="n"><b>radius 1.000 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; no flag</td></tr>
+<tr><td>Na⁺ (Na+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.020 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Na⁺ (Na+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.120 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>Na⁺ (Na+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.180 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr><td>Na⁺ (Na+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.240 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag C: calculated</td></tr>
+<tr><td>Na⁺ (Na+)</td><td class="n">CN 10</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Na⁺ (Na+)</td><td class="n">CN 12</td><td class="n"><b>radius 1.390 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XII; no flag</td></tr>
+<tr id="Mg2" class="first"><td>Mg²⁺ (Mg2+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.570 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>Mg²⁺ (Mg2+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.660 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; no flag</td></tr>
+<tr><td>Mg²⁺ (Mg2+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.720 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag *: starred, most reliable</td></tr>
+<tr><td>Mg²⁺ (Mg2+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.890 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag C: calculated</td></tr>
+<tr id="Al3" class="first"><td>Al³⁺ (Al3+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.390 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag *: starred, most reliable</td></tr>
+<tr><td>Al³⁺ (Al3+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.480 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; no flag</td></tr>
+<tr><td>Al³⁺ (Al3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.535 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr id="Si4" class="first"><td>Si⁴⁺ (Si4+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.260 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag *: starred, most reliable</td></tr>
+<tr><td>Si⁴⁺ (Si4+)</td><td class="n">CN 5</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Si⁴⁺ (Si4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.400 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr id="P3" class="first"><td>P³⁺ (P3+)</td><td class="n">CN 3</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>P³⁺ (P3+)</td><td class="n">CN 6</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.440 Å, CN VI)</td></tr>
+<tr id="P5" class="first"><td>P⁵⁺ (P5+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.170 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag *: starred, most reliable</td></tr>
+<tr><td>P⁵⁺ (P5+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.290 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; no flag</td></tr>
+<tr><td>P⁵⁺ (P5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.380 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag C: calculated</td></tr>
+<tr id="S4" class="first"><td>S⁴⁺ (S4+)</td><td class="n">CN 2</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>S⁴⁺ (S4+)</td><td class="n">CN 3</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>S⁴⁺ (S4+)</td><td class="n">CN 6</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.370 Å, CN VI)</td></tr>
+<tr id="S6" class="first"><td>S⁶⁺ (S6+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.120 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag *: starred, most reliable</td></tr>
+<tr><td>S⁶⁺ (S6+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.290 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag C: calculated</td></tr>
+<tr id="Cl3" class="first"><td>Cl³⁺ (Cl3+)</td><td class="n">CN 2</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Cl³⁺ (Cl3+)</td><td class="n">CN 4</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr id="Cl5" class="first"><td>Cl⁵⁺ (Cl5+)</td><td class="n">CN 3</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.120 Å, CN III pyramidal)</td></tr>
+<tr id="Cl7" class="first"><td>Cl⁷⁺ (Cl7+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.080 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag *: starred, most reliable</td></tr>
+<tr><td>Cl⁷⁺ (Cl7+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.270 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag A: Ahrens (1952)</td></tr>
+<tr id="K1" class="first"><td>K⁺ (K+)</td><td class="n">CN 4</td><td class="n"><b>radius 1.370 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 5</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.380 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.460 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.510 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.550 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; no flag</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 10</td><td class="n"><b>radius 1.590 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN X; no flag</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 11</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 12</td><td class="n"><b>radius 1.640 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XII; no flag</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 13</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 14</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 15</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Ca2" class="first"><td>Ca²⁺ (Ca2+)</td><td class="n">CN 4</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Ca²⁺ (Ca2+)</td><td class="n">CN 5</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Ca²⁺ (Ca2+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.000 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Ca²⁺ (Ca2+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.060 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; flag *: starred, most reliable</td></tr>
+<tr><td>Ca²⁺ (Ca2+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.120 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag *: starred, most reliable</td></tr>
+<tr><td>Ca²⁺ (Ca2+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.180 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; no flag</td></tr>
+<tr><td>Ca²⁺ (Ca2+)</td><td class="n">CN 10</td><td class="n"><b>radius 1.230 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN X; flag C: calculated</td></tr>
+<tr><td>Ca²⁺ (Ca2+)</td><td class="n">CN 11</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Ca²⁺ (Ca2+)</td><td class="n">CN 12</td><td class="n"><b>radius 1.340 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XII; flag C: calculated</td></tr>
+<tr id="Sc3" class="first"><td>Sc³⁺ (Sc3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.745 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>Sc³⁺ (Sc3+)</td><td class="n">CN 7</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Sc³⁺ (Sc3+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.870 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr id="Ti2" class="first"><td>Ti²⁺ (Ti2+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.860 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag E: estimated</td></tr>
+<tr id="Ti3" class="first"><td>Ti³⁺ (Ti3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.670 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>Ti³⁺ (Ti3+)</td><td class="n">CN 7</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Ti³⁺ (Ti3+)</td><td class="n">CN 8</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Ti4" class="first"><td>Ti⁴⁺ (Ti4+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.420 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag C: calculated</td></tr>
+<tr><td>Ti⁴⁺ (Ti4+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.510 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; flag C: calculated</td></tr>
+<tr><td>Ti⁴⁺ (Ti4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.605 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>Ti⁴⁺ (Ti4+)</td><td class="n">CN 7</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Ti⁴⁺ (Ti4+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.740 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag C: calculated</td></tr>
+<tr id="V2" class="first"><td>V²⁺ (V2+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.790 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr id="V3" class="first"><td>V³⁺ (V3+)</td><td class="n">CN 3</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>V³⁺ (V3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.640 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr id="V4" class="first"><td>V⁴⁺ (V4+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.530 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; no flag</td></tr>
+<tr><td>V⁴⁺ (V4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.580 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>V⁴⁺ (V4+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.720 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag E: estimated</td></tr>
+<tr id="V5" class="first"><td>V⁵⁺ (V5+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.355 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>V⁵⁺ (V5+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.460 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; flag *: starred, most reliable</td></tr>
+<tr><td>V⁵⁺ (V5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.540 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr id="Cr2" class="first"><td>Cr²⁺ (Cr2+)</td><td class="n">CN 4</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Cr²⁺ (Cr2+)</td><td class="n">CN 5</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Cr²⁺ (Cr2+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.800 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI, high spin; flag R: from r³–volume plots; Shannon also lists 0.730 Å (VI, low spin); the starred value is given here, or high spin where he starred neither: use the one that matches your compound</td></tr>
+<tr id="Cr3" class="first"><td>Cr³⁺ (Cr3+)</td><td class="n">CN 3</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Cr³⁺ (Cr3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.615 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr id="Cr4" class="first"><td>Cr⁴⁺ (Cr4+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.410 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>Cr⁴⁺ (Cr4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.550 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr id="Cr5" class="first"><td>Cr⁵⁺ (Cr5+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.345 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag R: from r³–volume plots</td></tr>
+<tr><td>Cr⁵⁺ (Cr5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.490 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag RE: from r³–volume plots, estimated</td></tr>
+<tr><td>Cr⁵⁺ (Cr5+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.570 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr id="Cr6" class="first"><td>Cr⁶⁺ (Cr6+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.260 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>Cr⁶⁺ (Cr6+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.440 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag C: calculated</td></tr>
+<tr id="Mn2" class="first"><td>Mn²⁺ (Mn2+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.660 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV, high spin; no flag</td></tr>
+<tr><td>Mn²⁺ (Mn2+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.750 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V, high spin; flag C: calculated</td></tr>
+<tr><td>Mn²⁺ (Mn2+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.830 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI, high spin; flag R*: starred, most reliable, from r³–volume plots; Shannon also lists 0.670 Å (VI, low spin); the starred value is given here, or high spin where he starred neither: use the one that matches your compound</td></tr>
+<tr><td>Mn²⁺ (Mn2+)</td><td class="n">CN 7</td><td class="n"><b>radius 0.900 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII, high spin; flag C: calculated</td></tr>
+<tr><td>Mn²⁺ (Mn2+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.960 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr id="Mn3" class="first"><td>Mn³⁺ (Mn3+)</td><td class="n">CN 3</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Mn³⁺ (Mn3+)</td><td class="n">CN 4</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Mn³⁺ (Mn3+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.580 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; no flag</td></tr>
+<tr><td>Mn³⁺ (Mn3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.645 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI, high spin; flag R*: starred, most reliable, from r³–volume plots; Shannon also lists 0.580 Å (VI, low spin); the starred value is given here, or high spin where he starred neither: use the one that matches your compound</td></tr>
+<tr id="Mn4" class="first"><td>Mn⁴⁺ (Mn4+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.390 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag R: from r³–volume plots</td></tr>
+<tr><td>Mn⁴⁺ (Mn4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.530 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr id="Mn5" class="first"><td>Mn⁵⁺ (Mn5+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.330 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag R: from r³–volume plots</td></tr>
+<tr id="Mn6" class="first"><td>Mn⁶⁺ (Mn6+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.255 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr id="Mn7" class="first"><td>Mn⁷⁺ (Mn7+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.250 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>Mn⁷⁺ (Mn7+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.460 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag A: Ahrens (1952)</td></tr>
+<tr id="Fe2" class="first"><td>Fe²⁺ (Fe2+)</td><td class="n">CN 3</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Fe²⁺ (Fe2+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.630 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV, high spin; no flag; Shannon also lists 0.640 Å (IV square planar, high spin); use whichever matches the site&#x27;s shape</td></tr>
+<tr><td>Fe²⁺ (Fe2+)</td><td class="n">CN 5</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Fe²⁺ (Fe2+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.780 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI, high spin; flag R*: starred, most reliable, from r³–volume plots; Shannon also lists 0.610 Å (VI, low spin); the starred value is given here, or high spin where he starred neither: use the one that matches your compound</td></tr>
+<tr><td>Fe²⁺ (Fe2+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.920 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII, high spin; flag C: calculated</td></tr>
+<tr id="Fe3" class="first"><td>Fe³⁺ (Fe3+)</td><td class="n">CN 3</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Fe³⁺ (Fe3+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.490 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV, high spin; flag *: starred, most reliable</td></tr>
+<tr><td>Fe³⁺ (Fe3+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.580 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; no flag</td></tr>
+<tr><td>Fe³⁺ (Fe3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.645 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI, high spin; flag R*: starred, most reliable, from r³–volume plots; Shannon also lists 0.550 Å (VI, low spin); the starred value is given here, or high spin where he starred neither: use the one that matches your compound</td></tr>
+<tr><td>Fe³⁺ (Fe3+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.780 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII, high spin; no flag</td></tr>
+<tr id="Fe4" class="first"><td>Fe⁴⁺ (Fe4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.585 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr id="Fe6" class="first"><td>Fe⁶⁺ (Fe6+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.250 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag R: from r³–volume plots</td></tr>
+<tr id="Co1" class="first"><td>Co⁺ (Co+)</td><td class="n">CN 2</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Co2" class="first"><td>Co²⁺ (Co2+)</td><td class="n">CN 3</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Co²⁺ (Co2+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.580 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV, high spin; no flag</td></tr>
+<tr><td>Co²⁺ (Co2+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.670 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; flag C: calculated</td></tr>
+<tr><td>Co²⁺ (Co2+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.745 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI, high spin; flag R*: starred, most reliable, from r³–volume plots; Shannon also lists 0.650 Å (VI, low spin); the starred value is given here, or high spin where he starred neither: use the one that matches your compound</td></tr>
+<tr><td>Co²⁺ (Co2+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.900 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr id="Co3" class="first"><td>Co³⁺ (Co3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.545 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI, low spin; flag R*: starred, most reliable, from r³–volume plots; Shannon also lists 0.610 Å (VI, high spin); the starred value is given here, or high spin where he starred neither: use the one that matches your compound</td></tr>
+<tr id="Co4" class="first"><td>Co⁴⁺ (Co4+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.400 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>Co⁴⁺ (Co4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.530 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI, high spin; flag R: from r³–volume plots</td></tr>
+<tr id="Ni2" class="first"><td>Ni²⁺ (Ni2+)</td><td class="n">CN 2</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Ni²⁺ (Ni2+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.550 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag; Shannon also lists 0.490 Å (IV square planar); use whichever matches the site&#x27;s shape</td></tr>
+<tr><td>Ni²⁺ (Ni2+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.630 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; flag E: estimated</td></tr>
+<tr><td>Ni²⁺ (Ni2+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.690 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr id="Ni3" class="first"><td>Ni³⁺ (Ni3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.560 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI, low spin; flag R*: starred, most reliable, from r³–volume plots; Shannon also lists 0.600 Å (VI, high spin); the starred value is given here, or high spin where he starred neither: use the one that matches your compound</td></tr>
+<tr id="Ni4" class="first"><td>Ni⁴⁺ (Ni4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.480 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI, low spin; flag R: from r³–volume plots</td></tr>
+<tr id="Cu1" class="first"><td>Cu⁺ (Cu+)</td><td class="n">CN 2</td><td class="n"><b>radius 0.460 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN II; no flag</td></tr>
+<tr><td>Cu⁺ (Cu+)</td><td class="n">CN 3</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Cu⁺ (Cu+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.600 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag E: estimated</td></tr>
+<tr><td>Cu⁺ (Cu+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.770 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag E: estimated</td></tr>
+<tr id="Cu2" class="first"><td>Cu²⁺ (Cu2+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.570 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag; Shannon also lists 0.570 Å (IV square planar, starred); use whichever matches the site&#x27;s shape</td></tr>
+<tr><td>Cu²⁺ (Cu2+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.650 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; flag *: starred, most reliable</td></tr>
+<tr><td>Cu²⁺ (Cu2+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.730 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Cu²⁺ (Cu2+)</td><td class="n">CN 8</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Cu3" class="first"><td>Cu³⁺ (Cu3+)</td><td class="n">CN 4</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Cu³⁺ (Cu3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.540 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI, low spin; no flag</td></tr>
+<tr id="Zn2" class="first"><td>Zn²⁺ (Zn2+)</td><td class="n">CN 2</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Zn²⁺ (Zn2+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.600 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag *: starred, most reliable</td></tr>
+<tr><td>Zn²⁺ (Zn2+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.680 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; flag *: starred, most reliable</td></tr>
+<tr><td>Zn²⁺ (Zn2+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.740 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>Zn²⁺ (Zn2+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.900 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag C: calculated</td></tr>
+<tr id="Ga3" class="first"><td>Ga³⁺ (Ga3+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.470 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag *: starred, most reliable</td></tr>
+<tr><td>Ga³⁺ (Ga3+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.550 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; no flag</td></tr>
+<tr><td>Ga³⁺ (Ga3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.620 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr id="Ge2" class="first"><td>Ge²⁺ (Ge2+)</td><td class="n">CN 6</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.730 Å, CN VI)</td></tr>
+<tr id="Ge4" class="first"><td>Ge⁴⁺ (Ge4+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.390 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag *: starred, most reliable</td></tr>
+<tr><td>Ge⁴⁺ (Ge4+)</td><td class="n">CN 5</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Ge⁴⁺ (Ge4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.530 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr id="As3" class="first"><td>As³⁺ (As3+)</td><td class="n">CN 3</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>As³⁺ (As3+)</td><td class="n">CN 4</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>As³⁺ (As3+)</td><td class="n">CN 5</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>As³⁺ (As3+)</td><td class="n">CN 6</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.580 Å, CN VI)</td></tr>
+<tr><td>As³⁺ (As3+)</td><td class="n">CN 8</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr id="As5" class="first"><td>As⁵⁺ (As5+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.335 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>As⁵⁺ (As5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.460 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag C*: starred, most reliable, calculated</td></tr>
+<tr id="Se4" class="first"><td>Se⁴⁺ (Se4+)</td><td class="n">CN 3</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Se⁴⁺ (Se4+)</td><td class="n">CN 4</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Se⁴⁺ (Se4+)</td><td class="n">CN 5</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Se⁴⁺ (Se4+)</td><td class="n">CN 6</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.500 Å, CN VI)</td></tr>
+<tr><td>Se⁴⁺ (Se4+)</td><td class="n">CN 7</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Se⁴⁺ (Se4+)</td><td class="n">CN 8</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Se⁴⁺ (Se4+)</td><td class="n">CN 9</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Se⁴⁺ (Se4+)</td><td class="n">CN 10</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr id="Se6" class="first"><td>Se⁶⁺ (Se6+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.280 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag *: starred, most reliable</td></tr>
+<tr><td>Se⁶⁺ (Se6+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.420 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag C: calculated</td></tr>
+<tr id="Br3" class="first"><td>Br³⁺ (Br3+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.590 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV square planar; no flag</td></tr>
+<tr id="Br5" class="first"><td>Br⁵⁺ (Br5+)</td><td class="n">CN 3</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.310 Å, CN III pyramidal)</td></tr>
+<tr><td>Br⁵⁺ (Br5+)</td><td class="n">CN 6</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Br⁵⁺ (Br5+)</td><td class="n">CN 7</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Br⁵⁺ (Br5+)</td><td class="n">CN 8</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr id="Br7" class="first"><td>Br⁷⁺ (Br7+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.250 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>Br⁷⁺ (Br7+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.390 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag A: Ahrens (1952)</td></tr>
+<tr id="Rb1" class="first"><td>Rb⁺ (Rb+)</td><td class="n">CN 4</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 5</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.520 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.560 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.610 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.630 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag E: estimated</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 10</td><td class="n"><b>radius 1.660 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN X; no flag</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 11</td><td class="n"><b>radius 1.690 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XI; no flag</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 12</td><td class="n"><b>radius 1.720 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XII; no flag</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 13</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 14</td><td class="n"><b>radius 1.830 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XIV; no flag</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 15</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 17</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 18</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Sr2" class="first"><td>Sr²⁺ (Sr2+)</td><td class="n">CN 4</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Sr²⁺ (Sr2+)</td><td class="n">CN 5</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Sr²⁺ (Sr2+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.180 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Sr²⁺ (Sr2+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.210 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>Sr²⁺ (Sr2+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.260 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr><td>Sr²⁺ (Sr2+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.310 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; no flag</td></tr>
+<tr><td>Sr²⁺ (Sr2+)</td><td class="n">CN 10</td><td class="n"><b>radius 1.360 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN X; flag C: calculated</td></tr>
+<tr><td>Sr²⁺ (Sr2+)</td><td class="n">CN 11</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Sr²⁺ (Sr2+)</td><td class="n">CN 12</td><td class="n"><b>radius 1.440 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XII; flag C: calculated</td></tr>
+<tr><td>Sr²⁺ (Sr2+)</td><td class="n">CN 13</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Y3" class="first"><td>Y³⁺ (Y3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.900 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>Y³⁺ (Y3+)</td><td class="n">CN 7</td><td class="n"><b>radius 0.960 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>Y³⁺ (Y3+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.019 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>Y³⁺ (Y3+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.075 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag R: from r³–volume plots</td></tr>
+<tr><td>Y³⁺ (Y3+)</td><td class="n">CN 10</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Y³⁺ (Y3+)</td><td class="n">CN 12</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Zr4" class="first"><td>Zr⁴⁺ (Zr4+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.590 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag R: from r³–volume plots</td></tr>
+<tr><td>Zr⁴⁺ (Zr4+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.660 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; flag C: calculated</td></tr>
+<tr><td>Zr⁴⁺ (Zr4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.720 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>Zr⁴⁺ (Zr4+)</td><td class="n">CN 7</td><td class="n"><b>radius 0.780 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; flag *: starred, most reliable</td></tr>
+<tr><td>Zr⁴⁺ (Zr4+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.840 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag *: starred, most reliable</td></tr>
+<tr><td>Zr⁴⁺ (Zr4+)</td><td class="n">CN 9</td><td class="n"><b>radius 0.890 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; no flag</td></tr>
+<tr><td>Zr⁴⁺ (Zr4+)</td><td class="n">CN 10</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Nb3" class="first"><td>Nb³⁺ (Nb3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.720 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr id="Nb4" class="first"><td>Nb⁴⁺ (Nb4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.680 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag RE: from r³–volume plots, estimated</td></tr>
+<tr><td>Nb⁴⁺ (Nb4+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.790 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr id="Nb5" class="first"><td>Nb⁵⁺ (Nb5+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.480 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag C: calculated</td></tr>
+<tr><td>Nb⁵⁺ (Nb5+)</td><td class="n">CN 5</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Nb⁵⁺ (Nb5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.640 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Nb⁵⁺ (Nb5+)</td><td class="n">CN 7</td><td class="n"><b>radius 0.690 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; flag C: calculated</td></tr>
+<tr><td>Nb⁵⁺ (Nb5+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.740 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr id="Mo3" class="first"><td>Mo³⁺ (Mo3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.690 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag E: estimated</td></tr>
+<tr id="Mo4" class="first"><td>Mo⁴⁺ (Mo4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.650 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag RM: from r³–volume plots, from metallic oxides</td></tr>
+<tr id="Mo5" class="first"><td>Mo⁵⁺ (Mo5+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.460 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag R: from r³–volume plots</td></tr>
+<tr><td>Mo⁵⁺ (Mo5+)</td><td class="n">CN 5</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Mo⁵⁺ (Mo5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.610 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr id="Mo6" class="first"><td>Mo⁶⁺ (Mo6+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.410 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>Mo⁶⁺ (Mo6+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.500 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; no flag</td></tr>
+<tr><td>Mo⁶⁺ (Mo6+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.590 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>Mo⁶⁺ (Mo6+)</td><td class="n">CN 7</td><td class="n"><b>radius 0.730 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr id="Tc4" class="first"><td>Tc⁴⁺ (Tc4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.645 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag RM: from r³–volume plots, from metallic oxides</td></tr>
+<tr id="Tc5" class="first"><td>Tc⁵⁺ (Tc5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.600 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag RE: from r³–volume plots, estimated</td></tr>
+<tr id="Tc7" class="first"><td>Tc⁷⁺ (Tc7+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.370 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>Tc⁷⁺ (Tc7+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.560 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag A: Ahrens (1952)</td></tr>
+<tr id="Ru3" class="first"><td>Ru³⁺ (Ru3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.680 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr id="Ru4" class="first"><td>Ru⁴⁺ (Ru4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.620 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag RM: from r³–volume plots, from metallic oxides</td></tr>
+<tr id="Ru5" class="first"><td>Ru⁵⁺ (Ru5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.565 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag RE: from r³–volume plots, estimated</td></tr>
+<tr id="Ru7" class="first"><td>Ru⁷⁺ (Ru7+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.380 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr id="Ru8" class="first"><td>Ru⁸⁺ (Ru8+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.360 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr id="Rh3" class="first"><td>Rh³⁺ (Rh3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.665 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr id="Rh4" class="first"><td>Rh⁴⁺ (Rh4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.600 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag RM: from r³–volume plots, from metallic oxides</td></tr>
+<tr id="Rh5" class="first"><td>Rh⁵⁺ (Rh5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.550 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr id="Pd1" class="first"><td>Pd⁺ (Pd+)</td><td class="n">CN 2</td><td class="n"><b>radius 0.590 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN II; no flag</td></tr>
+<tr id="Pd2" class="first"><td>Pd²⁺ (Pd2+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.640 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV square planar; no flag</td></tr>
+<tr><td>Pd²⁺ (Pd2+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.860 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr id="Pd3" class="first"><td>Pd³⁺ (Pd3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.760 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr id="Pd4" class="first"><td>Pd⁴⁺ (Pd4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.615 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr id="Ag1" class="first"><td>Ag⁺ (Ag+)</td><td class="n">CN 2</td><td class="n"><b>radius 0.670 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN II; no flag</td></tr>
+<tr><td>Ag⁺ (Ag+)</td><td class="n">CN 3</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Ag⁺ (Ag+)</td><td class="n">CN 4</td><td class="n"><b>radius 1.000 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag C: calculated; Shannon also lists 1.020 Å (IV square planar); use whichever matches the site&#x27;s shape</td></tr>
+<tr><td>Ag⁺ (Ag+)</td><td class="n">CN 5</td><td class="n"><b>radius 1.090 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; flag C: calculated</td></tr>
+<tr><td>Ag⁺ (Ag+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.150 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag C: calculated</td></tr>
+<tr><td>Ag⁺ (Ag+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.220 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>Ag⁺ (Ag+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.280 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr><td>Ag⁺ (Ag+)</td><td class="n">CN 9</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Ag2" class="first"><td>Ag²⁺ (Ag2+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.790 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV square planar; no flag</td></tr>
+<tr><td>Ag²⁺ (Ag2+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.940 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr id="Ag3" class="first"><td>Ag³⁺ (Ag3+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.670 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV square planar; no flag</td></tr>
+<tr><td>Ag³⁺ (Ag3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.750 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr id="Cd2" class="first"><td>Cd²⁺ (Cd2+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.780 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>Cd²⁺ (Cd2+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.870 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; no flag</td></tr>
+<tr><td>Cd²⁺ (Cd2+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.950 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Cd²⁺ (Cd2+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.030 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; flag C: calculated</td></tr>
+<tr><td>Cd²⁺ (Cd2+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.100 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag C: calculated</td></tr>
+<tr><td>Cd²⁺ (Cd2+)</td><td class="n">CN 9</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Cd²⁺ (Cd2+)</td><td class="n">CN 12</td><td class="n"><b>radius 1.310 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XII; no flag</td></tr>
+<tr id="In3" class="first"><td>In³⁺ (In3+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.620 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>In³⁺ (In3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.800 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>In³⁺ (In3+)</td><td class="n">CN 7</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>In³⁺ (In3+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.920 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag RC: from r³–volume plots, calculated</td></tr>
+<tr id="Sn2" class="first"><td>Sn²⁺ (Sn2+)</td><td class="n">CN 3</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Sn²⁺ (Sn2+)</td><td class="n">CN 4</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Sn²⁺ (Sn2+)</td><td class="n">CN 5</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Sn²⁺ (Sn2+)</td><td class="n">CN 6</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Sn²⁺ (Sn2+)</td><td class="n">CN 7</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Sn²⁺ (Sn2+)</td><td class="n">CN 8</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Sn²⁺ (Sn2+)</td><td class="n">CN 9</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr id="Sn4" class="first"><td>Sn⁴⁺ (Sn4+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.550 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag R: from r³–volume plots</td></tr>
+<tr><td>Sn⁴⁺ (Sn4+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.620 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; flag C: calculated</td></tr>
+<tr><td>Sn⁴⁺ (Sn4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.690 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>Sn⁴⁺ (Sn4+)</td><td class="n">CN 7</td><td class="n"><b>radius 0.750 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>Sn⁴⁺ (Sn4+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.810 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag C: calculated</td></tr>
+<tr id="Sb3" class="first"><td>Sb³⁺ (Sb3+)</td><td class="n">CN 3</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Sb³⁺ (Sb3+)</td><td class="n">CN 4</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.760 Å, CN IV pyramidal)</td></tr>
+<tr><td>Sb³⁺ (Sb3+)</td><td class="n">CN 5</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.800 Å, CN V)</td></tr>
+<tr><td>Sb³⁺ (Sb3+)</td><td class="n">CN 6</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.760 Å, CN VI)</td></tr>
+<tr><td>Sb³⁺ (Sb3+)</td><td class="n">CN 7</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Sb³⁺ (Sb3+)</td><td class="n">CN 8</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Sb³⁺ (Sb3+)</td><td class="n">CN 9</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr id="Sb5" class="first"><td>Sb⁵⁺ (Sb5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.600 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag *: starred, most reliable</td></tr>
+<tr id="Te4" class="first"><td>Te⁴⁺ (Te4+)</td><td class="n">CN 3</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.520 Å, CN III)</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 4</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.660 Å, CN IV)</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 5</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 6</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.970 Å, CN VI)</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 7</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 8</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 9</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 10</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 11</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 12</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr id="Te6" class="first"><td>Te⁶⁺ (Te6+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.430 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag C: calculated</td></tr>
+<tr><td>Te⁶⁺ (Te6+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.560 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag *: starred, most reliable</td></tr>
+<tr id="I5" class="first"><td>I⁵⁺ (I5+)</td><td class="n">CN 3</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.440 Å, CN III pyramidal)</td></tr>
+<tr><td>I⁵⁺ (I5+)</td><td class="n">CN 6</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.950 Å, CN VI)</td></tr>
+<tr><td>I⁵⁺ (I5+)</td><td class="n">CN 7</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>I⁵⁺ (I5+)</td><td class="n">CN 8</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>I⁵⁺ (I5+)</td><td class="n">CN 9</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr id="I7" class="first"><td>I⁷⁺ (I7+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.420 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>I⁷⁺ (I7+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.530 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr id="Xe8" class="first"><td>Xe⁸⁺ (Xe8+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.400 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>Xe⁸⁺ (Xe8+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.480 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr id="Cs1" class="first"><td>Cs⁺ (Cs+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.670 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 7</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.740 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.780 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; no flag</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 10</td><td class="n"><b>radius 1.810 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN X; no flag</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 11</td><td class="n"><b>radius 1.850 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XI; no flag</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 12</td><td class="n"><b>radius 1.880 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XII; no flag</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 13</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 14</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 15</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 16</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 17</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 18</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 20</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Ba2" class="first"><td>Ba²⁺ (Ba2+)</td><td class="n">CN 4</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 5</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.350 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.380 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; flag C: calculated</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.420 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.470 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; no flag</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 10</td><td class="n"><b>radius 1.520 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN X; no flag</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 11</td><td class="n"><b>radius 1.570 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XI; no flag</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 12</td><td class="n"><b>radius 1.610 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XII; flag C: calculated</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 13</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 14</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="La3" class="first"><td>La³⁺ (La3+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.032 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>La³⁺ (La3+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.100 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>La³⁺ (La3+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.160 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr><td>La³⁺ (La3+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.216 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag R: from r³–volume plots</td></tr>
+<tr><td>La³⁺ (La3+)</td><td class="n">CN 10</td><td class="n"><b>radius 1.270 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN X; no flag</td></tr>
+<tr><td>La³⁺ (La3+)</td><td class="n">CN 11</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>La³⁺ (La3+)</td><td class="n">CN 12</td><td class="n"><b>radius 1.360 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XII; flag C: calculated</td></tr>
+<tr id="Ce3" class="first"><td>Ce³⁺ (Ce3+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.010 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Ce³⁺ (Ce3+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.070 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; flag E: estimated</td></tr>
+<tr><td>Ce³⁺ (Ce3+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.143 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr><td>Ce³⁺ (Ce3+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.196 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag R: from r³–volume plots</td></tr>
+<tr><td>Ce³⁺ (Ce3+)</td><td class="n">CN 10</td><td class="n"><b>radius 1.250 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN X; no flag</td></tr>
+<tr><td>Ce³⁺ (Ce3+)</td><td class="n">CN 11</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Ce³⁺ (Ce3+)</td><td class="n">CN 12</td><td class="n"><b>radius 1.340 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XII; flag C: calculated</td></tr>
+<tr id="Ce4" class="first"><td>Ce⁴⁺ (Ce4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.870 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Ce⁴⁺ (Ce4+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.970 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr><td>Ce⁴⁺ (Ce4+)</td><td class="n">CN 9</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Ce⁴⁺ (Ce4+)</td><td class="n">CN 10</td><td class="n"><b>radius 1.070 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN X; no flag</td></tr>
+<tr><td>Ce⁴⁺ (Ce4+)</td><td class="n">CN 12</td><td class="n"><b>radius 1.140 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XII; no flag</td></tr>
+<tr id="Pr3" class="first"><td>Pr³⁺ (Pr3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.990 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Pr³⁺ (Pr3+)</td><td class="n">CN 7</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Pr³⁺ (Pr3+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.126 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr><td>Pr³⁺ (Pr3+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.179 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag R: from r³–volume plots</td></tr>
+<tr><td>Pr³⁺ (Pr3+)</td><td class="n">CN 10</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Pr³⁺ (Pr3+)</td><td class="n">CN 11</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Pr³⁺ (Pr3+)</td><td class="n">CN 12</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Pr4" class="first"><td>Pr⁴⁺ (Pr4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.850 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Pr⁴⁺ (Pr4+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.960 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr id="Nd2" class="first"><td>Nd²⁺ (Nd2+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.290 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr><td>Nd²⁺ (Nd2+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.350 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; no flag</td></tr>
+<tr id="Nd3" class="first"><td>Nd³⁺ (Nd3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.983 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Nd³⁺ (Nd3+)</td><td class="n">CN 7</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Nd³⁺ (Nd3+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.109 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>Nd³⁺ (Nd3+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.163 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag R: from r³–volume plots</td></tr>
+<tr><td>Nd³⁺ (Nd3+)</td><td class="n">CN 10</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Nd³⁺ (Nd3+)</td><td class="n">CN 12</td><td class="n"><b>radius 1.270 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XII; flag E: estimated</td></tr>
+<tr id="Pm3" class="first"><td>Pm³⁺ (Pm3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.970 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Pm³⁺ (Pm3+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.093 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr><td>Pm³⁺ (Pm3+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.144 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag R: from r³–volume plots</td></tr>
+<tr id="Sm2" class="first"><td>Sm²⁺ (Sm2+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.220 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>Sm²⁺ (Sm2+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.270 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr><td>Sm²⁺ (Sm2+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.320 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; no flag</td></tr>
+<tr id="Sm3" class="first"><td>Sm³⁺ (Sm3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.958 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Sm³⁺ (Sm3+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.020 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; flag E: estimated</td></tr>
+<tr><td>Sm³⁺ (Sm3+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.079 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr><td>Sm³⁺ (Sm3+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.132 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag R: from r³–volume plots</td></tr>
+<tr><td>Sm³⁺ (Sm3+)</td><td class="n">CN 10</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Sm³⁺ (Sm3+)</td><td class="n">CN 12</td><td class="n"><b>radius 1.240 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XII; flag C: calculated</td></tr>
+<tr id="Eu2" class="first"><td>Eu²⁺ (Eu2+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.170 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Eu²⁺ (Eu2+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.200 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>Eu²⁺ (Eu2+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.250 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr><td>Eu²⁺ (Eu2+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.300 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; no flag</td></tr>
+<tr><td>Eu²⁺ (Eu2+)</td><td class="n">CN 10</td><td class="n"><b>radius 1.350 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN X; no flag</td></tr>
+<tr><td>Eu²⁺ (Eu2+)</td><td class="n">CN 12</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Eu3" class="first"><td>Eu³⁺ (Eu3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.947 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Eu³⁺ (Eu3+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.010 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>Eu³⁺ (Eu3+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.066 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr><td>Eu³⁺ (Eu3+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.120 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag R: from r³–volume plots</td></tr>
+<tr><td>Eu³⁺ (Eu3+)</td><td class="n">CN 10</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Gd3" class="first"><td>Gd³⁺ (Gd3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.938 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Gd³⁺ (Gd3+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.000 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>Gd³⁺ (Gd3+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.053 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr><td>Gd³⁺ (Gd3+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.107 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag RC: from r³–volume plots, calculated</td></tr>
+<tr><td>Gd³⁺ (Gd3+)</td><td class="n">CN 10</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Gd³⁺ (Gd3+)</td><td class="n">CN 11</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Tb3" class="first"><td>Tb³⁺ (Tb3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.923 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Tb³⁺ (Tb3+)</td><td class="n">CN 7</td><td class="n"><b>radius 0.980 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; flag E: estimated</td></tr>
+<tr><td>Tb³⁺ (Tb3+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.040 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr><td>Tb³⁺ (Tb3+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.095 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag R: from r³–volume plots</td></tr>
+<tr><td>Tb³⁺ (Tb3+)</td><td class="n">CN 10</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Tb4" class="first"><td>Tb⁴⁺ (Tb4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.760 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Tb⁴⁺ (Tb4+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.880 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr id="Dy2" class="first"><td>Dy²⁺ (Dy2+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.070 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Dy²⁺ (Dy2+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.130 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>Dy²⁺ (Dy2+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.190 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr id="Dy3" class="first"><td>Dy³⁺ (Dy3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.912 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Dy³⁺ (Dy3+)</td><td class="n">CN 7</td><td class="n"><b>radius 0.970 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>Dy³⁺ (Dy3+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.027 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr><td>Dy³⁺ (Dy3+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.083 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag R: from r³–volume plots</td></tr>
+<tr><td>Dy³⁺ (Dy3+)</td><td class="n">CN 10</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Ho3" class="first"><td>Ho³⁺ (Ho3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.901 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Ho³⁺ (Ho3+)</td><td class="n">CN 7</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Ho³⁺ (Ho3+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.015 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr><td>Ho³⁺ (Ho3+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.072 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag R: from r³–volume plots</td></tr>
+<tr><td>Ho³⁺ (Ho3+)</td><td class="n">CN 10</td><td class="n"><b>radius 1.120 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN X; no flag</td></tr>
+<tr id="Er3" class="first"><td>Er³⁺ (Er3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.890 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Er³⁺ (Er3+)</td><td class="n">CN 7</td><td class="n"><b>radius 0.945 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>Er³⁺ (Er3+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.004 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr><td>Er³⁺ (Er3+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.062 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag R: from r³–volume plots</td></tr>
+<tr><td>Er³⁺ (Er3+)</td><td class="n">CN 10</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Tm2" class="first"><td>Tm²⁺ (Tm2+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.030 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Tm²⁺ (Tm2+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.090 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr id="Tm3" class="first"><td>Tm³⁺ (Tm3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.880 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Tm³⁺ (Tm3+)</td><td class="n">CN 7</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Tm³⁺ (Tm3+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.994 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr><td>Tm³⁺ (Tm3+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.052 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag R: from r³–volume plots</td></tr>
+<tr><td>Tm³⁺ (Tm3+)</td><td class="n">CN 10</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Yb2" class="first"><td>Yb²⁺ (Yb2+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.020 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Yb²⁺ (Yb2+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.080 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; flag E: estimated</td></tr>
+<tr><td>Yb²⁺ (Yb2+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.140 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr id="Yb3" class="first"><td>Yb³⁺ (Yb3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.868 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>Yb³⁺ (Yb3+)</td><td class="n">CN 7</td><td class="n"><b>radius 0.925 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; flag E: estimated</td></tr>
+<tr><td>Yb³⁺ (Yb3+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.985 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr><td>Yb³⁺ (Yb3+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.042 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag R: from r³–volume plots</td></tr>
+<tr><td>Yb³⁺ (Yb3+)</td><td class="n">CN 10</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Lu3" class="first"><td>Lu³⁺ (Lu3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.861 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Lu³⁺ (Lu3+)</td><td class="n">CN 7</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Lu³⁺ (Lu3+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.977 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr><td>Lu³⁺ (Lu3+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.032 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag R: from r³–volume plots</td></tr>
+<tr><td>Lu³⁺ (Lu3+)</td><td class="n">CN 10</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Hf4" class="first"><td>Hf⁴⁺ (Hf4+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.580 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag R: from r³–volume plots</td></tr>
+<tr><td>Hf⁴⁺ (Hf4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.710 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Hf⁴⁺ (Hf4+)</td><td class="n">CN 7</td><td class="n"><b>radius 0.760 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>Hf⁴⁺ (Hf4+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.830 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr id="Ta3" class="first"><td>Ta³⁺ (Ta3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.720 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag E: estimated</td></tr>
+<tr id="Ta4" class="first"><td>Ta⁴⁺ (Ta4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.680 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag E: estimated</td></tr>
+<tr id="Ta5" class="first"><td>Ta⁵⁺ (Ta5+)</td><td class="n">CN 4</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Ta⁵⁺ (Ta5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.640 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Ta⁵⁺ (Ta5+)</td><td class="n">CN 7</td><td class="n"><b>radius 0.690 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>Ta⁵⁺ (Ta5+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.740 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr id="W4" class="first"><td>W⁴⁺ (W4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.660 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag RM: from r³–volume plots, from metallic oxides</td></tr>
+<tr id="W5" class="first"><td>W⁵⁺ (W5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.620 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr id="W6" class="first"><td>W⁶⁺ (W6+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.420 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag *: starred, most reliable</td></tr>
+<tr><td>W⁶⁺ (W6+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.510 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; no flag</td></tr>
+<tr><td>W⁶⁺ (W6+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.600 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag *: starred, most reliable</td></tr>
+<tr id="Re4" class="first"><td>Re⁴⁺ (Re4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.630 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag RM: from r³–volume plots, from metallic oxides</td></tr>
+<tr id="Re5" class="first"><td>Re⁵⁺ (Re5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.580 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag E: estimated</td></tr>
+<tr id="Re6" class="first"><td>Re⁶⁺ (Re6+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.550 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag E: estimated</td></tr>
+<tr id="Re7" class="first"><td>Re⁷⁺ (Re7+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.380 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>Re⁷⁺ (Re7+)</td><td class="n">CN 5</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Re⁷⁺ (Re7+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.530 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr id="Os4" class="first"><td>Os⁴⁺ (Os4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.630 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag RM: from r³–volume plots, from metallic oxides</td></tr>
+<tr id="Os5" class="first"><td>Os⁵⁺ (Os5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.575 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag E: estimated</td></tr>
+<tr id="Os6" class="first"><td>Os⁶⁺ (Os6+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.490 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; no flag</td></tr>
+<tr><td>Os⁶⁺ (Os6+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.545 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag E: estimated</td></tr>
+<tr id="Os7" class="first"><td>Os⁷⁺ (Os7+)</td><td class="n">CN 5</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Os⁷⁺ (Os7+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.525 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag E: estimated</td></tr>
+<tr id="Os8" class="first"><td>Os⁸⁺ (Os8+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.390 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>Os⁸⁺ (Os8+)</td><td class="n">CN 5</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Os⁸⁺ (Os8+)</td><td class="n">CN 6</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Ir3" class="first"><td>Ir³⁺ (Ir3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.680 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag E: estimated</td></tr>
+<tr id="Ir4" class="first"><td>Ir⁴⁺ (Ir4+)</td><td class="n">CN 4</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Ir⁴⁺ (Ir4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.625 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr id="Ir5" class="first"><td>Ir⁵⁺ (Ir5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.570 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag EM: estimated, from metallic oxides</td></tr>
+<tr id="Pt2" class="first"><td>Pt²⁺ (Pt2+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.600 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV square planar; no flag</td></tr>
+<tr><td>Pt²⁺ (Pt2+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.800 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag A: Ahrens (1952)</td></tr>
+<tr id="Pt4" class="first"><td>Pt⁴⁺ (Pt4+)</td><td class="n">CN 2</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Pt⁴⁺ (Pt4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.625 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr id="Pt5" class="first"><td>Pt⁵⁺ (Pt5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.570 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag RE: from r³–volume plots, estimated</td></tr>
+<tr id="Au1" class="first"><td>Au⁺ (Au+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.370 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag A: Ahrens (1952)</td></tr>
+<tr id="Au3" class="first"><td>Au³⁺ (Au3+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.680 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV square planar; no flag</td></tr>
+<tr><td>Au³⁺ (Au3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.850 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag A: Ahrens (1952)</td></tr>
+<tr id="Au5" class="first"><td>Au⁵⁺ (Au5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.570 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr id="Hg1" class="first"><td>Hg⁺ (Hg+)</td><td class="n">CN 3</td><td class="n"><b>radius 0.970 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN III; no flag</td></tr>
+<tr><td>Hg⁺ (Hg+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.190 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr id="Hg2" class="first"><td>Hg²⁺ (Hg2+)</td><td class="n">CN 2</td><td class="n"><b>radius 0.690 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN II; no flag</td></tr>
+<tr><td>Hg²⁺ (Hg2+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.960 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>Hg²⁺ (Hg2+)</td><td class="n">CN 5</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Hg²⁺ (Hg2+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.020 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Hg²⁺ (Hg2+)</td><td class="n">CN 7</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Hg²⁺ (Hg2+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.140 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr id="Tl1" class="first"><td>Tl⁺ (Tl+)</td><td class="n">CN 3</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 4</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 5</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 6</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 1.500 Å, CN VI)</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 7</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 8</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 1.590 Å, CN VIII)</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 9</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 10</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 11</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 12</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 1.700 Å, CN XII)</td></tr>
+<tr id="Tl3" class="first"><td>Tl³⁺ (Tl3+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.750 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>Tl³⁺ (Tl3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.885 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Tl³⁺ (Tl3+)</td><td class="n">CN 7</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Tl³⁺ (Tl3+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.980 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag C: calculated</td></tr>
+<tr id="Pb2" class="first"><td>Pb²⁺ (Pb2+)</td><td class="n">CN 3</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 4</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.980 Å, CN IV pyramidal)</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 5</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 6</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 1.190 Å, CN VI)</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 7</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 1.230 Å, CN VII)</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 8</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 1.290 Å, CN VIII)</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 9</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 1.350 Å, CN IX)</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 10</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 1.400 Å, CN X)</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 11</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 1.450 Å, CN XI)</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 12</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 1.490 Å, CN XII)</td></tr>
+<tr id="Pb4" class="first"><td>Pb⁴⁺ (Pb4+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.650 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; flag E: estimated</td></tr>
+<tr><td>Pb⁴⁺ (Pb4+)</td><td class="n">CN 5</td><td class="n"><b>radius 0.730 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN V; flag E: estimated</td></tr>
+<tr><td>Pb⁴⁺ (Pb4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.775 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Pb⁴⁺ (Pb4+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.940 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr id="Bi3" class="first"><td>Bi³⁺ (Bi3+)</td><td class="n">CN 3</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Bi³⁺ (Bi3+)</td><td class="n">CN 4</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Bi³⁺ (Bi3+)</td><td class="n">CN 5</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 0.960 Å, CN V)</td></tr>
+<tr><td>Bi³⁺ (Bi3+)</td><td class="n">CN 6</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 1.030 Å, CN VI)</td></tr>
+<tr><td>Bi³⁺ (Bi3+)</td><td class="n">CN 7</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Bi³⁺ (Bi3+)</td><td class="n">CN 8</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation: any single radius is rough (Shannon lists 1.170 Å, CN VIII)</td></tr>
+<tr><td>Bi³⁺ (Bi3+)</td><td class="n">CN 9</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Bi³⁺ (Bi3+)</td><td class="n">CN 10</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr><td>Bi³⁺ (Bi3+)</td><td class="n">CN 12</td><td class="n nil">radius: no single value</td><td class="why">lone-pair cation, and Shannon lists no radius at this CN</td></tr>
+<tr id="Bi5" class="first"><td>Bi⁵⁺ (Bi5+)</td><td class="n">CN 4</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Bi⁵⁺ (Bi5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.760 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag E: estimated</td></tr>
+<tr id="Po4" class="first"><td>Po⁴⁺ (Po4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.940 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Po⁴⁺ (Po4+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.080 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr id="Po6" class="first"><td>Po⁶⁺ (Po6+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.670 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag A: Ahrens (1952)</td></tr>
+<tr id="At7" class="first"><td>At⁷⁺ (At7+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.620 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag A: Ahrens (1952)</td></tr>
+<tr id="Fr1" class="first"><td>Fr⁺ (Fr+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.800 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag A: Ahrens (1952)</td></tr>
+<tr id="Ra2" class="first"><td>Ra²⁺ (Ra2+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.480 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr><td>Ra²⁺ (Ra2+)</td><td class="n">CN 12</td><td class="n"><b>radius 1.700 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XII; flag R: from r³–volume plots</td></tr>
+<tr id="Ac3" class="first"><td>Ac³⁺ (Ac3+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.120 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr id="Th4" class="first"><td>Th⁴⁺ (Th4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.940 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag C: calculated</td></tr>
+<tr><td>Th⁴⁺ (Th4+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.050 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag RC: from r³–volume plots, calculated</td></tr>
+<tr><td>Th⁴⁺ (Th4+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.090 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; flag *: starred, most reliable</td></tr>
+<tr><td>Th⁴⁺ (Th4+)</td><td class="n">CN 10</td><td class="n"><b>radius 1.130 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN X; flag E: estimated</td></tr>
+<tr><td>Th⁴⁺ (Th4+)</td><td class="n">CN 11</td><td class="n"><b>radius 1.180 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XI; flag C: calculated</td></tr>
+<tr><td>Th⁴⁺ (Th4+)</td><td class="n">CN 12</td><td class="n"><b>radius 1.210 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XII; flag C: calculated</td></tr>
+<tr id="Pa3" class="first"><td>Pa³⁺ (Pa3+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.040 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag E: estimated</td></tr>
+<tr id="Pa4" class="first"><td>Pa⁴⁺ (Pa4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.900 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Pa⁴⁺ (Pa4+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.010 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr id="Pa5" class="first"><td>Pa⁵⁺ (Pa5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.780 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Pa⁵⁺ (Pa5+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.910 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr><td>Pa⁵⁺ (Pa5+)</td><td class="n">CN 9</td><td class="n"><b>radius 0.950 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; no flag</td></tr>
+<tr id="U3" class="first"><td>U³⁺ (U3+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.025 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr id="U4" class="first"><td>U⁴⁺ (U4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.890 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>U⁴⁺ (U4+)</td><td class="n">CN 7</td><td class="n"><b>radius 0.950 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; flag E: estimated</td></tr>
+<tr><td>U⁴⁺ (U4+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.000 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R*: starred, most reliable, from r³–volume plots</td></tr>
+<tr><td>U⁴⁺ (U4+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.050 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; no flag</td></tr>
+<tr><td>U⁴⁺ (U4+)</td><td class="n">CN 10</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>U⁴⁺ (U4+)</td><td class="n">CN 12</td><td class="n"><b>radius 1.170 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN XII; flag E: estimated</td></tr>
+<tr id="U5" class="first"><td>U⁵⁺ (U5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.760 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>U⁵⁺ (U5+)</td><td class="n">CN 7</td><td class="n"><b>radius 0.840 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; flag E: estimated</td></tr>
+<tr id="U6" class="first"><td>U⁶⁺ (U6+)</td><td class="n">CN 2</td><td class="n"><b>radius 0.450 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN II; no flag</td></tr>
+<tr><td>U⁶⁺ (U6+)</td><td class="n">CN 4</td><td class="n"><b>radius 0.520 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IV; no flag</td></tr>
+<tr><td>U⁶⁺ (U6+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.730 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag *: starred, most reliable</td></tr>
+<tr><td>U⁶⁺ (U6+)</td><td class="n">CN 7</td><td class="n"><b>radius 0.810 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; flag E: estimated</td></tr>
+<tr><td>U⁶⁺ (U6+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.860 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr id="Np2" class="first"><td>Np²⁺ (Np2+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.100 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr id="Np3" class="first"><td>Np³⁺ (Np3+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.010 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr id="Np4" class="first"><td>Np⁴⁺ (Np4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.870 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Np⁴⁺ (Np4+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.980 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr id="Np5" class="first"><td>Np⁵⁺ (Np5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.750 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; no flag</td></tr>
+<tr><td>Np⁵⁺ (Np5+)</td><td class="n">CN 7</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Np⁵⁺ (Np5+)</td><td class="n">CN 8</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Np6" class="first"><td>Np⁶⁺ (Np6+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.720 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Np⁶⁺ (Np6+)</td><td class="n">CN 7</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr><td>Np⁶⁺ (Np6+)</td><td class="n">CN 8</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Np7" class="first"><td>Np⁷⁺ (Np7+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.710 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag A: Ahrens (1952)</td></tr>
+<tr id="Pu3" class="first"><td>Pu³⁺ (Pu3+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.000 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr id="Pu4" class="first"><td>Pu⁴⁺ (Pu4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.860 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Pu⁴⁺ (Pu4+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.960 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr id="Pu5" class="first"><td>Pu⁵⁺ (Pu5+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.740 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag E: estimated</td></tr>
+<tr id="Pu6" class="first"><td>Pu⁶⁺ (Pu6+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.710 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr id="Am2" class="first"><td>Am²⁺ (Am2+)</td><td class="n">CN 7</td><td class="n"><b>radius 1.210 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VII; no flag</td></tr>
+<tr><td>Am²⁺ (Am2+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.260 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr><td>Am²⁺ (Am2+)</td><td class="n">CN 9</td><td class="n"><b>radius 1.310 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN IX; no flag</td></tr>
+<tr id="Am3" class="first"><td>Am³⁺ (Am3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.975 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Am³⁺ (Am3+)</td><td class="n">CN 8</td><td class="n"><b>radius 1.090 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr><td>Am³⁺ (Am3+)</td><td class="n">CN 9</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Am4" class="first"><td>Am⁴⁺ (Am4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.850 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Am⁴⁺ (Am4+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.950 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr id="Cm3" class="first"><td>Cm³⁺ (Cm3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.970 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Cm³⁺ (Cm3+)</td><td class="n">CN 9</td><td class="n nil">radius: none</td><td class="why">Shannon lists no radius at this CN; do not borrow a neighbouring one</td></tr>
+<tr id="Cm4" class="first"><td>Cm⁴⁺ (Cm4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.850 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Cm⁴⁺ (Cm4+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.950 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr id="Bk3" class="first"><td>Bk³⁺ (Bk3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.960 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr id="Bk4" class="first"><td>Bk⁴⁺ (Bk4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.830 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Bk⁴⁺ (Bk4+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.930 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; flag R: from r³–volume plots</td></tr>
+<tr id="Cf3" class="first"><td>Cf³⁺ (Cf3+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.950 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr id="Cf4" class="first"><td>Cf⁴⁺ (Cf4+)</td><td class="n">CN 6</td><td class="n"><b>radius 0.821 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag R: from r³–volume plots</td></tr>
+<tr><td>Cf⁴⁺ (Cf4+)</td><td class="n">CN 8</td><td class="n"><b>radius 0.920 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VIII; no flag</td></tr>
+<tr id="No2" class="first"><td>No²⁺ (No2+)</td><td class="n">CN 6</td><td class="n"><b>radius 1.100 Å</b></td><td class="why">Shannon (1976) effective ionic radius, CN VI; flag E: estimated</td></tr>
+</tbody>
+</table></div>
+</main>
+<footer><div class="wrap">Alin is open source: <a href="https://github.com/SuperBladesman/Alin">github.com/SuperBladesman/Alin</a>, MIT licence for the code; the data come from the sources above, under their own terms. No cookies: visits are counted by <a href="https://www.goatcounter.com">GoatCounter</a>, which keeps no personal data. A companion to <a href="https://github.com/SuperBladesman/Eir">Eir</a>. Nik Reeves-McLaren, University of Sheffield.</div></footer>
+<script data-goatcounter="https://superbladesman.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

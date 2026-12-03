@@ -5,6 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alin: Shannon's ionic radii, checked</title>
 <meta name="description" content="Shannon's 1976 ionic radii checked against measured bond lengths, with calculators that say what they used. Open source, no cookies.">
+<link rel="canonical" href="https://superbladesman.github.io/Alin/">
+<link rel="alternate" type="text/html" href="values.html" title="Every recommended value as plain tables, no JavaScript">
+<link rel="alternate" type="text/csv" href="data/recommended.csv" title="Every recommended value as CSV">
+<link rel="help" type="text/plain" href="llms.txt" title="A plain-text guide to Alin">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset",
+ "name":"Alin: Shannon's ionic radii, checked against measured bond lengths",
+ "description":"Shannon's 1976 ionic radii compared with the bond lengths Gagné and Hawthorne measured in oxides and Gagné measured in nitrides, with a recommended bond length to each of nine anions and a recommended radius for 198 cations at each coordination number, each with the reason.",
+ "license":"https://github.com/SuperBladesman/Alin/blob/main/NOTICE.md",
+ "url":"https://superbladesman.github.io/Alin/",
+ "creator":{"@type":"Person","name":"Nik Reeves-McLaren","affiliation":{"@type":"Organization","name":"University of Sheffield"}},
+ "isAccessibleForFree":true,
+ "keywords":["ionic radii","Shannon radii","bond length","bond valence","coordination number","oxides","nitrides","halides","chalcogenides","crystallography"],
+ "isBasedOn":["https://doi.org/10.1107/S0567739476001551","https://doi.org/10.1107/S2052520624005080","https://doi.org/10.1039/D0SC06028C"],
+ "distribution":[{"@type":"DataDownload","encodingFormat":"text/html","contentUrl":"https://superbladesman.github.io/Alin/values.html"},
+  {"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://superbladesman.github.io/Alin/data/recommended.csv"},
+  {"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://superbladesman.github.io/Alin/data/alin-data.json"}]}
+</script>
 <style>
 @font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -176,7 +194,8 @@ footer .wrap{border-top:1px solid var(--div);padding-top:14px}
 <p class="kick">Alin</p>
 <h1>Shannon's ionic radii, checked against measured bond lengths</h1>
 <p class="lede">Shannon's 1976 radii hold up well. The ones he marked as most reliable still match today's measured bond lengths to within 0.3%. What makes sums run long, by about 1.3%, is the habit of adding 1.40 Å for oxygen. The same checks found and fixed errors in Eir's own reference data.</p>
-<div class="figs" id="figs"></div>
+<noscript><p class="lede">The periodic table, ion panels and calculators need JavaScript. Every value the ion panels recommend is also in <a href="values.html">plain tables</a> and a <a href="data/recommended.csv">CSV file</a>.</p></noscript>
+<div class="figs" id="figs"><div class="fig1"><b class="">0.30%</b><span>typical gap between Shannon&#x27;s most reliable radii and measured bond lengths</span></div><div class="fig1"><b class="hot">+1.3%</b><span>typical error of a Shannon sum with oxygen at the usual 1.40 Å</span></div><div class="fig1"><b class="">1.371 Å</b><span>the oxygen radius the measurements imply</span></div><div class="fig1"><b class="hot">6 of 14</b><span>disputed bond lengths in Eir, corrected from the original papers&#x27; data</span></div><div class="fig1"><b class="">32</b><span>nitride bond valence parameters now taken from Gagné (2021)</span></div></div>
 </div></header>
 
 <section class="band" style="padding-top:0"><div class="wrap wide">
@@ -240,11 +259,11 @@ footer .wrap{border-top:1px solid var(--div);padding-top:14px}
 
 <section class="band" id="guide"><div class="wrap">
 <h2>Which value should I use?</h2>
-<p class="lede">It depends on the job. Each ion panel above recommends a bond length and a radius at the coordination you choose, says why, and says so when no single value will do. These are the rules behind it.</p>
+<p class="lede">It depends on the job. Each ion panel above recommends a bond length and a radius at the coordination you choose, says why, and says so when no single value will do. These are the rules behind it. Every recommendation is also in <a href="values.html">plain tables</a> that need no JavaScript, and in <a href="data/recommended.csv">CSV</a>.</p>
 <div class="list">
-<div class="item"><span class="tag">Bond length</span><div><h3>Measured first, then bond valence, then Shannon</h3><p>Where Gagné measured at least ten polyhedra, use his mean. Otherwise use the bond valence length from the parameters Eir uses, and failing that, Shannon's radius plus the anion's; a mean over one or two polyhedra is used only when there is nothing else. That order is the one the measurements support. On the <span id="g_n"></span> oxide configurations Gagné measured fewer than ten times, bond valence lands a median <span id="g_bv"></span>% from his mean, against <span id="g_s1"></span>% for Shannon's radius plus 1.366 Å and <span id="g_s0"></span>% with 1.40 Å. Over all <span id="g_nn"></span> nitride configurations Gagné measured, it is <span id="g_nbv"></span>% against <span id="g_ns"></span>%, with N³⁻ at 1.46 Å.</p>
+<div class="item"><span class="tag">Bond length</span><div><h3>Measured first, then bond valence, then Shannon</h3><p>Where Gagné measured at least ten polyhedra, use his mean. Otherwise use the bond valence length from the parameters Eir uses, and failing that, Shannon's radius plus the anion's; a mean over one or two polyhedra is used only when there is nothing else. That order is the one the measurements support. On the <span id="g_n">94</span> oxide configurations Gagné measured fewer than ten times, bond valence lands a median <span id="g_bv">0.30</span>% from his mean, against <span id="g_s1">0.96</span>% for Shannon's radius plus 1.366 Å and <span id="g_s0">1.49</span>% with 1.40 Å. Over all <span id="g_nn">96</span> nitride configurations Gagné measured, it is <span id="g_nbv">0.80</span>% against <span id="g_ns">2.41</span>%, with N³⁻ at 1.46 Å.</p>
 <details><summary>Cautions</summary><p>Gagné and Hawthorne fitted the oxide parameters, and Gagné the nitride ones, to these same surveys, and the 1.366 Å oxygen radius was set from them too, so every one of these comparisons is flattered. For halides and chalcogenides nothing measured tests the order at all. Ten polyhedra is a judgement, not a measured threshold: it is the number Eir uses before a nitride fit of Gagné's replaces an older parameter. Lone-pair cations are left out of these figures, because no single value suits them.</p></details></div></div>
-<div class="item"><span class="tag">Radius</span><div><h3>Shannon's, read with his flag</h3><p>Use his radius at the coordination and shape you mean, never a neighbour's. <span id="g_fl"></span></p></div></div>
+<div class="item"><span class="tag">Radius</span><div><h3>Shannon's, read with his flag</h3><p>Use his radius at the coordination and shape you mean, never a neighbour's. <span id="g_fl">In oxides, once 1.366 Å is added for oxygen, his starred radii sit a median 0.28% from measured bond lengths and those from his plots of cell volume 0.32%; unflagged, estimated and calculated radii 1.03%, 1.06% and 1.32%. Of the 21 radii he took from Ahrens, only two have enough measurements to test, both for lone-pair cations, and they miss by 17.46%. The panel quotes the figure for the flag in front of you.</span></p></div></div>
 <div class="item"><span class="tag">Tolerance factor</span><div><h3>Shannon's radii throughout, oxygen at 1.40 Å</h3><p>The published ranges were drawn with Shannon's radii as they are, so a better oxygen radius moves you against them. The calculator below says so when you use one.</p></div></div>
 <div class="item"><span class="tag">Dopant</span><div><h3>Like with like</h3><p>Compare measured means at the same coordination where both ions have them, otherwise radii at the same coordination and shape. Charge is a separate question.</p></div></div>
 <div class="item"><span class="tag">Parameters</span><div><h3>The set Eir uses</h3><p>Gagné and Hawthorne (2015) for oxides and Gagné (2021) for nitrides where his fits rest on enough polyhedra; then Brown's compilation by a published ranking, with Chen and Adams (2017) filling gaps and replacing unpublished values, and Brown (2009) and Gilson and Burns (2021) for one pair each (<a href="https://github.com/SuperBladesman/Eir/blob/main/Data/README.md">Eir's data notes</a>). Rows Brown marks for one setting, such as a distance cut-off, apply only there.</p></div></div>
@@ -331,13 +350,6 @@ const SUP={1:'⁺',2:'²⁺',3:'³⁺',4:'⁴⁺',5:'⁵⁺',6:'⁶⁺',7:'⁷�
 const ion=(e,v)=>e+SUP[v];
 const fmt=(x,d=2)=>{if(x==null)return '–';const a=Math.abs(x).toFixed(d);return (+a===0?'':x>0?'+':'−')+a};
 const H=D.headline;
-document.getElementById('figs').innerHTML=[
- ['0.30%','typical gap between Shannon\'s most reliable radii and measured bond lengths'],
- [fmt(H.med140,1)+'%','typical error of a Shannon sum with oxygen at the usual 1.40 Å','hot'],
- [H.ro_med.toFixed(3)+' Å','the oxygen radius the measurements imply'],
- ['6 of 14','disputed bond lengths in Eir, corrected from the original papers\' data','hot'],
- ['32','nitride bond valence parameters now taken from Gagné (2021)']
-].map(([b,s,c])=>'<div class="fig1"><b class="'+(c||'')+'">'+esc(b)+'</b><span>'+esc(s)+'</span></div>').join('');
 
 {const c=document.getElementById('ramp').getContext('2d');for(let x=0;x<360;x++){c.fillStyle=vik(x/359);c.fillRect(x,0,1,12)}}
 
@@ -547,7 +559,7 @@ function drawIon(){
    const m=M.find(x=>x[0]===rc),sh=shPick(d,rc),others=d.sh.filter(x=>x[0]===rc&&x!==sh),ar=an==='O'?1.366:ANI[an].r,Lb=bv?bvL(bv,d.v,rc):null,
     spread=m&&m[4]!=null&&m[5]!=null?m[5]-m[4]:null,tight=spread!=null&&spread<=0.2,
     noBV=PL.length?'Eir holds no bond valence parameters for this pair (the table below lists '+PL.length+' it doesn\'t use)':'there are no published bond valence parameters for this pair',
-    none=MEASURED.has(an)?'Gagné measured nothing at this coordination':'Gagné\'s surveys cover bonds to O and N only, so nothing measured checks it';
+    none=MEASURED.has(an)?'Gagné measured nothing at this coordination':'Gagné\'s surveys cover bonds to O and N only, and nothing measured checks it';
    let bl,blw;
    if(d.lp&&!tight){bl='No single value';blw='A lone-pair cation: its short bonds and the long contacts on the lone-pair side are different things, and one length can\'t describe both.'+(m?' Gagné\'s mean over '+nm(m[3])+' is '+m[1].toFixed(3)+' Å'+(spread!=null?', with single bonds from '+m[4].toFixed(2)+' to '+m[5].toFixed(2)+' Å':'')+'.':' '+none+'.')+' A bond valence sum, which weights each contact by its length, does better.'}
    else if(m&&m[3]>=10){bl=m[1].toFixed(3)+' Å';blw='Gagné\'s measured mean over '+nm(m[3])+'.'+(d.lp?' A lone-pair cation, but here every bond is short ('+m[4].toFixed(2)+' to '+m[5].toFixed(2)+' Å), so the mean describes them.':'')+(Lb?' Bond valence predicts '+Lb.toFixed(3)+' Å, '+cmp(Lb,m[1])+'.':'')}
@@ -764,22 +776,10 @@ function tourO(){const A=D.ions.Sr2,B=D.ions.Ti4,a12=A.sh.find(x=>x[0]===12),a8=
 const TOURS=[tourCo(),tourSe(),tourO()];
 document.getElementById('tourbox').innerHTML=TOURS.map((x,i)=>'<div class="tour"><h3>'+x.t+'</h3><p>'+x.p+'</p><button class="go" data-i="'+i+'">'+x.btn+'</button><details><summary>More detail</summary>'+x.more+'</details></div>').join('');
 document.getElementById('tourbox').addEventListener('click',e=>{const b=e.target.closest('button.go');if(b)TOURS[+b.dataset.i].go()});
-// ---------- the evidence behind 'which value should I use?' ----------
-{const med=v=>{const s=v.slice().sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):NaN};
- const a=[],b=[],c=[],na=[],nb=[];
- for(const d of IONS){if(d.lp)continue;
-  if(d.bv)for(const m of d.m){if(m[3]>=10)continue;const sh=shPick(d,m[0]);if(!sh)continue;
-   a.push(Math.abs(bvL(d.bv,d.v,m[0])-m[1])/m[1]*100);b.push(Math.abs(sh[2]+1.366-m[1])/m[1]*100);c.push(Math.abs(sh[2]+1.40-m[1])/m[1]*100)}
-  const pn=bvOf(d,'N');if(pn)for(const m of (d.mN||[])){const sh=shPick(d,m[0]);if(!sh)continue;
-   na.push(Math.abs(bvL(pn,d.v,m[0])-m[1])/m[1]*100);nb.push(Math.abs(sh[2]+ANI.N.r-m[1])/m[1]*100)}}
- const t=(id,v)=>{document.getElementById(id).textContent=v};
- t('g_n',a.length);t('g_bv',med(a).toFixed(2));t('g_s1',med(b).toFixed(2));t('g_s0',med(c).toFixed(2));t('g_nbv',med(na).toFixed(2));t('g_ns',med(nb).toFixed(2));t('g_nn',na.length);
- const F=Object.fromEntries((D.flags||[]).map(x=>[x[0],x]));const f=k=>F[k]?F[k][2].toFixed(2)+'%':'–';
- t('g_fl','In oxides, once 1.366 Å is added for oxygen, his starred radii sit a median '+f('R*')+' from measured bond lengths and those from his plots of cell volume '+f('R')+'; unflagged, estimated and calculated radii '+f('-')+', '+f('E')+' and '+f('C')+'. Of the 21 radii he took from Ahrens, only two have enough measurements to test, both for lone-pair cations, and they miss by '+f('A')+'. The panel quotes the figure for the flag in front of you.')}
 
 }
 </script>
-<footer><div class="wrap">Alin is open source: <a href="https://github.com/SuperBladesman/Alin">github.com/SuperBladesman/Alin</a>, MIT licence for the code, with every number traced to its source above. No cookies: visits are counted by <a href="https://www.goatcounter.com">GoatCounter</a>, which keeps no personal data. A companion to <a href="https://github.com/SuperBladesman/Eir">Eir</a>. Nik Reeves-McLaren, University of Sheffield.</div></footer>
+<footer><div class="wrap">Alin is open source: <a href="https://github.com/SuperBladesman/Alin">github.com/SuperBladesman/Alin</a>, MIT licence for the code, with every number traced to its source above. No cookies: visits are counted by <a href="https://www.goatcounter.com">GoatCounter</a>, which keeps no personal data. A companion to <a href="https://github.com/SuperBladesman/Eir">Eir</a>. Recommended values without JavaScript: <a href="values.html">plain tables</a>, <a href="data/recommended.csv">CSV</a>, <a href="llms.txt">llms.txt</a>. Nik Reeves-McLaren, University of Sheffield.</div></footer>
 <script data-goatcounter="https://superbladesman.goatcounter.com/count" async src="js/count.js"></script>
 </body>
 </html>

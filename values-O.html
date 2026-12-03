@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alin: recommended cation–O²⁻ bond lengths</title>
+<meta name="description" content="Recommended cation–O²⁻ bond lengths for every cation and coordination number, with the reason for each.">
+<link rel="canonical" href="https://superbladesman.github.io/Alin/values-O.html">
+<link rel="alternate" type="text/csv" href="data/recommended.csv" title="All recommended values as CSV">
+<style>
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:dark;--bg:#0D1925;--band:#0F2236;--rule:#1A446D;--div:#122D48;--ink:#ECEDEE;--body:#C5C9D2;--lab:#A3B1CA;--quiet:#7494C9;--acc:#F29D6D;--acc2:#FDAFA7;--on:#011959;--meas:#ECEDEE;--sh:#F19D6B;--bvc:#FACCFA}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--body);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--ink);line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:20ch}
+h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:12px}
+h3{font-size:19px;margin-bottom:6px}
+a{color:var(--acc)}
+a:hover{color:var(--acc2)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--body);max-width:68ch;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{color:var(--lab);font-weight:400;text-align:left;border-bottom:1px solid var(--rule);padding:6px 8px;vertical-align:bottom}
+td{border-bottom:1px solid var(--div);padding:6px 8px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td b{color:var(--ink)}
+.kick{color:var(--acc);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px;margin:0 0 10px}
+footer{padding:22px max(5vw,16px) 40px;color:var(--lab);font-size:14px}
+footer .wrap{border-top:1px solid var(--div);padding-top:14px}
+
+main.wrap{padding:8px 24px 40px}
+.band .wrap,footer .wrap{padding-left:24px;padding-right:24px}
+.rules{max-width:80ch}
+.rules li{margin:.4em 0}
+.jump{display:flex;flex-wrap:wrap;gap:4px 12px;margin:14px 0 22px;font-size:15px}
+.scroll{overflow-x:auto}
+table.plain{font-size:14px}
+table.plain td.why{color:var(--lab);font-size:13px;min-width:18em}
+table.plain td.nil{color:var(--quiet)}
+table.plain tr.first td{border-top:1px solid var(--rule)}
+
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<p class="kick"><a href="./">Alin</a> · <a href="values.html">plain tables</a></p>
+<h1>Recommended bond lengths to O²⁻</h1>
+<p class="lede">The cation–O²⁻ bond length Alin recommends for each cation and coordination number, with the reason. Measured means come from Gagné and Hawthorne's survey. 540 of 612 rows have a value. How each is chosen, and the cautions, are on the <a href="values.html">plain tables</a> page; radii are on <a href="values-radii.html">their own page</a>.</p>
+</div></header>
+<main class="wrap">
+<nav class="jump" aria-label="Ions"><a href="#H1">H⁺</a> <a href="#Li1">Li⁺</a> <a href="#Be2">Be²⁺</a> <a href="#B3">B³⁺</a> <a href="#C4">C⁴⁺</a> <a href="#N3">N³⁺</a> <a href="#N5">N⁵⁺</a> <a href="#F7">F⁷⁺</a> <a href="#Na1">Na⁺</a> <a href="#Mg2">Mg²⁺</a> <a href="#Al3">Al³⁺</a> <a href="#Si4">Si⁴⁺</a> <a href="#P3">P³⁺</a> <a href="#P5">P⁵⁺</a> <a href="#S4">S⁴⁺</a> <a href="#S6">S⁶⁺</a> <a href="#Cl3">Cl³⁺</a> <a href="#Cl5">Cl⁵⁺</a> <a href="#Cl7">Cl⁷⁺</a> <a href="#K1">K⁺</a> <a href="#Ca2">Ca²⁺</a> <a href="#Sc3">Sc³⁺</a> <a href="#Ti2">Ti²⁺</a> <a href="#Ti3">Ti³⁺</a> <a href="#Ti4">Ti⁴⁺</a> <a href="#V2">V²⁺</a> <a href="#V3">V³⁺</a> <a href="#V4">V⁴⁺</a> <a href="#V5">V⁵⁺</a> <a href="#Cr2">Cr²⁺</a> <a href="#Cr3">Cr³⁺</a> <a href="#Cr4">Cr⁴⁺</a> <a href="#Cr5">Cr⁵⁺</a> <a href="#Cr6">Cr⁶⁺</a> <a href="#Mn2">Mn²⁺</a> <a href="#Mn3">Mn³⁺</a> <a href="#Mn4">Mn⁴⁺</a> <a href="#Mn5">Mn⁵⁺</a> <a href="#Mn6">Mn⁶⁺</a> <a href="#Mn7">Mn⁷⁺</a> <a href="#Fe2">Fe²⁺</a> <a href="#Fe3">Fe³⁺</a> <a href="#Fe4">Fe⁴⁺</a> <a href="#Fe6">Fe⁶⁺</a> <a href="#Co1">Co⁺</a> <a href="#Co2">Co²⁺</a> <a href="#Co3">Co³⁺</a> <a href="#Co4">Co⁴⁺</a> <a href="#Ni2">Ni²⁺</a> <a href="#Ni3">Ni³⁺</a> <a href="#Ni4">Ni⁴⁺</a> <a href="#Cu1">Cu⁺</a> <a href="#Cu2">Cu²⁺</a> <a href="#Cu3">Cu³⁺</a> <a href="#Zn2">Zn²⁺</a> <a href="#Ga3">Ga³⁺</a> <a href="#Ge2">Ge²⁺</a> <a href="#Ge4">Ge⁴⁺</a> <a href="#As3">As³⁺</a> <a href="#As5">As⁵⁺</a> <a href="#Se4">Se⁴⁺</a> <a href="#Se6">Se⁶⁺</a> <a href="#Br3">Br³⁺</a> <a href="#Br5">Br⁵⁺</a> <a href="#Br7">Br⁷⁺</a> <a href="#Rb1">Rb⁺</a> <a href="#Sr2">Sr²⁺</a> <a href="#Y3">Y³⁺</a> <a href="#Zr4">Zr⁴⁺</a> <a href="#Nb3">Nb³⁺</a> <a href="#Nb4">Nb⁴⁺</a> <a href="#Nb5">Nb⁵⁺</a> <a href="#Mo3">Mo³⁺</a> <a href="#Mo4">Mo⁴⁺</a> <a href="#Mo5">Mo⁵⁺</a> <a href="#Mo6">Mo⁶⁺</a> <a href="#Tc4">Tc⁴⁺</a> <a href="#Tc5">Tc⁵⁺</a> <a href="#Tc7">Tc⁷⁺</a> <a href="#Ru3">Ru³⁺</a> <a href="#Ru4">Ru⁴⁺</a> <a href="#Ru5">Ru⁵⁺</a> <a href="#Ru7">Ru⁷⁺</a> <a href="#Ru8">Ru⁸⁺</a> <a href="#Rh3">Rh³⁺</a> <a href="#Rh4">Rh⁴⁺</a> <a href="#Rh5">Rh⁵⁺</a> <a href="#Pd1">Pd⁺</a> <a href="#Pd2">Pd²⁺</a> <a href="#Pd3">Pd³⁺</a> <a href="#Pd4">Pd⁴⁺</a> <a href="#Ag1">Ag⁺</a> <a href="#Ag2">Ag²⁺</a> <a href="#Ag3">Ag³⁺</a> <a href="#Cd2">Cd²⁺</a> <a href="#In3">In³⁺</a> <a href="#Sn2">Sn²⁺</a> <a href="#Sn4">Sn⁴⁺</a> <a href="#Sb3">Sb³⁺</a> <a href="#Sb5">Sb⁵⁺</a> <a href="#Te4">Te⁴⁺</a> <a href="#Te6">Te⁶⁺</a> <a href="#I5">I⁵⁺</a> <a href="#I7">I⁷⁺</a> <a href="#Xe8">Xe⁸⁺</a> <a href="#Cs1">Cs⁺</a> <a href="#Ba2">Ba²⁺</a> <a href="#La3">La³⁺</a> <a href="#Ce3">Ce³⁺</a> <a href="#Ce4">Ce⁴⁺</a> <a href="#Pr3">Pr³⁺</a> <a href="#Pr4">Pr⁴⁺</a> <a href="#Nd2">Nd²⁺</a> <a href="#Nd3">Nd³⁺</a> <a href="#Pm3">Pm³⁺</a> <a href="#Sm2">Sm²⁺</a> <a href="#Sm3">Sm³⁺</a> <a href="#Eu2">Eu²⁺</a> <a href="#Eu3">Eu³⁺</a> <a href="#Gd3">Gd³⁺</a> <a href="#Tb3">Tb³⁺</a> <a href="#Tb4">Tb⁴⁺</a> <a href="#Dy2">Dy²⁺</a> <a href="#Dy3">Dy³⁺</a> <a href="#Ho3">Ho³⁺</a> <a href="#Er3">Er³⁺</a> <a href="#Tm2">Tm²⁺</a> <a href="#Tm3">Tm³⁺</a> <a href="#Yb2">Yb²⁺</a> <a href="#Yb3">Yb³⁺</a> <a href="#Lu3">Lu³⁺</a> <a href="#Hf4">Hf⁴⁺</a> <a href="#Ta3">Ta³⁺</a> <a href="#Ta4">Ta⁴⁺</a> <a href="#Ta5">Ta⁵⁺</a> <a href="#W4">W⁴⁺</a> <a href="#W5">W⁵⁺</a> <a href="#W6">W⁶⁺</a> <a href="#Re4">Re⁴⁺</a> <a href="#Re5">Re⁵⁺</a> <a href="#Re6">Re⁶⁺</a> <a href="#Re7">Re⁷⁺</a> <a href="#Os4">Os⁴⁺</a> <a href="#Os5">Os⁵⁺</a> <a href="#Os6">Os⁶⁺</a> <a href="#Os7">Os⁷⁺</a> <a href="#Os8">Os⁸⁺</a> <a href="#Ir3">Ir³⁺</a> <a href="#Ir4">Ir⁴⁺</a> <a href="#Ir5">Ir⁵⁺</a> <a href="#Pt2">Pt²⁺</a> <a href="#Pt4">Pt⁴⁺</a> <a href="#Pt5">Pt⁵⁺</a> <a href="#Au1">Au⁺</a> <a href="#Au3">Au³⁺</a> <a href="#Au5">Au⁵⁺</a> <a href="#Hg1">Hg⁺</a> <a href="#Hg2">Hg²⁺</a> <a href="#Tl1">Tl⁺</a> <a href="#Tl3">Tl³⁺</a> <a href="#Pb2">Pb²⁺</a> <a href="#Pb4">Pb⁴⁺</a> <a href="#Bi3">Bi³⁺</a> <a href="#Bi5">Bi⁵⁺</a> <a href="#Po4">Po⁴⁺</a> <a href="#Po6">Po⁶⁺</a> <a href="#At7">At⁷⁺</a> <a href="#Fr1">Fr⁺</a> <a href="#Ra2">Ra²⁺</a> <a href="#Ac3">Ac³⁺</a> <a href="#Th4">Th⁴⁺</a> <a href="#Pa3">Pa³⁺</a> <a href="#Pa4">Pa⁴⁺</a> <a href="#Pa5">Pa⁵⁺</a> <a href="#U3">U³⁺</a> <a href="#U4">U⁴⁺</a> <a href="#U5">U⁵⁺</a> <a href="#U6">U⁶⁺</a> <a href="#Np2">Np²⁺</a> <a href="#Np3">Np³⁺</a> <a href="#Np4">Np⁴⁺</a> <a href="#Np5">Np⁵⁺</a> <a href="#Np6">Np⁶⁺</a> <a href="#Np7">Np⁷⁺</a> <a href="#Pu3">Pu³⁺</a> <a href="#Pu4">Pu⁴⁺</a> <a href="#Pu5">Pu⁵⁺</a> <a href="#Pu6">Pu⁶⁺</a> <a href="#Am2">Am²⁺</a> <a href="#Am3">Am³⁺</a> <a href="#Am4">Am⁴⁺</a> <a href="#Cm3">Cm³⁺</a> <a href="#Cm4">Cm⁴⁺</a> <a href="#Bk3">Bk³⁺</a> <a href="#Bk4">Bk⁴⁺</a> <a href="#Cf3">Cf³⁺</a> <a href="#Cf4">Cf⁴⁺</a> <a href="#No2">No²⁺</a></nav>
+<div class="scroll"><table class="plain">
+<thead><tr><th>Ion</th><th class="n">CN</th><th class="n">Bond length to O²⁻</th><th>Why</th></tr></thead>
+<tbody>
+<tr id="H1" class="first"><td>H⁺ (H+)</td><td class="n">CN 1</td><td class="n"><b>H–O 0.918 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>H⁺ (H+)</td><td class="n">CN 2</td><td class="n"><b>H–O 1.370 Å</b></td><td class="why">measured mean over 219 polyhedra (Gagné)</td></tr>
+<tr><td>H⁺ (H+)</td><td class="n">CN 3</td><td class="n"><b>H–O 1.387 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.916 Å over only 2 polyhedra</td></tr>
+<tr><td>H⁺ (H+)</td><td class="n">CN 4</td><td class="n"><b>H–O 1.510 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.232 Å over only 2 polyhedra</td></tr>
+<tr id="Li1" class="first"><td>Li⁺ (Li+)</td><td class="n">CN 3</td><td class="n"><b>Li–O 1.767 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.913 Å over only 4 polyhedra</td></tr>
+<tr><td>Li⁺ (Li+)</td><td class="n">CN 4</td><td class="n"><b>Li–O 1.972 Å</b></td><td class="why">measured mean over 419 polyhedra (Gagné)</td></tr>
+<tr><td>Li⁺ (Li+)</td><td class="n">CN 5</td><td class="n"><b>Li–O 2.108 Å</b></td><td class="why">measured mean over 91 polyhedra (Gagné)</td></tr>
+<tr><td>Li⁺ (Li+)</td><td class="n">CN 6</td><td class="n"><b>Li–O 2.178 Å</b></td><td class="why">measured mean over 173 polyhedra (Gagné)</td></tr>
+<tr><td>Li⁺ (Li+)</td><td class="n">CN 7</td><td class="n"><b>Li–O 2.311 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.331 Å over only 2 polyhedra</td></tr>
+<tr><td>Li⁺ (Li+)</td><td class="n">CN 8</td><td class="n"><b>Li–O 2.397 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.513 Å over only 1 polyhedron</td></tr>
+<tr id="Be2" class="first"><td>Be²⁺ (Be2+)</td><td class="n">CN 3</td><td class="n"><b>Be–O 1.549 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.550 Å over only 8 polyhedra</td></tr>
+<tr><td>Be²⁺ (Be2+)</td><td class="n">CN 4</td><td class="n"><b>Be–O 1.637 Å</b></td><td class="why">measured mean over 161 polyhedra (Gagné)</td></tr>
+<tr><td>Be²⁺ (Be2+)</td><td class="n">CN 6</td><td class="n"><b>Be–O 1.755 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="B3" class="first"><td>B³⁺ (B3+)</td><td class="n">CN 3</td><td class="n"><b>B–O 1.372 Å</b></td><td class="why">measured mean over 852 polyhedra (Gagné)</td></tr>
+<tr><td>B³⁺ (B3+)</td><td class="n">CN 4</td><td class="n"><b>B–O 1.475 Å</b></td><td class="why">measured mean over 672 polyhedra (Gagné)</td></tr>
+<tr><td>B³⁺ (B3+)</td><td class="n">CN 6</td><td class="n"><b>B–O 1.619 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="C4" class="first"><td>C⁴⁺ (C4+)</td><td class="n">CN 3</td><td class="n"><b>C–O 1.284 Å</b></td><td class="why">measured mean over 389 polyhedra (Gagné)</td></tr>
+<tr><td>C⁴⁺ (C4+)</td><td class="n">CN 4</td><td class="n"><b>C–O 1.398 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>C⁴⁺ (C4+)</td><td class="n">CN 6</td><td class="n"><b>C–O 1.560 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="N3" class="first"><td>N³⁺ (N3+)</td><td class="n">CN 6</td><td class="n"><b>N–O 1.617 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="N5" class="first"><td>N⁵⁺ (N5+)</td><td class="n">CN 3</td><td class="n"><b>N–O 1.247 Å</b></td><td class="why">measured mean over 468 polyhedra (Gagné)</td></tr>
+<tr><td>N⁵⁺ (N5+)</td><td class="n">CN 4</td><td class="n"><b>N–O 1.384 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.385 Å over only 3 polyhedra</td></tr>
+<tr><td>N⁵⁺ (N5+)</td><td class="n">CN 6</td><td class="n"><b>N–O 1.580 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="F7" class="first"><td>F⁷⁺ (F7+)</td><td class="n">CN 6</td><td class="n"><b>F–O 1.446 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Na1" class="first"><td>Na⁺ (Na+)</td><td class="n">CN 3</td><td class="n"><b>Na–O 2.156 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.307 Å over only 7 polyhedra</td></tr>
+<tr><td>Na⁺ (Na+)</td><td class="n">CN 4</td><td class="n"><b>Na–O 2.359 Å</b></td><td class="why">measured mean over 131 polyhedra (Gagné)</td></tr>
+<tr><td>Na⁺ (Na+)</td><td class="n">CN 5</td><td class="n"><b>Na–O 2.413 Å</b></td><td class="why">measured mean over 142 polyhedra (Gagné)</td></tr>
+<tr><td>Na⁺ (Na+)</td><td class="n">CN 6</td><td class="n"><b>Na–O 2.441 Å</b></td><td class="why">measured mean over 920 polyhedra (Gagné)</td></tr>
+<tr><td>Na⁺ (Na+)</td><td class="n">CN 7</td><td class="n"><b>Na–O 2.541 Å</b></td><td class="why">measured mean over 193 polyhedra (Gagné)</td></tr>
+<tr><td>Na⁺ (Na+)</td><td class="n">CN 8</td><td class="n"><b>Na–O 2.599 Å</b></td><td class="why">measured mean over 201 polyhedra (Gagné)</td></tr>
+<tr><td>Na⁺ (Na+)</td><td class="n">CN 9</td><td class="n"><b>Na–O 2.686 Å</b></td><td class="why">measured mean over 50 polyhedra (Gagné)</td></tr>
+<tr><td>Na⁺ (Na+)</td><td class="n">CN 10</td><td class="n"><b>Na–O 2.741 Å</b></td><td class="why">measured mean over 17 polyhedra (Gagné)</td></tr>
+<tr><td>Na⁺ (Na+)</td><td class="n">CN 12</td><td class="n"><b>Na–O 2.795 Å</b></td><td class="why">measured mean over 21 polyhedra (Gagné)</td></tr>
+<tr id="Mg2" class="first"><td>Mg²⁺ (Mg2+)</td><td class="n">CN 4</td><td class="n"><b>Mg–O 1.939 Å</b></td><td class="why">measured mean over 12 polyhedra (Gagné)</td></tr>
+<tr><td>Mg²⁺ (Mg2+)</td><td class="n">CN 5</td><td class="n"><b>Mg–O 2.044 Å</b></td><td class="why">measured mean over 24 polyhedra (Gagné)</td></tr>
+<tr><td>Mg²⁺ (Mg2+)</td><td class="n">CN 6</td><td class="n"><b>Mg–O 2.089 Å</b></td><td class="why">measured mean over 426 polyhedra (Gagné)</td></tr>
+<tr><td>Mg²⁺ (Mg2+)</td><td class="n">CN 8</td><td class="n"><b>Mg–O 2.222 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.255 Å over only 7 polyhedra</td></tr>
+<tr id="Al3" class="first"><td>Al³⁺ (Al3+)</td><td class="n">CN 4</td><td class="n"><b>Al–O 1.746 Å</b></td><td class="why">measured mean over 306 polyhedra (Gagné)</td></tr>
+<tr><td>Al³⁺ (Al3+)</td><td class="n">CN 5</td><td class="n"><b>Al–O 1.842 Å</b></td><td class="why">measured mean over 31 polyhedra (Gagné)</td></tr>
+<tr><td>Al³⁺ (Al3+)</td><td class="n">CN 6</td><td class="n"><b>Al–O 1.903 Å</b></td><td class="why">measured mean over 453 polyhedra (Gagné)</td></tr>
+<tr id="Si4" class="first"><td>Si⁴⁺ (Si4+)</td><td class="n">CN 4</td><td class="n"><b>Si–O 1.625 Å</b></td><td class="why">measured mean over 2282 polyhedra (Gagné)</td></tr>
+<tr><td>Si⁴⁺ (Si4+)</td><td class="n">CN 6</td><td class="n"><b>Si–O 1.783 Å</b></td><td class="why">measured mean over 24 polyhedra (Gagné)</td></tr>
+<tr id="P3" class="first"><td>P³⁺ (P3+)</td><td class="n">CN 3</td><td class="n"><b>P–O 1.655 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.656 Å over only 7 polyhedra; a lone-pair cation, but every bond measured here is short (1.62 to 1.68 Å)</td></tr>
+<tr><td>P³⁺ (P3+)</td><td class="n">CN 6</td><td class="n nil">P–O: no single value</td><td class="why">lone-pair cation; not measured at this CN. A bond valence sum suits it better.</td></tr>
+<tr id="P5" class="first"><td>P⁵⁺ (P5+)</td><td class="n">CN 4</td><td class="n"><b>P–O 1.537 Å</b></td><td class="why">measured mean over 3650 polyhedra (Gagné)</td></tr>
+<tr><td>P⁵⁺ (P5+)</td><td class="n">CN 5</td><td class="n"><b>P–O 1.624 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>P⁵⁺ (P5+)</td><td class="n">CN 6</td><td class="n"><b>P–O 1.697 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="S4" class="first"><td>S⁴⁺ (S4+)</td><td class="n">CN 3</td><td class="n"><b>S–O 1.529 Å</b></td><td class="why">measured mean over 30 polyhedra (Gagné); a lone-pair cation, but every bond measured here is short (1.49 to 1.57 Å)</td></tr>
+<tr><td>S⁴⁺ (S4+)</td><td class="n">CN 6</td><td class="n nil">S–O: no single value</td><td class="why">lone-pair cation; not measured at this CN. A bond valence sum suits it better.</td></tr>
+<tr id="S6" class="first"><td>S⁶⁺ (S6+)</td><td class="n">CN 4</td><td class="n"><b>S–O 1.473 Å</b></td><td class="why">measured mean over 890 polyhedra (Gagné)</td></tr>
+<tr><td>S⁶⁺ (S6+)</td><td class="n">CN 6</td><td class="n"><b>S–O 1.634 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Cl3" class="first"><td>Cl³⁺ (Cl3+)</td><td class="n">CN 2</td><td class="n"><b>Cl–O 1.572 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.573 Å over only 4 polyhedra; a lone-pair cation, but every bond measured here is short (1.56 to 1.59 Å)</td></tr>
+<tr><td>Cl³⁺ (Cl3+)</td><td class="n">CN 4</td><td class="n nil">Cl–O: no single value</td><td class="why">lone-pair cation, bonds from 1.56 to 2.90 Å (measured mean 2.233 Å over 1 polyhedron). A bond valence sum suits it better.</td></tr>
+<tr id="Cl5" class="first"><td>Cl⁵⁺ (Cl5+)</td><td class="n">CN 3</td><td class="n"><b>Cl–O 1.484 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.481 Å over only 9 polyhedra; a lone-pair cation, but every bond measured here is short (1.44 to 1.51 Å)</td></tr>
+<tr id="Cl7" class="first"><td>Cl⁷⁺ (Cl7+)</td><td class="n">CN 4</td><td class="n"><b>Cl–O 1.431 Å</b></td><td class="why">measured mean over 58 polyhedra (Gagné)</td></tr>
+<tr><td>Cl⁷⁺ (Cl7+)</td><td class="n">CN 6</td><td class="n"><b>Cl–O 1.603 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="K1" class="first"><td>K⁺ (K+)</td><td class="n">CN 4</td><td class="n"><b>K–O 2.708 Å</b></td><td class="why">measured mean over 24 polyhedra (Gagné)</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 5</td><td class="n"><b>K–O 2.796 Å</b></td><td class="why">measured mean over 59 polyhedra (Gagné)</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 6</td><td class="n"><b>K–O 2.828 Å</b></td><td class="why">measured mean over 119 polyhedra (Gagné)</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 7</td><td class="n"><b>K–O 2.861 Å</b></td><td class="why">measured mean over 67 polyhedra (Gagné)</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 8</td><td class="n"><b>K–O 2.894 Å</b></td><td class="why">measured mean over 284 polyhedra (Gagné)</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 9</td><td class="n"><b>K–O 2.955 Å</b></td><td class="why">measured mean over 308 polyhedra (Gagné)</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 10</td><td class="n"><b>K–O 3.013 Å</b></td><td class="why">measured mean over 243 polyhedra (Gagné)</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 11</td><td class="n"><b>K–O 3.089 Å</b></td><td class="why">measured mean over 87 polyhedra (Gagné)</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 12</td><td class="n"><b>K–O 3.095 Å</b></td><td class="why">measured mean over 194 polyhedra (Gagné)</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 13</td><td class="n"><b>K–O 3.149 Å</b></td><td class="why">measured mean over 35 polyhedra (Gagné)</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 14</td><td class="n"><b>K–O 3.239 Å</b></td><td class="why">measured mean over 24 polyhedra (Gagné)</td></tr>
+<tr><td>K⁺ (K+)</td><td class="n">CN 15</td><td class="n"><b>K–O 3.182 Å</b></td><td class="why">measured mean over 35 polyhedra (Gagné)</td></tr>
+<tr id="Ca2" class="first"><td>Ca²⁺ (Ca2+)</td><td class="n">CN 6</td><td class="n"><b>Ca–O 2.370 Å</b></td><td class="why">measured mean over 211 polyhedra (Gagné)</td></tr>
+<tr><td>Ca²⁺ (Ca2+)</td><td class="n">CN 7</td><td class="n"><b>Ca–O 2.447 Å</b></td><td class="why">measured mean over 287 polyhedra (Gagné)</td></tr>
+<tr><td>Ca²⁺ (Ca2+)</td><td class="n">CN 8</td><td class="n"><b>Ca–O 2.498 Å</b></td><td class="why">measured mean over 519 polyhedra (Gagné)</td></tr>
+<tr><td>Ca²⁺ (Ca2+)</td><td class="n">CN 9</td><td class="n"><b>Ca–O 2.559 Å</b></td><td class="why">measured mean over 115 polyhedra (Gagné)</td></tr>
+<tr><td>Ca²⁺ (Ca2+)</td><td class="n">CN 10</td><td class="n"><b>Ca–O 2.632 Å</b></td><td class="why">measured mean over 16 polyhedra (Gagné)</td></tr>
+<tr><td>Ca²⁺ (Ca2+)</td><td class="n">CN 11</td><td class="n"><b>Ca–O 2.604 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.614 Å over only 7 polyhedra</td></tr>
+<tr><td>Ca²⁺ (Ca2+)</td><td class="n">CN 12</td><td class="n"><b>Ca–O 2.667 Å</b></td><td class="why">measured mean over 13 polyhedra (Gagné)</td></tr>
+<tr id="Sc3" class="first"><td>Sc³⁺ (Sc3+)</td><td class="n">CN 6</td><td class="n"><b>Sc–O 2.098 Å</b></td><td class="why">measured mean over 75 polyhedra (Gagné)</td></tr>
+<tr><td>Sc³⁺ (Sc3+)</td><td class="n">CN 7</td><td class="n"><b>Sc–O 2.163 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.163 Å over only 5 polyhedra</td></tr>
+<tr><td>Sc³⁺ (Sc3+)</td><td class="n">CN 8</td><td class="n"><b>Sc–O 2.223 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.235 Å over only 8 polyhedra</td></tr>
+<tr id="Ti2" class="first"><td>Ti²⁺ (Ti2+)</td><td class="n">CN 6</td><td class="n"><b>Ti–O 2.226 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Ti3" class="first"><td>Ti³⁺ (Ti3+)</td><td class="n">CN 6</td><td class="n"><b>Ti–O 2.037 Å</b></td><td class="why">measured mean over 21 polyhedra (Gagné)</td></tr>
+<tr><td>Ti³⁺ (Ti3+)</td><td class="n">CN 7</td><td class="n"><b>Ti–O 2.116 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.108 Å over only 2 polyhedra</td></tr>
+<tr><td>Ti³⁺ (Ti3+)</td><td class="n">CN 8</td><td class="n"><b>Ti–O 2.189 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.195 Å over only 1 polyhedron</td></tr>
+<tr id="Ti4" class="first"><td>Ti⁴⁺ (Ti4+)</td><td class="n">CN 4</td><td class="n"><b>Ti–O 1.819 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.821 Å over only 4 polyhedra</td></tr>
+<tr><td>Ti⁴⁺ (Ti4+)</td><td class="n">CN 5</td><td class="n"><b>Ti–O 1.917 Å</b></td><td class="why">measured mean over 17 polyhedra (Gagné)</td></tr>
+<tr><td>Ti⁴⁺ (Ti4+)</td><td class="n">CN 6</td><td class="n"><b>Ti–O 1.971 Å</b></td><td class="why">measured mean over 293 polyhedra (Gagné)</td></tr>
+<tr><td>Ti⁴⁺ (Ti4+)</td><td class="n">CN 7</td><td class="n"><b>Ti–O 2.010 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.064 Å over only 1 polyhedron</td></tr>
+<tr><td>Ti⁴⁺ (Ti4+)</td><td class="n">CN 8</td><td class="n"><b>Ti–O 2.056 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="V2" class="first"><td>V²⁺ (V2+)</td><td class="n">CN 6</td><td class="n"><b>V–O 2.140 Å</b></td><td class="why">bond valence for equal bonds, Chen and Adams (2017) parameters; not measured at this CN</td></tr>
+<tr id="V3" class="first"><td>V³⁺ (V3+)</td><td class="n">CN 6</td><td class="n"><b>V–O 2.007 Å</b></td><td class="why">measured mean over 67 polyhedra (Gagné)</td></tr>
+<tr id="V4" class="first"><td>V⁴⁺ (V4+)</td><td class="n">CN 5</td><td class="n"><b>V–O 1.893 Å</b></td><td class="why">measured mean over 95 polyhedra (Gagné)</td></tr>
+<tr><td>V⁴⁺ (V4+)</td><td class="n">CN 6</td><td class="n"><b>V–O 1.980 Å</b></td><td class="why">measured mean over 128 polyhedra (Gagné)</td></tr>
+<tr><td>V⁴⁺ (V4+)</td><td class="n">CN 8</td><td class="n"><b>V–O 2.028 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="V5" class="first"><td>V⁵⁺ (V5+)</td><td class="n">CN 4</td><td class="n"><b>V–O 1.717 Å</b></td><td class="why">measured mean over 345 polyhedra (Gagné)</td></tr>
+<tr><td>V⁵⁺ (V5+)</td><td class="n">CN 5</td><td class="n"><b>V–O 1.827 Å</b></td><td class="why">measured mean over 65 polyhedra (Gagné)</td></tr>
+<tr><td>V⁵⁺ (V5+)</td><td class="n">CN 6</td><td class="n"><b>V–O 1.924 Å</b></td><td class="why">measured mean over 293 polyhedra (Gagné)</td></tr>
+<tr id="Cr2" class="first"><td>Cr²⁺ (Cr2+)</td><td class="n">CN 4</td><td class="n"><b>Cr–O 2.004 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.004 Å over only 6 polyhedra</td></tr>
+<tr><td>Cr²⁺ (Cr2+)</td><td class="n">CN 5</td><td class="n"><b>Cr–O 2.082 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.113 Å over only 2 polyhedra</td></tr>
+<tr><td>Cr²⁺ (Cr2+)</td><td class="n">CN 6</td><td class="n"><b>Cr–O 2.146 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.188 Å over only 9 polyhedra</td></tr>
+<tr id="Cr3" class="first"><td>Cr³⁺ (Cr3+)</td><td class="n">CN 6</td><td class="n"><b>Cr–O 1.976 Å</b></td><td class="why">measured mean over 104 polyhedra (Gagné)</td></tr>
+<tr id="Cr4" class="first"><td>Cr⁴⁺ (Cr4+)</td><td class="n">CN 4</td><td class="n"><b>Cr–O 1.783 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.784 Å over only 1 polyhedron</td></tr>
+<tr><td>Cr⁴⁺ (Cr4+)</td><td class="n">CN 6</td><td class="n"><b>Cr–O 1.949 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.950 Å over only 6 polyhedra</td></tr>
+<tr id="Cr5" class="first"><td>Cr⁵⁺ (Cr5+)</td><td class="n">CN 4</td><td class="n"><b>Cr–O 1.693 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.693 Å over only 1 polyhedron</td></tr>
+<tr><td>Cr⁵⁺ (Cr5+)</td><td class="n">CN 6</td><td class="n"><b>Cr–O 1.845 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Cr⁵⁺ (Cr5+)</td><td class="n">CN 8</td><td class="n"><b>Cr–O 1.953 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Cr6" class="first"><td>Cr⁶⁺ (Cr6+)</td><td class="n">CN 4</td><td class="n"><b>Cr–O 1.652 Å</b></td><td class="why">measured mean over 169 polyhedra (Gagné)</td></tr>
+<tr><td>Cr⁶⁺ (Cr6+)</td><td class="n">CN 6</td><td class="n"><b>Cr–O 1.799 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Mn2" class="first"><td>Mn²⁺ (Mn2+)</td><td class="n">CN 4</td><td class="n"><b>Mn–O 2.046 Å</b></td><td class="why">measured mean over 10 polyhedra (Gagné)</td></tr>
+<tr><td>Mn²⁺ (Mn2+)</td><td class="n">CN 5</td><td class="n"><b>Mn–O 2.141 Å</b></td><td class="why">measured mean over 24 polyhedra (Gagné)</td></tr>
+<tr><td>Mn²⁺ (Mn2+)</td><td class="n">CN 6</td><td class="n"><b>Mn–O 2.199 Å</b></td><td class="why">measured mean over 318 polyhedra (Gagné)</td></tr>
+<tr><td>Mn²⁺ (Mn2+)</td><td class="n">CN 7</td><td class="n"><b>Mn–O 2.262 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.352 Å over only 2 polyhedra</td></tr>
+<tr><td>Mn²⁺ (Mn2+)</td><td class="n">CN 8</td><td class="n"><b>Mn–O 2.321 Å</b></td><td class="why">measured mean over 18 polyhedra (Gagné)</td></tr>
+<tr id="Mn3" class="first"><td>Mn³⁺ (Mn3+)</td><td class="n">CN 4</td><td class="n"><b>Mn–O 1.894 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.901 Å over only 2 polyhedra</td></tr>
+<tr><td>Mn³⁺ (Mn3+)</td><td class="n">CN 5</td><td class="n"><b>Mn–O 1.959 Å</b></td><td class="why">measured mean over 10 polyhedra (Gagné)</td></tr>
+<tr><td>Mn³⁺ (Mn3+)</td><td class="n">CN 6</td><td class="n"><b>Mn–O 2.031 Å</b></td><td class="why">measured mean over 82 polyhedra (Gagné)</td></tr>
+<tr id="Mn4" class="first"><td>Mn⁴⁺ (Mn4+)</td><td class="n">CN 4</td><td class="n"><b>Mn–O 1.750 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.750 Å over only 1 polyhedron</td></tr>
+<tr><td>Mn⁴⁺ (Mn4+)</td><td class="n">CN 6</td><td class="n"><b>Mn–O 1.903 Å</b></td><td class="why">measured mean over 20 polyhedra (Gagné)</td></tr>
+<tr id="Mn5" class="first"><td>Mn⁵⁺ (Mn5+)</td><td class="n">CN 4</td><td class="n"><b>Mn–O 1.697 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.698 Å over only 8 polyhedra</td></tr>
+<tr id="Mn6" class="first"><td>Mn⁶⁺ (Mn6+)</td><td class="n">CN 4</td><td class="n"><b>Mn–O 1.662 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.662 Å over only 2 polyhedra</td></tr>
+<tr id="Mn7" class="first"><td>Mn⁷⁺ (Mn7+)</td><td class="n">CN 4</td><td class="n"><b>Mn–O 1.609 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.609 Å over only 7 polyhedra</td></tr>
+<tr><td>Mn⁷⁺ (Mn7+)</td><td class="n">CN 6</td><td class="n"><b>Mn–O 1.761 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Fe2" class="first"><td>Fe²⁺ (Fe2+)</td><td class="n">CN 3</td><td class="n"><b>Fe–O 1.839 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.844 Å over only 8 polyhedra</td></tr>
+<tr><td>Fe²⁺ (Fe2+)</td><td class="n">CN 4</td><td class="n"><b>Fe–O 1.968 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.985 Å over only 6 polyhedra</td></tr>
+<tr><td>Fe²⁺ (Fe2+)</td><td class="n">CN 5</td><td class="n"><b>Fe–O 2.097 Å</b></td><td class="why">measured mean over 19 polyhedra (Gagné)</td></tr>
+<tr><td>Fe²⁺ (Fe2+)</td><td class="n">CN 6</td><td class="n"><b>Fe–O 2.147 Å</b></td><td class="why">measured mean over 146 polyhedra (Gagné)</td></tr>
+<tr><td>Fe²⁺ (Fe2+)</td><td class="n">CN 8</td><td class="n"><b>Fe–O 2.278 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.333 Å over only 5 polyhedra</td></tr>
+<tr id="Fe3" class="first"><td>Fe³⁺ (Fe3+)</td><td class="n">CN 4</td><td class="n"><b>Fe–O 1.875 Å</b></td><td class="why">measured mean over 65 polyhedra (Gagné)</td></tr>
+<tr><td>Fe³⁺ (Fe3+)</td><td class="n">CN 5</td><td class="n"><b>Fe–O 1.966 Å</b></td><td class="why">measured mean over 21 polyhedra (Gagné)</td></tr>
+<tr><td>Fe³⁺ (Fe3+)</td><td class="n">CN 6</td><td class="n"><b>Fe–O 2.015 Å</b></td><td class="why">measured mean over 378 polyhedra (Gagné)</td></tr>
+<tr><td>Fe³⁺ (Fe3+)</td><td class="n">CN 8</td><td class="n"><b>Fe–O 2.119 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.125 Å over only 2 polyhedra</td></tr>
+<tr id="Fe4" class="first"><td>Fe⁴⁺ (Fe4+)</td><td class="n">CN 6</td><td class="n"><b>Fe–O 1.930 Å</b></td><td class="why">bond valence for equal bonds, Brown (2009) parameters; not measured at this CN</td></tr>
+<tr id="Fe6" class="first"><td>Fe⁶⁺ (Fe6+)</td><td class="n">CN 4</td><td class="n"><b>Fe–O 1.618 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Co1" class="first"><td>Co⁺ (Co+)</td><td class="n">no CN</td><td class="n nil">Co–O: none</td><td class="why">nothing to recommend: Shannon lists no radius for this ion and Gagné measured none with this anion, so there is no coordination number to work at; Eir does hold bond valence parameters for the pair (R₀ 1.3186 Å, b 0.621 Å), so sum your own bond lengths with them</td></tr>
+<tr id="Co2" class="first"><td>Co²⁺ (Co2+)</td><td class="n">CN 3</td><td class="n"><b>Co–O 1.854 Å</b></td><td class="why">measured mean over 14 polyhedra (Gagné)</td></tr>
+<tr><td>Co²⁺ (Co2+)</td><td class="n">CN 4</td><td class="n"><b>Co–O 1.967 Å</b></td><td class="why">measured mean over 27 polyhedra (Gagné)</td></tr>
+<tr><td>Co²⁺ (Co2+)</td><td class="n">CN 5</td><td class="n"><b>Co–O 2.066 Å</b></td><td class="why">measured mean over 16 polyhedra (Gagné)</td></tr>
+<tr><td>Co²⁺ (Co2+)</td><td class="n">CN 6</td><td class="n"><b>Co–O 2.108 Å</b></td><td class="why">measured mean over 243 polyhedra (Gagné)</td></tr>
+<tr><td>Co²⁺ (Co2+)</td><td class="n">CN 8</td><td class="n"><b>Co–O 2.219 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.272 Å over only 1 polyhedron</td></tr>
+<tr id="Co3" class="first"><td>Co³⁺ (Co3+)</td><td class="n">CN 6</td><td class="n"><b>Co–O 1.908 Å</b></td><td class="why">measured mean over 15 polyhedra (Gagné)</td></tr>
+<tr id="Co4" class="first"><td>Co⁴⁺ (Co4+)</td><td class="n">CN 4</td><td class="n"><b>Co–O 1.729 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Co⁴⁺ (Co4+)</td><td class="n">CN 6</td><td class="n"><b>Co–O 1.874 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.874 Å over only 1 polyhedron</td></tr>
+<tr id="Ni2" class="first"><td>Ni²⁺ (Ni2+)</td><td class="n">CN 2</td><td class="n"><b>Ni–O 1.689 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.686 Å over only 2 polyhedra</td></tr>
+<tr><td>Ni²⁺ (Ni2+)</td><td class="n">CN 4</td><td class="n"><b>Ni–O 1.930 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.950 Å over only 3 polyhedra</td></tr>
+<tr><td>Ni²⁺ (Ni2+)</td><td class="n">CN 5</td><td class="n"><b>Ni–O 2.007 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.028 Å over only 8 polyhedra</td></tr>
+<tr><td>Ni²⁺ (Ni2+)</td><td class="n">CN 6</td><td class="n"><b>Ni–O 2.070 Å</b></td><td class="why">measured mean over 242 polyhedra (Gagné)</td></tr>
+<tr id="Ni3" class="first"><td>Ni³⁺ (Ni3+)</td><td class="n">CN 6</td><td class="n"><b>Ni–O 1.943 Å</b></td><td class="why">bond valence for equal bonds, Chen and Adams (2017) parameters; not measured at this CN</td></tr>
+<tr id="Ni4" class="first"><td>Ni⁴⁺ (Ni4+)</td><td class="n">CN 6</td><td class="n"><b>Ni–O 1.870 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.870 Å over only 5 polyhedra</td></tr>
+<tr id="Cu1" class="first"><td>Cu⁺ (Cu+)</td><td class="n">CN 2</td><td class="n"><b>Cu–O 1.839 Å</b></td><td class="why">measured mean over 42 polyhedra (Gagné)</td></tr>
+<tr><td>Cu⁺ (Cu+)</td><td class="n">CN 3</td><td class="n"><b>Cu–O 1.969 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.969 Å over only 2 polyhedra</td></tr>
+<tr><td>Cu⁺ (Cu+)</td><td class="n">CN 4</td><td class="n"><b>Cu–O 2.084 Å</b></td><td class="why">measured mean over 13 polyhedra (Gagné)</td></tr>
+<tr><td>Cu⁺ (Cu+)</td><td class="n">CN 6</td><td class="n"><b>Cu–O 2.201 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Cu2" class="first"><td>Cu²⁺ (Cu2+)</td><td class="n">CN 4</td><td class="n"><b>Cu–O 1.943 Å</b></td><td class="why">measured mean over 129 polyhedra (Gagné)</td></tr>
+<tr><td>Cu²⁺ (Cu2+)</td><td class="n">CN 5</td><td class="n"><b>Cu–O 2.037 Å</b></td><td class="why">measured mean over 218 polyhedra (Gagné)</td></tr>
+<tr><td>Cu²⁺ (Cu2+)</td><td class="n">CN 6</td><td class="n"><b>Cu–O 2.130 Å</b></td><td class="why">measured mean over 365 polyhedra (Gagné)</td></tr>
+<tr><td>Cu²⁺ (Cu2+)</td><td class="n">CN 8</td><td class="n"><b>Cu–O 2.179 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.302 Å over only 4 polyhedra</td></tr>
+<tr id="Cu3" class="first"><td>Cu³⁺ (Cu3+)</td><td class="n">CN 4</td><td class="n"><b>Cu–O 1.846 Å</b></td><td class="why">measured mean over 10 polyhedra (Gagné)</td></tr>
+<tr><td>Cu³⁺ (Cu3+)</td><td class="n">CN 6</td><td class="n"><b>Cu–O 1.997 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Zn2" class="first"><td>Zn²⁺ (Zn2+)</td><td class="n">CN 4</td><td class="n"><b>Zn–O 1.952 Å</b></td><td class="why">measured mean over 227 polyhedra (Gagné)</td></tr>
+<tr><td>Zn²⁺ (Zn2+)</td><td class="n">CN 5</td><td class="n"><b>Zn–O 2.051 Å</b></td><td class="why">measured mean over 36 polyhedra (Gagné)</td></tr>
+<tr><td>Zn²⁺ (Zn2+)</td><td class="n">CN 6</td><td class="n"><b>Zn–O 2.110 Å</b></td><td class="why">measured mean over 193 polyhedra (Gagné)</td></tr>
+<tr><td>Zn²⁺ (Zn2+)</td><td class="n">CN 8</td><td class="n"><b>Zn–O 2.215 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Ga3" class="first"><td>Ga³⁺ (Ga3+)</td><td class="n">CN 4</td><td class="n"><b>Ga–O 1.842 Å</b></td><td class="why">measured mean over 133 polyhedra (Gagné)</td></tr>
+<tr><td>Ga³⁺ (Ga3+)</td><td class="n">CN 5</td><td class="n"><b>Ga–O 1.910 Å</b></td><td class="why">measured mean over 18 polyhedra (Gagné)</td></tr>
+<tr><td>Ga³⁺ (Ga3+)</td><td class="n">CN 6</td><td class="n"><b>Ga–O 1.978 Å</b></td><td class="why">measured mean over 66 polyhedra (Gagné)</td></tr>
+<tr id="Ge2" class="first"><td>Ge²⁺ (Ge2+)</td><td class="n">CN 6</td><td class="n nil">Ge–O: no single value</td><td class="why">lone-pair cation; not measured at this CN. A bond valence sum suits it better.</td></tr>
+<tr id="Ge4" class="first"><td>Ge⁴⁺ (Ge4+)</td><td class="n">CN 4</td><td class="n"><b>Ge–O 1.752 Å</b></td><td class="why">measured mean over 279 polyhedra (Gagné)</td></tr>
+<tr><td>Ge⁴⁺ (Ge4+)</td><td class="n">CN 5</td><td class="n"><b>Ge–O 1.847 Å</b></td><td class="why">measured mean over 12 polyhedra (Gagné)</td></tr>
+<tr><td>Ge⁴⁺ (Ge4+)</td><td class="n">CN 6</td><td class="n"><b>Ge–O 1.895 Å</b></td><td class="why">measured mean over 44 polyhedra (Gagné)</td></tr>
+<tr id="As3" class="first"><td>As³⁺ (As3+)</td><td class="n">CN 3</td><td class="n"><b>As–O 1.775 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.776 Å over only 9 polyhedra; a lone-pair cation, but every bond measured here is short (1.67 to 1.84 Å)</td></tr>
+<tr><td>As³⁺ (As3+)</td><td class="n">CN 4</td><td class="n nil">As–O: no single value</td><td class="why">lone-pair cation, bonds from 1.72 to 2.90 Å (measured mean 2.026 Å over 4 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>As³⁺ (As3+)</td><td class="n">CN 5</td><td class="n nil">As–O: no single value</td><td class="why">lone-pair cation, bonds from 1.75 to 3.09 Å (measured mean 2.247 Å over 8 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>As³⁺ (As3+)</td><td class="n">CN 6</td><td class="n nil">As–O: no single value</td><td class="why">lone-pair cation, bonds from 1.72 to 3.21 Å (measured mean 2.410 Å over 6 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>As³⁺ (As3+)</td><td class="n">CN 8</td><td class="n nil">As–O: no single value</td><td class="why">lone-pair cation, bonds from 1.80 to 3.00 Å (measured mean 2.480 Å over 1 polyhedron). A bond valence sum suits it better.</td></tr>
+<tr id="As5" class="first"><td>As⁵⁺ (As5+)</td><td class="n">CN 4</td><td class="n"><b>As–O 1.688 Å</b></td><td class="why">measured mean over 508 polyhedra (Gagné)</td></tr>
+<tr><td>As⁵⁺ (As5+)</td><td class="n">CN 6</td><td class="n"><b>As–O 1.830 Å</b></td><td class="why">measured mean over 13 polyhedra (Gagné)</td></tr>
+<tr id="Se4" class="first"><td>Se⁴⁺ (Se4+)</td><td class="n">CN 3</td><td class="n"><b>Se–O 1.690 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.691 Å over only 8 polyhedra; a lone-pair cation, but every bond measured here is short (1.64 to 1.75 Å)</td></tr>
+<tr><td>Se⁴⁺ (Se4+)</td><td class="n">CN 4</td><td class="n nil">Se–O: no single value</td><td class="why">lone-pair cation, bonds from 1.65 to 3.21 Å (measured mean 2.027 Å over 5 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Se⁴⁺ (Se4+)</td><td class="n">CN 5</td><td class="n nil">Se–O: no single value</td><td class="why">lone-pair cation, bonds from 1.62 to 3.42 Å (measured mean 2.237 Å over 65 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Se⁴⁺ (Se4+)</td><td class="n">CN 6</td><td class="n nil">Se–O: no single value</td><td class="why">lone-pair cation, bonds from 1.62 to 3.39 Å (measured mean 2.390 Å over 75 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Se⁴⁺ (Se4+)</td><td class="n">CN 7</td><td class="n nil">Se–O: no single value</td><td class="why">lone-pair cation, bonds from 1.61 to 3.54 Å (measured mean 2.503 Å over 35 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Se⁴⁺ (Se4+)</td><td class="n">CN 8</td><td class="n nil">Se–O: no single value</td><td class="why">lone-pair cation, bonds from 1.66 to 3.36 Å (measured mean 2.530 Å over 9 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Se⁴⁺ (Se4+)</td><td class="n">CN 9</td><td class="n nil">Se–O: no single value</td><td class="why">lone-pair cation, bonds from 1.67 to 3.57 Å (measured mean 2.728 Å over 4 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Se⁴⁺ (Se4+)</td><td class="n">CN 10</td><td class="n nil">Se–O: no single value</td><td class="why">lone-pair cation, bonds from 1.70 to 3.56 Å (measured mean 2.882 Å over 1 polyhedron). A bond valence sum suits it better.</td></tr>
+<tr id="Se6" class="first"><td>Se⁶⁺ (Se6+)</td><td class="n">CN 4</td><td class="n"><b>Se–O 1.636 Å</b></td><td class="why">measured mean over 187 polyhedra (Gagné)</td></tr>
+<tr><td>Se⁶⁺ (Se6+)</td><td class="n">CN 6</td><td class="n"><b>Se–O 1.797 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Br3" class="first"><td>Br³⁺ (Br3+)</td><td class="n">CN 4</td><td class="n"><b>Br–O 2.006 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Br5" class="first"><td>Br⁵⁺ (Br5+)</td><td class="n">CN 3</td><td class="n nil">Br–O: no single value</td><td class="why">lone-pair cation; not measured at this CN. A bond valence sum suits it better.</td></tr>
+<tr><td>Br⁵⁺ (Br5+)</td><td class="n">CN 6</td><td class="n nil">Br–O: no single value</td><td class="why">lone-pair cation, bonds from 1.64 to 3.13 Å (measured mean 2.281 Å over 7 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Br⁵⁺ (Br5+)</td><td class="n">CN 7</td><td class="n nil">Br–O: no single value</td><td class="why">lone-pair cation, bonds from 1.63 to 3.36 Å (measured mean 2.578 Å over 1 polyhedron). A bond valence sum suits it better.</td></tr>
+<tr><td>Br⁵⁺ (Br5+)</td><td class="n">CN 8</td><td class="n nil">Br–O: no single value</td><td class="why">lone-pair cation, bonds from 1.66 to 3.55 Å (measured mean 2.671 Å over 1 polyhedron). A bond valence sum suits it better.</td></tr>
+<tr id="Br7" class="first"><td>Br⁷⁺ (Br7+)</td><td class="n">CN 4</td><td class="n"><b>Br–O 1.610 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.611 Å over only 2 polyhedra</td></tr>
+<tr><td>Br⁷⁺ (Br7+)</td><td class="n">CN 6</td><td class="n"><b>Br–O 1.784 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Rb1" class="first"><td>Rb⁺ (Rb+)</td><td class="n">CN 4</td><td class="n"><b>Rb–O 2.951 Å</b></td><td class="why">measured mean over 12 polyhedra (Gagné)</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 5</td><td class="n"><b>Rb–O 2.762 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.864 Å over only 3 polyhedra</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 6</td><td class="n"><b>Rb–O 2.989 Å</b></td><td class="why">measured mean over 14 polyhedra (Gagné)</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 7</td><td class="n"><b>Rb–O 3.002 Å</b></td><td class="why">measured mean over 20 polyhedra (Gagné)</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 8</td><td class="n"><b>Rb–O 3.033 Å</b></td><td class="why">measured mean over 60 polyhedra (Gagné)</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 9</td><td class="n"><b>Rb–O 3.079 Å</b></td><td class="why">measured mean over 75 polyhedra (Gagné)</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 10</td><td class="n"><b>Rb–O 3.142 Å</b></td><td class="why">measured mean over 107 polyhedra (Gagné)</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 11</td><td class="n"><b>Rb–O 3.188 Å</b></td><td class="why">measured mean over 44 polyhedra (Gagné)</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 12</td><td class="n"><b>Rb–O 3.228 Å</b></td><td class="why">measured mean over 70 polyhedra (Gagné)</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 13</td><td class="n"><b>Rb–O 3.293 Å</b></td><td class="why">measured mean over 19 polyhedra (Gagné)</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 14</td><td class="n"><b>Rb–O 3.301 Å</b></td><td class="why">measured mean over 20 polyhedra (Gagné)</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 15</td><td class="n"><b>Rb–O 3.338 Å</b></td><td class="why">measured mean over 13 polyhedra (Gagné)</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 17</td><td class="n"><b>Rb–O 3.347 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 3.457 Å over only 1 polyhedron</td></tr>
+<tr><td>Rb⁺ (Rb+)</td><td class="n">CN 18</td><td class="n"><b>Rb–O 3.375 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 3.478 Å over only 5 polyhedra</td></tr>
+<tr id="Sr2" class="first"><td>Sr²⁺ (Sr2+)</td><td class="n">CN 6</td><td class="n"><b>Sr–O 2.477 Å</b></td><td class="why">measured mean over 13 polyhedra (Gagné)</td></tr>
+<tr><td>Sr²⁺ (Sr2+)</td><td class="n">CN 7</td><td class="n"><b>Sr–O 2.639 Å</b></td><td class="why">measured mean over 38 polyhedra (Gagné)</td></tr>
+<tr><td>Sr²⁺ (Sr2+)</td><td class="n">CN 8</td><td class="n"><b>Sr–O 2.656 Å</b></td><td class="why">measured mean over 113 polyhedra (Gagné)</td></tr>
+<tr><td>Sr²⁺ (Sr2+)</td><td class="n">CN 9</td><td class="n"><b>Sr–O 2.704 Å</b></td><td class="why">measured mean over 101 polyhedra (Gagné)</td></tr>
+<tr><td>Sr²⁺ (Sr2+)</td><td class="n">CN 10</td><td class="n"><b>Sr–O 2.769 Å</b></td><td class="why">measured mean over 50 polyhedra (Gagné)</td></tr>
+<tr><td>Sr²⁺ (Sr2+)</td><td class="n">CN 11</td><td class="n"><b>Sr–O 2.775 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.798 Å over only 8 polyhedra</td></tr>
+<tr><td>Sr²⁺ (Sr2+)</td><td class="n">CN 12</td><td class="n"><b>Sr–O 2.825 Å</b></td><td class="why">measured mean over 53 polyhedra (Gagné)</td></tr>
+<tr id="Y3" class="first"><td>Y³⁺ (Y3+)</td><td class="n">CN 6</td><td class="n"><b>Y–O 2.264 Å</b></td><td class="why">measured mean over 25 polyhedra (Gagné)</td></tr>
+<tr><td>Y³⁺ (Y3+)</td><td class="n">CN 7</td><td class="n"><b>Y–O 2.332 Å</b></td><td class="why">measured mean over 35 polyhedra (Gagné)</td></tr>
+<tr><td>Y³⁺ (Y3+)</td><td class="n">CN 8</td><td class="n"><b>Y–O 2.390 Å</b></td><td class="why">measured mean over 100 polyhedra (Gagné)</td></tr>
+<tr><td>Y³⁺ (Y3+)</td><td class="n">CN 9</td><td class="n"><b>Y–O 2.422 Å</b></td><td class="why">measured mean over 15 polyhedra (Gagné)</td></tr>
+<tr><td>Y³⁺ (Y3+)</td><td class="n">CN 10</td><td class="n"><b>Y–O 2.468 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.496 Å over only 1 polyhedron</td></tr>
+<tr><td>Y³⁺ (Y3+)</td><td class="n">CN 12</td><td class="n"><b>Y–O 2.542 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.541 Å over only 1 polyhedron</td></tr>
+<tr id="Zr4" class="first"><td>Zr⁴⁺ (Zr4+)</td><td class="n">CN 4</td><td class="n"><b>Zr–O 1.913 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Zr⁴⁺ (Zr4+)</td><td class="n">CN 5</td><td class="n"><b>Zr–O 2.004 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Zr⁴⁺ (Zr4+)</td><td class="n">CN 6</td><td class="n"><b>Zr–O 2.078 Å</b></td><td class="why">measured mean over 73 polyhedra (Gagné)</td></tr>
+<tr><td>Zr⁴⁺ (Zr4+)</td><td class="n">CN 7</td><td class="n"><b>Zr–O 2.146 Å</b></td><td class="why">measured mean over 13 polyhedra (Gagné)</td></tr>
+<tr><td>Zr⁴⁺ (Zr4+)</td><td class="n">CN 8</td><td class="n"><b>Zr–O 2.200 Å</b></td><td class="why">measured mean over 21 polyhedra (Gagné)</td></tr>
+<tr><td>Zr⁴⁺ (Zr4+)</td><td class="n">CN 9</td><td class="n"><b>Zr–O 2.242 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.263 Å over only 3 polyhedra</td></tr>
+<tr><td>Zr⁴⁺ (Zr4+)</td><td class="n">CN 10</td><td class="n"><b>Zr–O 2.285 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.283 Å over only 7 polyhedra</td></tr>
+<tr id="Nb3" class="first"><td>Nb³⁺ (Nb3+)</td><td class="n">CN 6</td><td class="n"><b>Nb–O 2.132 Å</b></td><td class="why">bond valence for equal bonds, Chen and Adams (2017) parameters; not measured at this CN</td></tr>
+<tr id="Nb4" class="first"><td>Nb⁴⁺ (Nb4+)</td><td class="n">CN 6</td><td class="n"><b>Nb–O 2.047 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.054 Å over only 3 polyhedra</td></tr>
+<tr><td>Nb⁴⁺ (Nb4+)</td><td class="n">CN 8</td><td class="n"><b>Nb–O 2.185 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Nb5" class="first"><td>Nb⁵⁺ (Nb5+)</td><td class="n">CN 4</td><td class="n"><b>Nb–O 1.827 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.831 Å over only 2 polyhedra</td></tr>
+<tr><td>Nb⁵⁺ (Nb5+)</td><td class="n">CN 5</td><td class="n"><b>Nb–O 1.909 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.926 Å over only 4 polyhedra</td></tr>
+<tr><td>Nb⁵⁺ (Nb5+)</td><td class="n">CN 6</td><td class="n"><b>Nb–O 1.993 Å</b></td><td class="why">measured mean over 240 polyhedra (Gagné)</td></tr>
+<tr><td>Nb⁵⁺ (Nb5+)</td><td class="n">CN 7</td><td class="n"><b>Nb–O 2.033 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.069 Å over only 3 polyhedra</td></tr>
+<tr><td>Nb⁵⁺ (Nb5+)</td><td class="n">CN 8</td><td class="n"><b>Nb–O 2.082 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.080 Å over only 1 polyhedron</td></tr>
+<tr id="Mo3" class="first"><td>Mo³⁺ (Mo3+)</td><td class="n">CN 6</td><td class="n"><b>Mo–O 2.094 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.095 Å over only 5 polyhedra</td></tr>
+<tr id="Mo4" class="first"><td>Mo⁴⁺ (Mo4+)</td><td class="n">CN 6</td><td class="n"><b>Mo–O 1.998 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.003 Å over only 9 polyhedra</td></tr>
+<tr id="Mo5" class="first"><td>Mo⁵⁺ (Mo5+)</td><td class="n">CN 4</td><td class="n"><b>Mo–O 1.818 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Mo⁵⁺ (Mo5+)</td><td class="n">CN 5</td><td class="n"><b>Mo–O 1.888 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.916 Å over only 2 polyhedra</td></tr>
+<tr><td>Mo⁵⁺ (Mo5+)</td><td class="n">CN 6</td><td class="n"><b>Mo–O 1.992 Å</b></td><td class="why">measured mean over 74 polyhedra (Gagné)</td></tr>
+<tr id="Mo6" class="first"><td>Mo⁶⁺ (Mo6+)</td><td class="n">CN 4</td><td class="n"><b>Mo–O 1.764 Å</b></td><td class="why">measured mean over 434 polyhedra (Gagné)</td></tr>
+<tr><td>Mo⁶⁺ (Mo6+)</td><td class="n">CN 5</td><td class="n"><b>Mo–O 1.872 Å</b></td><td class="why">measured mean over 15 polyhedra (Gagné)</td></tr>
+<tr><td>Mo⁶⁺ (Mo6+)</td><td class="n">CN 6</td><td class="n"><b>Mo–O 1.972 Å</b></td><td class="why">measured mean over 506 polyhedra (Gagné)</td></tr>
+<tr><td>Mo⁶⁺ (Mo6+)</td><td class="n">CN 7</td><td class="n"><b>Mo–O 1.957 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Tc4" class="first"><td>Tc⁴⁺ (Tc4+)</td><td class="n">CN 6</td><td class="n"><b>Tc–O 1.991 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Tc5" class="first"><td>Tc⁵⁺ (Tc5+)</td><td class="n">CN 6</td><td class="n"><b>Tc–O 1.926 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Tc7" class="first"><td>Tc⁷⁺ (Tc7+)</td><td class="n">CN 4</td><td class="n"><b>Tc–O 1.705 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.705 Å over only 6 polyhedra</td></tr>
+<tr><td>Tc⁷⁺ (Tc7+)</td><td class="n">CN 6</td><td class="n"><b>Tc–O 1.857 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Ru3" class="first"><td>Ru³⁺ (Ru3+)</td><td class="n">CN 6</td><td class="n"><b>Ru–O 2.023 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.025 Å over only 3 polyhedra</td></tr>
+<tr id="Ru4" class="first"><td>Ru⁴⁺ (Ru4+)</td><td class="n">CN 6</td><td class="n"><b>Ru–O 1.981 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.982 Å over only 8 polyhedra</td></tr>
+<tr id="Ru5" class="first"><td>Ru⁵⁺ (Ru5+)</td><td class="n">CN 6</td><td class="n"><b>Ru–O 1.964 Å</b></td><td class="why">measured mean over 23 polyhedra (Gagné)</td></tr>
+<tr id="Ru7" class="first"><td>Ru⁷⁺ (Ru7+)</td><td class="n">CN 4</td><td class="n"><b>Ru–O 1.783 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Ru8" class="first"><td>Ru⁸⁺ (Ru8+)</td><td class="n">CN 4</td><td class="n"><b>Ru–O 1.726 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Rh3" class="first"><td>Rh³⁺ (Rh3+)</td><td class="n">CN 6</td><td class="n"><b>Rh–O 2.025 Å</b></td><td class="why">measured mean over 11 polyhedra (Gagné)</td></tr>
+<tr id="Rh4" class="first"><td>Rh⁴⁺ (Rh4+)</td><td class="n">CN 6</td><td class="n"><b>Rh–O 2.007 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.007 Å over only 3 polyhedra</td></tr>
+<tr id="Rh5" class="first"><td>Rh⁵⁺ (Rh5+)</td><td class="n">CN 6</td><td class="n"><b>Rh–O 1.916 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Pd1" class="first"><td>Pd⁺ (Pd+)</td><td class="n">CN 2</td><td class="n"><b>Pd–O 1.956 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Pd2" class="first"><td>Pd²⁺ (Pd2+)</td><td class="n">CN 4</td><td class="n"><b>Pd–O 2.011 Å</b></td><td class="why">measured mean over 29 polyhedra (Gagné)</td></tr>
+<tr><td>Pd²⁺ (Pd2+)</td><td class="n">CN 6</td><td class="n"><b>Pd–O 2.161 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Pd3" class="first"><td>Pd³⁺ (Pd3+)</td><td class="n">CN 6</td><td class="n"><b>Pd–O 2.126 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Pd4" class="first"><td>Pd⁴⁺ (Pd4+)</td><td class="n">CN 6</td><td class="n"><b>Pd–O 1.999 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.000 Å over only 2 polyhedra</td></tr>
+<tr id="Ag1" class="first"><td>Ag⁺ (Ag+)</td><td class="n">CN 2</td><td class="n"><b>Ag–O 2.124 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.136 Å over only 5 polyhedra</td></tr>
+<tr><td>Ag⁺ (Ag+)</td><td class="n">CN 3</td><td class="n"><b>Ag–O 2.278 Å</b></td><td class="why">measured mean over 15 polyhedra (Gagné)</td></tr>
+<tr><td>Ag⁺ (Ag+)</td><td class="n">CN 4</td><td class="n"><b>Ag–O 2.402 Å</b></td><td class="why">measured mean over 37 polyhedra (Gagné)</td></tr>
+<tr><td>Ag⁺ (Ag+)</td><td class="n">CN 5</td><td class="n"><b>Ag–O 2.489 Å</b></td><td class="why">measured mean over 45 polyhedra (Gagné)</td></tr>
+<tr><td>Ag⁺ (Ag+)</td><td class="n">CN 6</td><td class="n"><b>Ag–O 2.537 Å</b></td><td class="why">measured mean over 63 polyhedra (Gagné)</td></tr>
+<tr><td>Ag⁺ (Ag+)</td><td class="n">CN 7</td><td class="n"><b>Ag–O 2.574 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.589 Å over only 9 polyhedra</td></tr>
+<tr><td>Ag⁺ (Ag+)</td><td class="n">CN 8</td><td class="n"><b>Ag–O 2.656 Å</b></td><td class="why">measured mean over 13 polyhedra (Gagné)</td></tr>
+<tr><td>Ag⁺ (Ag+)</td><td class="n">CN 9</td><td class="n"><b>Ag–O 2.664 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.704 Å over only 3 polyhedra</td></tr>
+<tr id="Ag2" class="first"><td>Ag²⁺ (Ag2+)</td><td class="n">CN 4</td><td class="n"><b>Ag–O 2.156 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr><td>Ag²⁺ (Ag2+)</td><td class="n">CN 6</td><td class="n"><b>Ag–O 2.306 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Ag3" class="first"><td>Ag³⁺ (Ag3+)</td><td class="n">CN 4</td><td class="n"><b>Ag–O 1.995 Å</b></td><td class="why">bond valence for equal bonds, Chen and Adams (2017) parameters; not measured at this CN</td></tr>
+<tr><td>Ag³⁺ (Ag3+)</td><td class="n">CN 6</td><td class="n"><b>Ag–O 2.175 Å</b></td><td class="why">bond valence for equal bonds, Chen and Adams (2017) parameters; not measured at this CN</td></tr>
+<tr id="Cd2" class="first"><td>Cd²⁺ (Cd2+)</td><td class="n">CN 4</td><td class="n"><b>Cd–O 2.125 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Cd²⁺ (Cd2+)</td><td class="n">CN 5</td><td class="n"><b>Cd–O 2.221 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.257 Å over only 4 polyhedra</td></tr>
+<tr><td>Cd²⁺ (Cd2+)</td><td class="n">CN 6</td><td class="n"><b>Cd–O 2.302 Å</b></td><td class="why">measured mean over 135 polyhedra (Gagné)</td></tr>
+<tr><td>Cd²⁺ (Cd2+)</td><td class="n">CN 7</td><td class="n"><b>Cd–O 2.366 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.377 Å over only 6 polyhedra</td></tr>
+<tr><td>Cd²⁺ (Cd2+)</td><td class="n">CN 8</td><td class="n"><b>Cd–O 2.432 Å</b></td><td class="why">measured mean over 18 polyhedra (Gagné)</td></tr>
+<tr><td>Cd²⁺ (Cd2+)</td><td class="n">CN 9</td><td class="n"><b>Cd–O 2.474 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.530 Å over only 1 polyhedron</td></tr>
+<tr><td>Cd²⁺ (Cd2+)</td><td class="n">CN 12</td><td class="n"><b>Cd–O 2.597 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="In3" class="first"><td>In³⁺ (In3+)</td><td class="n">CN 4</td><td class="n"><b>In–O 1.955 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>In³⁺ (In3+)</td><td class="n">CN 6</td><td class="n"><b>In–O 2.142 Å</b></td><td class="why">measured mean over 110 polyhedra (Gagné)</td></tr>
+<tr><td>In³⁺ (In3+)</td><td class="n">CN 7</td><td class="n"><b>In–O 2.212 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.218 Å over only 4 polyhedra</td></tr>
+<tr><td>In³⁺ (In3+)</td><td class="n">CN 8</td><td class="n"><b>In–O 2.273 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.275 Å over only 2 polyhedra</td></tr>
+<tr id="Sn2" class="first"><td>Sn²⁺ (Sn2+)</td><td class="n">CN 3</td><td class="n"><b>Sn–O 2.094 Å</b></td><td class="why">measured mean over 21 polyhedra (Gagné); a lone-pair cation, but every bond measured here is short (2.00 to 2.16 Å)</td></tr>
+<tr><td>Sn²⁺ (Sn2+)</td><td class="n">CN 4</td><td class="n nil">Sn–O: no single value</td><td class="why">lone-pair cation, bonds from 2.06 to 2.88 Å (measured mean 2.281 Å over 6 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Sn²⁺ (Sn2+)</td><td class="n">CN 5</td><td class="n nil">Sn–O: no single value</td><td class="why">lone-pair cation, bonds from 2.06 to 3.07 Å (measured mean 2.451 Å over 5 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Sn²⁺ (Sn2+)</td><td class="n">CN 6</td><td class="n nil">Sn–O: no single value</td><td class="why">lone-pair cation, bonds from 2.07 to 3.25 Å (measured mean 2.508 Å over 9 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Sn²⁺ (Sn2+)</td><td class="n">CN 7</td><td class="n nil">Sn–O: no single value</td><td class="why">lone-pair cation, bonds from 2.06 to 3.41 Å (measured mean 2.690 Å over 2 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Sn²⁺ (Sn2+)</td><td class="n">CN 8</td><td class="n nil">Sn–O: no single value</td><td class="why">lone-pair cation, bonds from 2.12 to 3.33 Å (measured mean 2.706 Å over 5 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Sn²⁺ (Sn2+)</td><td class="n">CN 9</td><td class="n nil">Sn–O: no single value</td><td class="why">lone-pair cation, bonds from 2.16 to 3.31 Å (measured mean 2.828 Å over 1 polyhedron). A bond valence sum suits it better.</td></tr>
+<tr id="Sn4" class="first"><td>Sn⁴⁺ (Sn4+)</td><td class="n">CN 4</td><td class="n"><b>Sn–O 1.946 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.956 Å over only 4 polyhedra</td></tr>
+<tr><td>Sn⁴⁺ (Sn4+)</td><td class="n">CN 5</td><td class="n"><b>Sn–O 2.007 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Sn⁴⁺ (Sn4+)</td><td class="n">CN 6</td><td class="n"><b>Sn–O 2.054 Å</b></td><td class="why">measured mean over 32 polyhedra (Gagné)</td></tr>
+<tr><td>Sn⁴⁺ (Sn4+)</td><td class="n">CN 7</td><td class="n"><b>Sn–O 2.099 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.115 Å over only 1 polyhedron</td></tr>
+<tr><td>Sn⁴⁺ (Sn4+)</td><td class="n">CN 8</td><td class="n"><b>Sn–O 2.136 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Sb3" class="first"><td>Sb³⁺ (Sb3+)</td><td class="n">CN 3</td><td class="n"><b>Sb–O 1.932 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.932 Å over only 6 polyhedra; a lone-pair cation, but every bond measured here is short (1.90 to 1.98 Å)</td></tr>
+<tr><td>Sb³⁺ (Sb3+)</td><td class="n">CN 4</td><td class="n nil">Sb–O: no single value</td><td class="why">lone-pair cation, bonds from 1.90 to 2.60 Å (measured mean 2.092 Å over 15 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Sb³⁺ (Sb3+)</td><td class="n">CN 5</td><td class="n nil">Sb–O: no single value</td><td class="why">lone-pair cation, bonds from 1.95 to 2.96 Å (measured mean 2.240 Å over 7 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Sb³⁺ (Sb3+)</td><td class="n">CN 6</td><td class="n nil">Sb–O: no single value</td><td class="why">lone-pair cation, bonds from 1.92 to 3.39 Å (measured mean 2.443 Å over 12 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Sb³⁺ (Sb3+)</td><td class="n">CN 7</td><td class="n nil">Sb–O: no single value</td><td class="why">lone-pair cation, bonds from 1.96 to 3.27 Å (measured mean 2.486 Å over 7 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Sb³⁺ (Sb3+)</td><td class="n">CN 8</td><td class="n nil">Sb–O: no single value</td><td class="why">lone-pair cation, bonds from 1.98 to 3.36 Å (measured mean 2.584 Å over 4 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Sb³⁺ (Sb3+)</td><td class="n">CN 9</td><td class="n nil">Sb–O: no single value</td><td class="why">lone-pair cation, bonds from 1.98 to 3.38 Å (measured mean 2.758 Å over 1 polyhedron). A bond valence sum suits it better.</td></tr>
+<tr id="Sb5" class="first"><td>Sb⁵⁺ (Sb5+)</td><td class="n">CN 6</td><td class="n"><b>Sb–O 1.977 Å</b></td><td class="why">measured mean over 158 polyhedra (Gagné)</td></tr>
+<tr id="Te4" class="first"><td>Te⁴⁺ (Te4+)</td><td class="n">CN 3</td><td class="n"><b>Te–O 1.848 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.843 Å over only 4 polyhedra; a lone-pair cation, but every bond measured here is short (1.82 to 1.86 Å)</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 4</td><td class="n nil">Te–O: no single value</td><td class="why">lone-pair cation, bonds from 1.85 to 2.18 Å (measured mean 1.984 Å over 7 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 5</td><td class="n nil">Te–O: no single value</td><td class="why">lone-pair cation, bonds from 1.81 to 3.59 Å (measured mean 2.251 Å over 16 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 6</td><td class="n nil">Te–O: no single value</td><td class="why">lone-pair cation, bonds from 1.81 to 3.60 Å (measured mean 2.386 Å over 60 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 7</td><td class="n nil">Te–O: no single value</td><td class="why">lone-pair cation, bonds from 1.81 to 3.56 Å (measured mean 2.460 Å over 35 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 8</td><td class="n nil">Te–O: no single value</td><td class="why">lone-pair cation, bonds from 1.81 to 3.62 Å (measured mean 2.594 Å over 64 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 9</td><td class="n nil">Te–O: no single value</td><td class="why">lone-pair cation, bonds from 1.84 to 3.67 Å (measured mean 2.676 Å over 14 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 10</td><td class="n nil">Te–O: no single value</td><td class="why">lone-pair cation, bonds from 1.86 to 3.74 Å (measured mean 2.833 Å over 6 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 11</td><td class="n nil">Te–O: no single value</td><td class="why">lone-pair cation, bonds from 1.88 to 3.58 Å (measured mean 2.812 Å over 2 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Te⁴⁺ (Te4+)</td><td class="n">CN 12</td><td class="n nil">Te–O: no single value</td><td class="why">lone-pair cation, bonds from 1.84 to 3.70 Å (measured mean 2.928 Å over 3 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr id="Te6" class="first"><td>Te⁶⁺ (Te6+)</td><td class="n">CN 4</td><td class="n"><b>Te–O 1.765 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Te⁶⁺ (Te6+)</td><td class="n">CN 6</td><td class="n"><b>Te–O 1.923 Å</b></td><td class="why">measured mean over 144 polyhedra (Gagné)</td></tr>
+<tr id="I5" class="first"><td>I⁵⁺ (I5+)</td><td class="n">CN 3</td><td class="n nil">I–O: no single value</td><td class="why">lone-pair cation; not measured at this CN. A bond valence sum suits it better.</td></tr>
+<tr><td>I⁵⁺ (I5+)</td><td class="n">CN 6</td><td class="n nil">I–O: no single value</td><td class="why">lone-pair cation, bonds from 1.73 to 3.13 Å (measured mean 2.294 Å over 75 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>I⁵⁺ (I5+)</td><td class="n">CN 7</td><td class="n nil">I–O: no single value</td><td class="why">lone-pair cation, bonds from 1.77 to 3.38 Å (measured mean 2.438 Å over 39 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>I⁵⁺ (I5+)</td><td class="n">CN 8</td><td class="n nil">I–O: no single value</td><td class="why">lone-pair cation, bonds from 1.79 to 3.54 Å (measured mean 2.587 Å over 12 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>I⁵⁺ (I5+)</td><td class="n">CN 9</td><td class="n nil">I–O: no single value</td><td class="why">lone-pair cation, bonds from 1.78 to 3.59 Å (measured mean 2.699 Å over 3 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr id="I7" class="first"><td>I⁷⁺ (I7+)</td><td class="n">CN 4</td><td class="n"><b>I–O 1.763 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.763 Å over only 2 polyhedra</td></tr>
+<tr><td>I⁷⁺ (I7+)</td><td class="n">CN 6</td><td class="n"><b>I–O 1.892 Å</b></td><td class="why">measured mean over 34 polyhedra (Gagné)</td></tr>
+<tr id="Xe8" class="first"><td>Xe⁸⁺ (Xe8+)</td><td class="n">CN 4</td><td class="n"><b>Xe–O 1.684 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Xe⁸⁺ (Xe8+)</td><td class="n">CN 6</td><td class="n"><b>Xe–O 1.834 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Cs1" class="first"><td>Cs⁺ (Cs+)</td><td class="n">CN 6</td><td class="n"><b>Cs–O 3.124 Å</b></td><td class="why">measured mean over 17 polyhedra (Gagné)</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 7</td><td class="n"><b>Cs–O 3.193 Å</b></td><td class="why">measured mean over 10 polyhedra (Gagné)</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 8</td><td class="n"><b>Cs–O 3.244 Å</b></td><td class="why">measured mean over 25 polyhedra (Gagné)</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 9</td><td class="n"><b>Cs–O 3.251 Å</b></td><td class="why">measured mean over 48 polyhedra (Gagné)</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 10</td><td class="n"><b>Cs–O 3.304 Å</b></td><td class="why">measured mean over 93 polyhedra (Gagné)</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 11</td><td class="n"><b>Cs–O 3.333 Å</b></td><td class="why">measured mean over 68 polyhedra (Gagné)</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 12</td><td class="n"><b>Cs–O 3.377 Å</b></td><td class="why">measured mean over 90 polyhedra (Gagné)</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 13</td><td class="n"><b>Cs–O 3.426 Å</b></td><td class="why">measured mean over 40 polyhedra (Gagné)</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 14</td><td class="n"><b>Cs–O 3.444 Å</b></td><td class="why">measured mean over 51 polyhedra (Gagné)</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 15</td><td class="n"><b>Cs–O 3.503 Å</b></td><td class="why">measured mean over 47 polyhedra (Gagné)</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 16</td><td class="n"><b>Cs–O 3.550 Å</b></td><td class="why">measured mean over 14 polyhedra (Gagné)</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 17</td><td class="n"><b>Cs–O 3.460 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 3.530 Å over only 4 polyhedra</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 18</td><td class="n"><b>Cs–O 3.570 Å</b></td><td class="why">measured mean over 36 polyhedra (Gagné)</td></tr>
+<tr><td>Cs⁺ (Cs+)</td><td class="n">CN 20</td><td class="n"><b>Cs–O 3.527 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 3.723 Å over only 1 polyhedron</td></tr>
+<tr id="Ba2" class="first"><td>Ba²⁺ (Ba2+)</td><td class="n">CN 6</td><td class="n"><b>Ba–O 2.689 Å</b></td><td class="why">measured mean over 21 polyhedra (Gagné)</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 7</td><td class="n"><b>Ba–O 2.792 Å</b></td><td class="why">measured mean over 21 polyhedra (Gagné)</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 8</td><td class="n"><b>Ba–O 2.816 Å</b></td><td class="why">measured mean over 88 polyhedra (Gagné)</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 9</td><td class="n"><b>Ba–O 2.860 Å</b></td><td class="why">measured mean over 142 polyhedra (Gagné)</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 10</td><td class="n"><b>Ba–O 2.915 Å</b></td><td class="why">measured mean over 193 polyhedra (Gagné)</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 11</td><td class="n"><b>Ba–O 2.944 Å</b></td><td class="why">measured mean over 82 polyhedra (Gagné)</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 12</td><td class="n"><b>Ba–O 2.965 Å</b></td><td class="why">measured mean over 302 polyhedra (Gagné)</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 13</td><td class="n"><b>Ba–O 2.983 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 3.010 Å over only 6 polyhedra</td></tr>
+<tr><td>Ba²⁺ (Ba2+)</td><td class="n">CN 14</td><td class="n"><b>Ba–O 3.013 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 3.080 Å over only 1 polyhedron</td></tr>
+<tr id="La3" class="first"><td>La³⁺ (La3+)</td><td class="n">CN 6</td><td class="n"><b>La–O 2.428 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.451 Å over only 1 polyhedron</td></tr>
+<tr><td>La³⁺ (La3+)</td><td class="n">CN 7</td><td class="n"><b>La–O 2.507 Å</b></td><td class="why">measured mean over 18 polyhedra (Gagné)</td></tr>
+<tr><td>La³⁺ (La3+)</td><td class="n">CN 8</td><td class="n"><b>La–O 2.548 Å</b></td><td class="why">measured mean over 78 polyhedra (Gagné)</td></tr>
+<tr><td>La³⁺ (La3+)</td><td class="n">CN 9</td><td class="n"><b>La–O 2.586 Å</b></td><td class="why">measured mean over 51 polyhedra (Gagné)</td></tr>
+<tr><td>La³⁺ (La3+)</td><td class="n">CN 10</td><td class="n"><b>La–O 2.635 Å</b></td><td class="why">measured mean over 15 polyhedra (Gagné)</td></tr>
+<tr><td>La³⁺ (La3+)</td><td class="n">CN 11</td><td class="n"><b>La–O 2.645 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.662 Å over only 1 polyhedron</td></tr>
+<tr><td>La³⁺ (La3+)</td><td class="n">CN 12</td><td class="n"><b>La–O 2.705 Å</b></td><td class="why">measured mean over 18 polyhedra (Gagné)</td></tr>
+<tr id="Ce3" class="first"><td>Ce³⁺ (Ce3+)</td><td class="n">CN 6</td><td class="n"><b>Ce–O 2.384 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Ce³⁺ (Ce3+)</td><td class="n">CN 7</td><td class="n"><b>Ce–O 2.444 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.469 Å over only 2 polyhedra</td></tr>
+<tr><td>Ce³⁺ (Ce3+)</td><td class="n">CN 8</td><td class="n"><b>Ce–O 2.495 Å</b></td><td class="why">measured mean over 20 polyhedra (Gagné)</td></tr>
+<tr><td>Ce³⁺ (Ce3+)</td><td class="n">CN 9</td><td class="n"><b>Ce–O 2.553 Å</b></td><td class="why">measured mean over 26 polyhedra (Gagné)</td></tr>
+<tr><td>Ce³⁺ (Ce3+)</td><td class="n">CN 10</td><td class="n"><b>Ce–O 2.595 Å</b></td><td class="why">measured mean over 14 polyhedra (Gagné)</td></tr>
+<tr><td>Ce³⁺ (Ce3+)</td><td class="n">CN 11</td><td class="n"><b>Ce–O 2.619 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.686 Å over only 3 polyhedra</td></tr>
+<tr><td>Ce³⁺ (Ce3+)</td><td class="n">CN 12</td><td class="n"><b>Ce–O 2.647 Å</b></td><td class="why">measured mean over 11 polyhedra (Gagné)</td></tr>
+<tr id="Ce4" class="first"><td>Ce⁴⁺ (Ce4+)</td><td class="n">CN 6</td><td class="n"><b>Ce–O 2.215 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.213 Å over only 2 polyhedra</td></tr>
+<tr><td>Ce⁴⁺ (Ce4+)</td><td class="n">CN 8</td><td class="n"><b>Ce–O 2.345 Å</b></td><td class="why">measured mean over 13 polyhedra (Gagné)</td></tr>
+<tr><td>Ce⁴⁺ (Ce4+)</td><td class="n">CN 9</td><td class="n"><b>Ce–O 2.383 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.393 Å over only 7 polyhedra</td></tr>
+<tr><td>Ce⁴⁺ (Ce4+)</td><td class="n">CN 10</td><td class="n"><b>Ce–O 2.427 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.436 Å over only 2 polyhedra</td></tr>
+<tr><td>Ce⁴⁺ (Ce4+)</td><td class="n">CN 12</td><td class="n"><b>Ce–O 2.503 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.502 Å over only 4 polyhedra</td></tr>
+<tr id="Pr3" class="first"><td>Pr³⁺ (Pr3+)</td><td class="n">CN 6</td><td class="n"><b>Pr–O 2.356 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Pr³⁺ (Pr3+)</td><td class="n">CN 7</td><td class="n"><b>Pr–O 2.419 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.441 Å over only 6 polyhedra</td></tr>
+<tr><td>Pr³⁺ (Pr3+)</td><td class="n">CN 8</td><td class="n"><b>Pr–O 2.478 Å</b></td><td class="why">measured mean over 29 polyhedra (Gagné)</td></tr>
+<tr><td>Pr³⁺ (Pr3+)</td><td class="n">CN 9</td><td class="n"><b>Pr–O 2.526 Å</b></td><td class="why">measured mean over 25 polyhedra (Gagné)</td></tr>
+<tr><td>Pr³⁺ (Pr3+)</td><td class="n">CN 10</td><td class="n"><b>Pr–O 2.612 Å</b></td><td class="why">measured mean over 18 polyhedra (Gagné)</td></tr>
+<tr><td>Pr³⁺ (Pr3+)</td><td class="n">CN 11</td><td class="n"><b>Pr–O 2.605 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.688 Å over only 2 polyhedra</td></tr>
+<tr><td>Pr³⁺ (Pr3+)</td><td class="n">CN 12</td><td class="n"><b>Pr–O 2.672 Å</b></td><td class="why">measured mean over 14 polyhedra (Gagné)</td></tr>
+<tr id="Pr4" class="first"><td>Pr⁴⁺ (Pr4+)</td><td class="n">CN 6</td><td class="n"><b>Pr–O 2.216 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr><td>Pr⁴⁺ (Pr4+)</td><td class="n">CN 8</td><td class="n"><b>Pr–O 2.326 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Nd2" class="first"><td>Nd²⁺ (Nd2+)</td><td class="n">CN 8</td><td class="n"><b>Nd–O 2.463 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Nd²⁺ (Nd2+)</td><td class="n">CN 9</td><td class="n"><b>Nd–O 2.507 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Nd3" class="first"><td>Nd³⁺ (Nd3+)</td><td class="n">CN 6</td><td class="n"><b>Nd–O 2.365 Å</b></td><td class="why">measured mean over 16 polyhedra (Gagné)</td></tr>
+<tr><td>Nd³⁺ (Nd3+)</td><td class="n">CN 7</td><td class="n"><b>Nd–O 2.447 Å</b></td><td class="why">measured mean over 26 polyhedra (Gagné)</td></tr>
+<tr><td>Nd³⁺ (Nd3+)</td><td class="n">CN 8</td><td class="n"><b>Nd–O 2.478 Å</b></td><td class="why">measured mean over 84 polyhedra (Gagné)</td></tr>
+<tr><td>Nd³⁺ (Nd3+)</td><td class="n">CN 9</td><td class="n"><b>Nd–O 2.512 Å</b></td><td class="why">measured mean over 50 polyhedra (Gagné)</td></tr>
+<tr><td>Nd³⁺ (Nd3+)</td><td class="n">CN 10</td><td class="n"><b>Nd–O 2.550 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.585 Å over only 8 polyhedra</td></tr>
+<tr><td>Nd³⁺ (Nd3+)</td><td class="n">CN 12</td><td class="n"><b>Nd–O 2.622 Å</b></td><td class="why">measured mean over 13 polyhedra (Gagné)</td></tr>
+<tr id="Pm3" class="first"><td>Pm³⁺ (Pm3+)</td><td class="n">CN 6</td><td class="n"><b>Pm–O 2.336 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr><td>Pm³⁺ (Pm3+)</td><td class="n">CN 8</td><td class="n"><b>Pm–O 2.459 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr><td>Pm³⁺ (Pm3+)</td><td class="n">CN 9</td><td class="n"><b>Pm–O 2.510 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Sm2" class="first"><td>Sm²⁺ (Sm2+)</td><td class="n">CN 7</td><td class="n"><b>Sm–O 2.590 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Sm²⁺ (Sm2+)</td><td class="n">CN 8</td><td class="n"><b>Sm–O 2.639 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Sm²⁺ (Sm2+)</td><td class="n">CN 9</td><td class="n"><b>Sm–O 2.683 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Sm3" class="first"><td>Sm³⁺ (Sm3+)</td><td class="n">CN 6</td><td class="n"><b>Sm–O 2.329 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.352 Å over only 7 polyhedra</td></tr>
+<tr><td>Sm³⁺ (Sm3+)</td><td class="n">CN 7</td><td class="n"><b>Sm–O 2.406 Å</b></td><td class="why">measured mean over 29 polyhedra (Gagné)</td></tr>
+<tr><td>Sm³⁺ (Sm3+)</td><td class="n">CN 8</td><td class="n"><b>Sm–O 2.450 Å</b></td><td class="why">measured mean over 43 polyhedra (Gagné)</td></tr>
+<tr><td>Sm³⁺ (Sm3+)</td><td class="n">CN 9</td><td class="n"><b>Sm–O 2.493 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.494 Å over only 8 polyhedra</td></tr>
+<tr><td>Sm³⁺ (Sm3+)</td><td class="n">CN 10</td><td class="n"><b>Sm–O 2.535 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.560 Å over only 8 polyhedra</td></tr>
+<tr><td>Sm³⁺ (Sm3+)</td><td class="n">CN 12</td><td class="n"><b>Sm–O 2.609 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.714 Å over only 2 polyhedra</td></tr>
+<tr id="Eu2" class="first"><td>Eu²⁺ (Eu2+)</td><td class="n">CN 6</td><td class="n"><b>Eu–O 2.481 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Eu²⁺ (Eu2+)</td><td class="n">CN 7</td><td class="n"><b>Eu–O 2.557 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Eu²⁺ (Eu2+)</td><td class="n">CN 8</td><td class="n"><b>Eu–O 2.622 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.628 Å over only 2 polyhedra</td></tr>
+<tr><td>Eu²⁺ (Eu2+)</td><td class="n">CN 9</td><td class="n"><b>Eu–O 2.680 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.693 Å over only 1 polyhedron</td></tr>
+<tr><td>Eu²⁺ (Eu2+)</td><td class="n">CN 10</td><td class="n"><b>Eu–O 2.732 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Eu3" class="first"><td>Eu³⁺ (Eu3+)</td><td class="n">CN 6</td><td class="n"><b>Eu–O 2.317 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Eu³⁺ (Eu3+)</td><td class="n">CN 7</td><td class="n"><b>Eu–O 2.391 Å</b></td><td class="why">measured mean over 10 polyhedra (Gagné)</td></tr>
+<tr><td>Eu³⁺ (Eu3+)</td><td class="n">CN 8</td><td class="n"><b>Eu–O 2.432 Å</b></td><td class="why">measured mean over 27 polyhedra (Gagné)</td></tr>
+<tr><td>Eu³⁺ (Eu3+)</td><td class="n">CN 9</td><td class="n"><b>Eu–O 2.467 Å</b></td><td class="why">measured mean over 10 polyhedra (Gagné)</td></tr>
+<tr><td>Eu³⁺ (Eu3+)</td><td class="n">CN 10</td><td class="n"><b>Eu–O 2.500 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.530 Å over only 2 polyhedra</td></tr>
+<tr id="Gd3" class="first"><td>Gd³⁺ (Gd3+)</td><td class="n">CN 6</td><td class="n"><b>Gd–O 2.288 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.304 Å over only 6 polyhedra</td></tr>
+<tr><td>Gd³⁺ (Gd3+)</td><td class="n">CN 7</td><td class="n"><b>Gd–O 2.375 Å</b></td><td class="why">measured mean over 19 polyhedra (Gagné)</td></tr>
+<tr><td>Gd³⁺ (Gd3+)</td><td class="n">CN 8</td><td class="n"><b>Gd–O 2.422 Å</b></td><td class="why">measured mean over 58 polyhedra (Gagné)</td></tr>
+<tr><td>Gd³⁺ (Gd3+)</td><td class="n">CN 9</td><td class="n"><b>Gd–O 2.476 Å</b></td><td class="why">measured mean over 15 polyhedra (Gagné)</td></tr>
+<tr><td>Gd³⁺ (Gd3+)</td><td class="n">CN 10</td><td class="n"><b>Gd–O 2.509 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.514 Å over only 5 polyhedra</td></tr>
+<tr><td>Gd³⁺ (Gd3+)</td><td class="n">CN 11</td><td class="n"><b>Gd–O 2.551 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.627 Å over only 1 polyhedron</td></tr>
+<tr id="Tb3" class="first"><td>Tb³⁺ (Tb3+)</td><td class="n">CN 6</td><td class="n"><b>Tb–O 2.283 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.289 Å over only 5 polyhedra</td></tr>
+<tr><td>Tb³⁺ (Tb3+)</td><td class="n">CN 7</td><td class="n"><b>Tb–O 2.341 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.358 Å over only 6 polyhedra</td></tr>
+<tr><td>Tb³⁺ (Tb3+)</td><td class="n">CN 8</td><td class="n"><b>Tb–O 2.400 Å</b></td><td class="why">measured mean over 25 polyhedra (Gagné)</td></tr>
+<tr><td>Tb³⁺ (Tb3+)</td><td class="n">CN 9</td><td class="n"><b>Tb–O 2.436 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.440 Å over only 8 polyhedra</td></tr>
+<tr><td>Tb³⁺ (Tb3+)</td><td class="n">CN 10</td><td class="n"><b>Tb–O 2.476 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.513 Å over only 4 polyhedra</td></tr>
+<tr id="Tb4" class="first"><td>Tb⁴⁺ (Tb4+)</td><td class="n">CN 6</td><td class="n"><b>Tb–O 2.178 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.181 Å over only 7 polyhedra</td></tr>
+<tr><td>Tb⁴⁺ (Tb4+)</td><td class="n">CN 8</td><td class="n"><b>Tb–O 2.292 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Dy2" class="first"><td>Dy²⁺ (Dy2+)</td><td class="n">CN 6</td><td class="n"><b>Dy–O 2.306 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Dy²⁺ (Dy2+)</td><td class="n">CN 7</td><td class="n"><b>Dy–O 2.364 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Dy²⁺ (Dy2+)</td><td class="n">CN 8</td><td class="n"><b>Dy–O 2.413 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Dy3" class="first"><td>Dy³⁺ (Dy3+)</td><td class="n">CN 6</td><td class="n"><b>Dy–O 2.275 Å</b></td><td class="why">measured mean over 12 polyhedra (Gagné)</td></tr>
+<tr><td>Dy³⁺ (Dy3+)</td><td class="n">CN 7</td><td class="n"><b>Dy–O 2.353 Å</b></td><td class="why">measured mean over 17 polyhedra (Gagné)</td></tr>
+<tr><td>Dy³⁺ (Dy3+)</td><td class="n">CN 8</td><td class="n"><b>Dy–O 2.392 Å</b></td><td class="why">measured mean over 34 polyhedra (Gagné)</td></tr>
+<tr><td>Dy³⁺ (Dy3+)</td><td class="n">CN 9</td><td class="n"><b>Dy–O 2.429 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.446 Å over only 3 polyhedra</td></tr>
+<tr><td>Dy³⁺ (Dy3+)</td><td class="n">CN 10</td><td class="n"><b>Dy–O 2.470 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.482 Å over only 4 polyhedra</td></tr>
+<tr id="Ho3" class="first"><td>Ho³⁺ (Ho3+)</td><td class="n">CN 6</td><td class="n"><b>Ho–O 2.263 Å</b></td><td class="why">measured mean over 15 polyhedra (Gagné)</td></tr>
+<tr><td>Ho³⁺ (Ho3+)</td><td class="n">CN 7</td><td class="n"><b>Ho–O 2.336 Å</b></td><td class="why">measured mean over 22 polyhedra (Gagné)</td></tr>
+<tr><td>Ho³⁺ (Ho3+)</td><td class="n">CN 8</td><td class="n"><b>Ho–O 2.387 Å</b></td><td class="why">measured mean over 39 polyhedra (Gagné)</td></tr>
+<tr><td>Ho³⁺ (Ho3+)</td><td class="n">CN 9</td><td class="n"><b>Ho–O 2.418 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.411 Å over only 3 polyhedra</td></tr>
+<tr><td>Ho³⁺ (Ho3+)</td><td class="n">CN 10</td><td class="n"><b>Ho–O 2.459 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.499 Å over only 2 polyhedra</td></tr>
+<tr id="Er3" class="first"><td>Er³⁺ (Er3+)</td><td class="n">CN 6</td><td class="n"><b>Er–O 2.250 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.252 Å over only 8 polyhedra</td></tr>
+<tr><td>Er³⁺ (Er3+)</td><td class="n">CN 7</td><td class="n"><b>Er–O 2.321 Å</b></td><td class="why">measured mean over 33 polyhedra (Gagné)</td></tr>
+<tr><td>Er³⁺ (Er3+)</td><td class="n">CN 8</td><td class="n"><b>Er–O 2.364 Å</b></td><td class="why">measured mean over 49 polyhedra (Gagné)</td></tr>
+<tr><td>Er³⁺ (Er3+)</td><td class="n">CN 9</td><td class="n"><b>Er–O 2.414 Å</b></td><td class="why">measured mean over 10 polyhedra (Gagné)</td></tr>
+<tr><td>Er³⁺ (Er3+)</td><td class="n">CN 10</td><td class="n"><b>Er–O 2.440 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.436 Å over only 2 polyhedra</td></tr>
+<tr id="Tm2" class="first"><td>Tm²⁺ (Tm2+)</td><td class="n">CN 6</td><td class="n"><b>Tm–O 2.396 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr><td>Tm²⁺ (Tm2+)</td><td class="n">CN 7</td><td class="n"><b>Tm–O 2.456 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Tm3" class="first"><td>Tm³⁺ (Tm3+)</td><td class="n">CN 6</td><td class="n"><b>Tm–O 2.250 Å</b></td><td class="why">measured mean over 14 polyhedra (Gagné)</td></tr>
+<tr><td>Tm³⁺ (Tm3+)</td><td class="n">CN 7</td><td class="n"><b>Tm–O 2.300 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.317 Å over only 8 polyhedra</td></tr>
+<tr><td>Tm³⁺ (Tm3+)</td><td class="n">CN 8</td><td class="n"><b>Tm–O 2.362 Å</b></td><td class="why">measured mean over 19 polyhedra (Gagné)</td></tr>
+<tr><td>Tm³⁺ (Tm3+)</td><td class="n">CN 9</td><td class="n"><b>Tm–O 2.396 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.418 Å over only 2 polyhedra</td></tr>
+<tr><td>Tm³⁺ (Tm3+)</td><td class="n">CN 10</td><td class="n"><b>Tm–O 2.436 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.430 Å over only 1 polyhedron</td></tr>
+<tr id="Yb2" class="first"><td>Yb²⁺ (Yb2+)</td><td class="n">CN 6</td><td class="n"><b>Yb–O 2.395 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Yb²⁺ (Yb2+)</td><td class="n">CN 7</td><td class="n"><b>Yb–O 2.453 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Yb²⁺ (Yb2+)</td><td class="n">CN 8</td><td class="n"><b>Yb–O 2.502 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Yb3" class="first"><td>Yb³⁺ (Yb3+)</td><td class="n">CN 6</td><td class="n"><b>Yb–O 2.217 Å</b></td><td class="why">measured mean over 27 polyhedra (Gagné)</td></tr>
+<tr><td>Yb³⁺ (Yb3+)</td><td class="n">CN 7</td><td class="n"><b>Yb–O 2.292 Å</b></td><td class="why">measured mean over 18 polyhedra (Gagné)</td></tr>
+<tr><td>Yb³⁺ (Yb3+)</td><td class="n">CN 8</td><td class="n"><b>Yb–O 2.339 Å</b></td><td class="why">measured mean over 31 polyhedra (Gagné)</td></tr>
+<tr><td>Yb³⁺ (Yb3+)</td><td class="n">CN 9</td><td class="n"><b>Yb–O 2.379 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.385 Å over only 4 polyhedra</td></tr>
+<tr><td>Yb³⁺ (Yb3+)</td><td class="n">CN 10</td><td class="n"><b>Yb–O 2.418 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.467 Å over only 2 polyhedra</td></tr>
+<tr id="Lu3" class="first"><td>Lu³⁺ (Lu3+)</td><td class="n">CN 6</td><td class="n"><b>Lu–O 2.226 Å</b></td><td class="why">measured mean over 22 polyhedra (Gagné)</td></tr>
+<tr><td>Lu³⁺ (Lu3+)</td><td class="n">CN 7</td><td class="n"><b>Lu–O 2.280 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.295 Å over only 9 polyhedra</td></tr>
+<tr><td>Lu³⁺ (Lu3+)</td><td class="n">CN 8</td><td class="n"><b>Lu–O 2.342 Å</b></td><td class="why">measured mean over 18 polyhedra (Gagné)</td></tr>
+<tr><td>Lu³⁺ (Lu3+)</td><td class="n">CN 9</td><td class="n"><b>Lu–O 2.382 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.359 Å over only 3 polyhedra</td></tr>
+<tr><td>Lu³⁺ (Lu3+)</td><td class="n">CN 10</td><td class="n"><b>Lu–O 2.424 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.516 Å over only 1 polyhedron</td></tr>
+<tr id="Hf4" class="first"><td>Hf⁴⁺ (Hf4+)</td><td class="n">CN 4</td><td class="n"><b>Hf–O 1.923 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Hf⁴⁺ (Hf4+)</td><td class="n">CN 6</td><td class="n"><b>Hf–O 2.082 Å</b></td><td class="why">measured mean over 11 polyhedra (Gagné)</td></tr>
+<tr><td>Hf⁴⁺ (Hf4+)</td><td class="n">CN 7</td><td class="n"><b>Hf–O 2.133 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.128 Å over only 4 polyhedra</td></tr>
+<tr><td>Hf⁴⁺ (Hf4+)</td><td class="n">CN 8</td><td class="n"><b>Hf–O 2.183 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.190 Å over only 7 polyhedra</td></tr>
+<tr id="Ta3" class="first"><td>Ta³⁺ (Ta3+)</td><td class="n">CN 6</td><td class="n"><b>Ta–O 2.086 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Ta4" class="first"><td>Ta⁴⁺ (Ta4+)</td><td class="n">CN 6</td><td class="n"><b>Ta–O 2.440 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Ta5" class="first"><td>Ta⁵⁺ (Ta5+)</td><td class="n">CN 6</td><td class="n"><b>Ta–O 1.988 Å</b></td><td class="why">measured mean over 138 polyhedra (Gagné)</td></tr>
+<tr><td>Ta⁵⁺ (Ta5+)</td><td class="n">CN 7</td><td class="n"><b>Ta–O 2.057 Å</b></td><td class="why">measured mean over 14 polyhedra (Gagné)</td></tr>
+<tr><td>Ta⁵⁺ (Ta5+)</td><td class="n">CN 8</td><td class="n"><b>Ta–O 2.077 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="W4" class="first"><td>W⁴⁺ (W4+)</td><td class="n">CN 6</td><td class="n"><b>W–O 2.001 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="W5" class="first"><td>W⁵⁺ (W5+)</td><td class="n">CN 6</td><td class="n"><b>W–O 1.949 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.956 Å over only 4 polyhedra</td></tr>
+<tr id="W6" class="first"><td>W⁶⁺ (W6+)</td><td class="n">CN 4</td><td class="n"><b>W–O 1.773 Å</b></td><td class="why">measured mean over 35 polyhedra (Gagné)</td></tr>
+<tr><td>W⁶⁺ (W6+)</td><td class="n">CN 5</td><td class="n"><b>W–O 1.859 Å</b></td><td class="why">measured mean over 12 polyhedra (Gagné)</td></tr>
+<tr><td>W⁶⁺ (W6+)</td><td class="n">CN 6</td><td class="n"><b>W–O 1.951 Å</b></td><td class="why">measured mean over 363 polyhedra (Gagné)</td></tr>
+<tr id="Re4" class="first"><td>Re⁴⁺ (Re4+)</td><td class="n">CN 6</td><td class="n"><b>Re–O 2.022 Å</b></td><td class="why">bond valence for equal bonds, Chen and Adams (2017) parameters; not measured at this CN</td></tr>
+<tr id="Re5" class="first"><td>Re⁵⁺ (Re5+)</td><td class="n">CN 6</td><td class="n"><b>Re–O 1.936 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.940 Å over only 3 polyhedra</td></tr>
+<tr id="Re6" class="first"><td>Re⁶⁺ (Re6+)</td><td class="n">CN 6</td><td class="n"><b>Re–O 1.932 Å</b></td><td class="why">bond valence for equal bonds, Chen and Adams (2017) parameters; not measured at this CN</td></tr>
+<tr id="Re7" class="first"><td>Re⁷⁺ (Re7+)</td><td class="n">CN 4</td><td class="n"><b>Re–O 1.716 Å</b></td><td class="why">measured mean over 41 polyhedra (Gagné)</td></tr>
+<tr><td>Re⁷⁺ (Re7+)</td><td class="n">CN 5</td><td class="n"><b>Re–O 1.806 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.810 Å over only 8 polyhedra</td></tr>
+<tr><td>Re⁷⁺ (Re7+)</td><td class="n">CN 6</td><td class="n"><b>Re–O 1.883 Å</b></td><td class="why">measured mean over 10 polyhedra (Gagné)</td></tr>
+<tr id="Os4" class="first"><td>Os⁴⁺ (Os4+)</td><td class="n">CN 6</td><td class="n"><b>Os–O 1.961 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Os5" class="first"><td>Os⁵⁺ (Os5+)</td><td class="n">CN 6</td><td class="n"><b>Os–O 1.958 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.960 Å over only 4 polyhedra</td></tr>
+<tr id="Os6" class="first"><td>Os⁶⁺ (Os6+)</td><td class="n">CN 5</td><td class="n"><b>Os–O 1.836 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Os⁶⁺ (Os6+)</td><td class="n">CN 6</td><td class="n"><b>Os–O 1.904 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.926 Å over only 1 polyhedron</td></tr>
+<tr id="Os7" class="first"><td>Os⁷⁺ (Os7+)</td><td class="n">CN 5</td><td class="n"><b>Os–O 1.820 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.825 Å over only 1 polyhedron</td></tr>
+<tr><td>Os⁷⁺ (Os7+)</td><td class="n">CN 6</td><td class="n"><b>Os–O 1.883 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.887 Å over only 3 polyhedra</td></tr>
+<tr id="Os8" class="first"><td>Os⁸⁺ (Os8+)</td><td class="n">CN 4</td><td class="n"><b>Os–O 1.685 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.698 Å over only 1 polyhedron</td></tr>
+<tr><td>Os⁸⁺ (Os8+)</td><td class="n">CN 5</td><td class="n"><b>Os–O 1.776 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.793 Å over only 3 polyhedra</td></tr>
+<tr><td>Os⁸⁺ (Os8+)</td><td class="n">CN 6</td><td class="n"><b>Os–O 1.849 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.880 Å over only 4 polyhedra</td></tr>
+<tr id="Ir3" class="first"><td>Ir³⁺ (Ir3+)</td><td class="n">CN 6</td><td class="n"><b>Ir–O 2.042 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.042 Å over only 1 polyhedron</td></tr>
+<tr id="Ir4" class="first"><td>Ir⁴⁺ (Ir4+)</td><td class="n">CN 4</td><td class="n"><b>Ir–O 1.909 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.909 Å over only 5 polyhedra</td></tr>
+<tr><td>Ir⁴⁺ (Ir4+)</td><td class="n">CN 6</td><td class="n"><b>Ir–O 2.015 Å</b></td><td class="why">measured mean over 12 polyhedra (Gagné)</td></tr>
+<tr id="Ir5" class="first"><td>Ir⁵⁺ (Ir5+)</td><td class="n">CN 6</td><td class="n"><b>Ir–O 1.991 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.990 Å over only 6 polyhedra</td></tr>
+<tr id="Pt2" class="first"><td>Pt²⁺ (Pt2+)</td><td class="n">CN 4</td><td class="n"><b>Pt–O 2.002 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.007 Å over only 3 polyhedra</td></tr>
+<tr><td>Pt²⁺ (Pt2+)</td><td class="n">CN 6</td><td class="n"><b>Pt–O 2.154 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Pt4" class="first"><td>Pt⁴⁺ (Pt4+)</td><td class="n">CN 6</td><td class="n"><b>Pt–O 2.021 Å</b></td><td class="why">measured mean over 33 polyhedra (Gagné)</td></tr>
+<tr id="Pt5" class="first"><td>Pt⁵⁺ (Pt5+)</td><td class="n">CN 6</td><td class="n"><b>Pt–O 1.936 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Au1" class="first"><td>Au⁺ (Au+)</td><td class="n">CN 6</td><td class="n"><b>Au–O 2.516 Å</b></td><td class="why">bond valence for equal bonds, Chen and Adams (2017) parameters; not measured at this CN</td></tr>
+<tr id="Au3" class="first"><td>Au³⁺ (Au3+)</td><td class="n">CN 4</td><td class="n"><b>Au–O 1.999 Å</b></td><td class="why">measured mean over 24 polyhedra (Gagné)</td></tr>
+<tr><td>Au³⁺ (Au3+)</td><td class="n">CN 6</td><td class="n"><b>Au–O 2.150 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Au5" class="first"><td>Au⁵⁺ (Au5+)</td><td class="n">CN 6</td><td class="n"><b>Au–O 1.936 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Hg1" class="first"><td>Hg⁺ (Hg+)</td><td class="n">CN 3</td><td class="n"><b>Hg–O 2.306 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Hg⁺ (Hg+)</td><td class="n">CN 6</td><td class="n"><b>Hg–O 2.563 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Hg2" class="first"><td>Hg²⁺ (Hg2+)</td><td class="n">CN 2</td><td class="n"><b>Hg–O 1.947 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.955 Å over only 1 polyhedron</td></tr>
+<tr><td>Hg²⁺ (Hg2+)</td><td class="n">CN 4</td><td class="n"><b>Hg–O 2.203 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.316 Å over only 6 polyhedra</td></tr>
+<tr><td>Hg²⁺ (Hg2+)</td><td class="n">CN 5</td><td class="n"><b>Hg–O 2.286 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.380 Å over only 3 polyhedra</td></tr>
+<tr><td>Hg²⁺ (Hg2+)</td><td class="n">CN 6</td><td class="n"><b>Hg–O 2.429 Å</b></td><td class="why">measured mean over 25 polyhedra (Gagné)</td></tr>
+<tr><td>Hg²⁺ (Hg2+)</td><td class="n">CN 7</td><td class="n"><b>Hg–O 2.411 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.505 Å over only 9 polyhedra</td></tr>
+<tr><td>Hg²⁺ (Hg2+)</td><td class="n">CN 8</td><td class="n"><b>Hg–O 2.460 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.502 Å over only 8 polyhedra</td></tr>
+<tr id="Tl1" class="first"><td>Tl⁺ (Tl+)</td><td class="n">CN 3</td><td class="n"><b>Tl–O 2.527 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.517 Å over only 3 polyhedra; a lone-pair cation, but every bond measured here is short (2.41 to 2.57 Å)</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 4</td><td class="n nil">Tl–O: no single value</td><td class="why">lone-pair cation, bonds from 2.38 to 3.25 Å (measured mean 2.726 Å over 3 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 5</td><td class="n nil">Tl–O: no single value</td><td class="why">lone-pair cation, bonds from 2.49 to 3.36 Å (measured mean 2.840 Å over 3 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 6</td><td class="n nil">Tl–O: no single value</td><td class="why">lone-pair cation, bonds from 2.46 to 3.27 Å (measured mean 2.886 Å over 8 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 7</td><td class="n nil">Tl–O: no single value</td><td class="why">lone-pair cation, bonds from 2.58 to 3.37 Å (measured mean 2.977 Å over 8 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 8</td><td class="n nil">Tl–O: no single value</td><td class="why">lone-pair cation, bonds from 2.56 to 3.36 Å (measured mean 2.988 Å over 12 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 9</td><td class="n nil">Tl–O: no single value</td><td class="why">lone-pair cation, bonds from 2.56 to 3.40 Å (measured mean 2.991 Å over 11 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 10</td><td class="n nil">Tl–O: no single value</td><td class="why">lone-pair cation, bonds from 2.65 to 3.63 Å (measured mean 3.102 Å over 11 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 11</td><td class="n nil">Tl–O: no single value</td><td class="why">lone-pair cation, bonds from 2.68 to 3.67 Å (measured mean 3.134 Å over 5 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Tl⁺ (Tl+)</td><td class="n">CN 12</td><td class="n nil">Tl–O: no single value</td><td class="why">lone-pair cation, bonds from 2.72 to 4.01 Å (measured mean 3.195 Å over 9 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr id="Tl3" class="first"><td>Tl³⁺ (Tl3+)</td><td class="n">CN 4</td><td class="n"><b>Tl–O 2.019 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Tl³⁺ (Tl3+)</td><td class="n">CN 6</td><td class="n"><b>Tl–O 2.223 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.228 Å over only 6 polyhedra</td></tr>
+<tr><td>Tl³⁺ (Tl3+)</td><td class="n">CN 7</td><td class="n"><b>Tl–O 2.301 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.336 Å over only 1 polyhedron</td></tr>
+<tr><td>Tl³⁺ (Tl3+)</td><td class="n">CN 8</td><td class="n"><b>Tl–O 2.368 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.378 Å over only 2 polyhedra</td></tr>
+<tr id="Pb2" class="first"><td>Pb²⁺ (Pb2+)</td><td class="n">CN 3</td><td class="n"><b>Pb–O 2.211 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.210 Å over only 5 polyhedra; a lone-pair cation, but every bond measured here is short (2.15 to 2.29 Å)</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 4</td><td class="n nil">Pb–O: no single value</td><td class="why">lone-pair cation, bonds from 2.17 to 2.64 Å (measured mean 2.357 Å over 17 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 5</td><td class="n nil">Pb–O: no single value</td><td class="why">lone-pair cation, bonds from 2.15 to 2.99 Å (measured mean 2.482 Å over 26 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 6</td><td class="n nil">Pb–O: no single value</td><td class="why">lone-pair cation, bonds from 2.17 to 3.15 Å (measured mean 2.580 Å over 32 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 7</td><td class="n nil">Pb–O: no single value</td><td class="why">lone-pair cation, bonds from 2.12 to 3.21 Å (measured mean 2.637 Å over 46 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 8</td><td class="n nil">Pb–O: no single value</td><td class="why">lone-pair cation, bonds from 2.23 to 3.28 Å (measured mean 2.697 Å over 74 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 9</td><td class="n nil">Pb–O: no single value</td><td class="why">lone-pair cation, bonds from 2.28 to 3.23 Å (measured mean 2.750 Å over 40 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 10</td><td class="n nil">Pb–O: no single value</td><td class="why">lone-pair cation, bonds from 2.29 to 3.26 Å (measured mean 2.789 Å over 14 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 11</td><td class="n nil">Pb–O: no single value</td><td class="why">lone-pair cation, bonds from 2.40 to 3.17 Å (measured mean 2.838 Å over 4 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Pb²⁺ (Pb2+)</td><td class="n">CN 12</td><td class="n nil">Pb–O: no single value</td><td class="why">lone-pair cation, bonds from 2.48 to 3.20 Å (measured mean 2.828 Å over 17 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr id="Pb4" class="first"><td>Pb⁴⁺ (Pb4+)</td><td class="n">CN 4</td><td class="n"><b>Pb–O 2.056 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.056 Å over only 2 polyhedra</td></tr>
+<tr><td>Pb⁴⁺ (Pb4+)</td><td class="n">CN 5</td><td class="n"><b>Pb–O 2.118 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.147 Å over only 1 polyhedron</td></tr>
+<tr><td>Pb⁴⁺ (Pb4+)</td><td class="n">CN 6</td><td class="n"><b>Pb–O 2.170 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.169 Å over only 9 polyhedra</td></tr>
+<tr><td>Pb⁴⁺ (Pb4+)</td><td class="n">CN 8</td><td class="n"><b>Pb–O 2.250 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr id="Bi3" class="first"><td>Bi³⁺ (Bi3+)</td><td class="n">CN 3</td><td class="n"><b>Bi–O 2.068 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.068 Å over only 9 polyhedra; a lone-pair cation, but every bond measured here is short (2.02 to 2.15 Å)</td></tr>
+<tr><td>Bi³⁺ (Bi3+)</td><td class="n">CN 4</td><td class="n nil">Bi–O: no single value</td><td class="why">lone-pair cation, bonds from 1.99 to 2.79 Å (measured mean 2.212 Å over 21 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Bi³⁺ (Bi3+)</td><td class="n">CN 5</td><td class="n nil">Bi–O: no single value</td><td class="why">lone-pair cation, bonds from 2.05 to 2.79 Å (measured mean 2.317 Å over 18 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Bi³⁺ (Bi3+)</td><td class="n">CN 6</td><td class="n nil">Bi–O: no single value</td><td class="why">lone-pair cation, bonds from 2.08 to 2.98 Å (measured mean 2.398 Å over 37 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Bi³⁺ (Bi3+)</td><td class="n">CN 7</td><td class="n nil">Bi–O: no single value</td><td class="why">lone-pair cation, bonds from 2.06 to 3.15 Å (measured mean 2.497 Å over 37 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Bi³⁺ (Bi3+)</td><td class="n">CN 8</td><td class="n nil">Bi–O: no single value</td><td class="why">lone-pair cation, bonds from 2.10 to 3.17 Å (measured mean 2.522 Å over 83 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Bi³⁺ (Bi3+)</td><td class="n">CN 9</td><td class="n nil">Bi–O: no single value</td><td class="why">lone-pair cation, bonds from 2.08 to 3.16 Å (measured mean 2.604 Å over 18 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Bi³⁺ (Bi3+)</td><td class="n">CN 10</td><td class="n nil">Bi–O: no single value</td><td class="why">lone-pair cation, bonds from 2.13 to 3.22 Å (measured mean 2.670 Å over 7 polyhedra). A bond valence sum suits it better.</td></tr>
+<tr><td>Bi³⁺ (Bi3+)</td><td class="n">CN 12</td><td class="n nil">Bi–O: no single value</td><td class="why">lone-pair cation, bonds from 2.29 to 3.18 Å (measured mean 2.671 Å over 1 polyhedron). A bond valence sum suits it better.</td></tr>
+<tr id="Bi5" class="first"><td>Bi⁵⁺ (Bi5+)</td><td class="n">CN 4</td><td class="n"><b>Bi–O 1.979 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 1.979 Å over only 1 polyhedron</td></tr>
+<tr><td>Bi⁵⁺ (Bi5+)</td><td class="n">CN 6</td><td class="n"><b>Bi–O 2.110 Å</b></td><td class="why">measured mean over 10 polyhedra (Gagné)</td></tr>
+<tr id="Po4" class="first"><td>Po⁴⁺ (Po4+)</td><td class="n">CN 6</td><td class="n"><b>Po–O 2.340 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Po⁴⁺ (Po4+)</td><td class="n">CN 8</td><td class="n"><b>Po–O 2.446 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Po6" class="first"><td>Po⁶⁺ (Po6+)</td><td class="n">CN 6</td><td class="n"><b>Po–O 2.036 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="At7" class="first"><td>At⁷⁺ (At7+)</td><td class="n">CN 6</td><td class="n"><b>At–O 1.986 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Fr1" class="first"><td>Fr⁺ (Fr+)</td><td class="n">CN 6</td><td class="n"><b>Fr–O 3.166 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Ra2" class="first"><td>Ra²⁺ (Ra2+)</td><td class="n">CN 8</td><td class="n"><b>Ra–O 2.846 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr><td>Ra²⁺ (Ra2+)</td><td class="n">CN 12</td><td class="n"><b>Ra–O 3.066 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Ac3" class="first"><td>Ac³⁺ (Ac3+)</td><td class="n">CN 6</td><td class="n"><b>Ac–O 2.496 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Th4" class="first"><td>Th⁴⁺ (Th4+)</td><td class="n">CN 6</td><td class="n"><b>Th–O 2.287 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Th⁴⁺ (Th4+)</td><td class="n">CN 8</td><td class="n"><b>Th–O 2.425 Å</b></td><td class="why">measured mean over 11 polyhedra (Gagné)</td></tr>
+<tr><td>Th⁴⁺ (Th4+)</td><td class="n">CN 9</td><td class="n"><b>Th–O 2.462 Å</b></td><td class="why">measured mean over 11 polyhedra (Gagné)</td></tr>
+<tr><td>Th⁴⁺ (Th4+)</td><td class="n">CN 10</td><td class="n"><b>Th–O 2.502 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.505 Å over only 1 polyhedron</td></tr>
+<tr><td>Th⁴⁺ (Th4+)</td><td class="n">CN 11</td><td class="n"><b>Th–O 2.542 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Th⁴⁺ (Th4+)</td><td class="n">CN 12</td><td class="n"><b>Th–O 2.578 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.580 Å over only 3 polyhedra</td></tr>
+<tr id="Pa3" class="first"><td>Pa³⁺ (Pa3+)</td><td class="n">CN 6</td><td class="n"><b>Pa–O 2.406 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Pa4" class="first"><td>Pa⁴⁺ (Pa4+)</td><td class="n">CN 6</td><td class="n"><b>Pa–O 2.292 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Pa⁴⁺ (Pa4+)</td><td class="n">CN 8</td><td class="n"><b>Pa–O 2.393 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Pa5" class="first"><td>Pa⁵⁺ (Pa5+)</td><td class="n">CN 6</td><td class="n"><b>Pa–O 2.174 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Pa⁵⁺ (Pa5+)</td><td class="n">CN 8</td><td class="n"><b>Pa–O 2.275 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Pa⁵⁺ (Pa5+)</td><td class="n">CN 9</td><td class="n"><b>Pa–O 2.316 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="U3" class="first"><td>U³⁺ (U3+)</td><td class="n">CN 6</td><td class="n"><b>U–O 2.391 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="U4" class="first"><td>U⁴⁺ (U4+)</td><td class="n">CN 6</td><td class="n"><b>U–O 2.251 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>U⁴⁺ (U4+)</td><td class="n">CN 7</td><td class="n"><b>U–O 2.309 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.318 Å over only 2 polyhedra</td></tr>
+<tr><td>U⁴⁺ (U4+)</td><td class="n">CN 8</td><td class="n"><b>U–O 2.359 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.379 Å over only 5 polyhedra</td></tr>
+<tr><td>U⁴⁺ (U4+)</td><td class="n">CN 9</td><td class="n"><b>U–O 2.402 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.427 Å over only 1 polyhedron</td></tr>
+<tr><td>U⁴⁺ (U4+)</td><td class="n">CN 10</td><td class="n"><b>U–O 2.442 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.460 Å over only 3 polyhedra</td></tr>
+<tr><td>U⁴⁺ (U4+)</td><td class="n">CN 12</td><td class="n"><b>U–O 2.510 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.501 Å over only 7 polyhedra</td></tr>
+<tr id="U5" class="first"><td>U⁵⁺ (U5+)</td><td class="n">CN 6</td><td class="n"><b>U–O 2.129 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.131 Å over only 1 polyhedron</td></tr>
+<tr><td>U⁵⁺ (U5+)</td><td class="n">CN 7</td><td class="n"><b>U–O 2.231 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.250 Å over only 3 polyhedra</td></tr>
+<tr id="U6" class="first"><td>U⁶⁺ (U6+)</td><td class="n">CN 2</td><td class="n"><b>U–O 1.526 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>U⁶⁺ (U6+)</td><td class="n">CN 4</td><td class="n"><b>U–O 1.854 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>U⁶⁺ (U6+)</td><td class="n">CN 6</td><td class="n"><b>U–O 2.110 Å</b></td><td class="why">measured mean over 93 polyhedra (Gagné)</td></tr>
+<tr><td>U⁶⁺ (U6+)</td><td class="n">CN 7</td><td class="n"><b>U–O 2.204 Å</b></td><td class="why">measured mean over 445 polyhedra (Gagné)</td></tr>
+<tr><td>U⁶⁺ (U6+)</td><td class="n">CN 8</td><td class="n"><b>U–O 2.288 Å</b></td><td class="why">measured mean over 42 polyhedra (Gagné)</td></tr>
+<tr id="Np2" class="first"><td>Np²⁺ (Np2+)</td><td class="n">CN 6</td><td class="n"><b>Np–O 2.466 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Np3" class="first"><td>Np³⁺ (Np3+)</td><td class="n">CN 6</td><td class="n"><b>Np–O 2.376 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Np4" class="first"><td>Np⁴⁺ (Np4+)</td><td class="n">CN 6</td><td class="n"><b>Np–O 2.223 Å</b></td><td class="why">bond valence for equal bonds, Gilson and Burns (2021) parameters; not measured at this CN</td></tr>
+<tr><td>Np⁴⁺ (Np4+)</td><td class="n">CN 8</td><td class="n"><b>Np–O 2.343 Å</b></td><td class="why">bond valence for equal bonds, Gilson and Burns (2021) parameters; not measured at this CN</td></tr>
+<tr id="Np5" class="first"><td>Np⁵⁺ (Np5+)</td><td class="n">CN 6</td><td class="n"><b>Np–O 2.111 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.211 Å over only 1 polyhedron</td></tr>
+<tr><td>Np⁵⁺ (Np5+)</td><td class="n">CN 7</td><td class="n"><b>Np–O 2.283 Å</b></td><td class="why">measured mean over 26 polyhedra (Gagné)</td></tr>
+<tr><td>Np⁵⁺ (Np5+)</td><td class="n">CN 8</td><td class="n"><b>Np–O 2.229 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.369 Å over only 4 polyhedra</td></tr>
+<tr id="Np6" class="first"><td>Np⁶⁺ (Np6+)</td><td class="n">CN 6</td><td class="n"><b>Np–O 2.022 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Np⁶⁺ (Np6+)</td><td class="n">CN 7</td><td class="n"><b>Np–O 2.103 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.189 Å over only 6 polyhedra</td></tr>
+<tr><td>Np⁶⁺ (Np6+)</td><td class="n">CN 8</td><td class="n"><b>Np–O 2.172 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.261 Å over only 1 polyhedron</td></tr>
+<tr id="Np7" class="first"><td>Np⁷⁺ (Np7+)</td><td class="n">CN 6</td><td class="n"><b>Np–O 2.002 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.048 Å over only 2 polyhedra</td></tr>
+<tr id="Pu3" class="first"><td>Pu³⁺ (Pu3+)</td><td class="n">CN 6</td><td class="n"><b>Pu–O 2.366 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Pu4" class="first"><td>Pu⁴⁺ (Pu4+)</td><td class="n">CN 6</td><td class="n"><b>Pu–O 2.224 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Pu⁴⁺ (Pu4+)</td><td class="n">CN 8</td><td class="n"><b>Pu–O 2.335 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Pu5" class="first"><td>Pu⁵⁺ (Pu5+)</td><td class="n">CN 6</td><td class="n"><b>Pu–O 2.144 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Pu6" class="first"><td>Pu⁶⁺ (Pu6+)</td><td class="n">CN 6</td><td class="n"><b>Pu–O 2.060 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Am2" class="first"><td>Am²⁺ (Am2+)</td><td class="n">CN 7</td><td class="n"><b>Am–O 2.576 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr><td>Am²⁺ (Am2+)</td><td class="n">CN 8</td><td class="n"><b>Am–O 2.626 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr><td>Am²⁺ (Am2+)</td><td class="n">CN 9</td><td class="n"><b>Am–O 2.676 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+<tr id="Am3" class="first"><td>Am³⁺ (Am3+)</td><td class="n">CN 6</td><td class="n"><b>Am–O 2.340 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Am³⁺ (Am3+)</td><td class="n">CN 8</td><td class="n"><b>Am–O 2.452 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Am³⁺ (Am3+)</td><td class="n">CN 9</td><td class="n"><b>Am–O 2.499 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.503 Å over only 1 polyhedron</td></tr>
+<tr id="Am4" class="first"><td>Am⁴⁺ (Am4+)</td><td class="n">CN 6</td><td class="n"><b>Am–O 2.230 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Am⁴⁺ (Am4+)</td><td class="n">CN 8</td><td class="n"><b>Am–O 2.336 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Cm3" class="first"><td>Cm³⁺ (Cm3+)</td><td class="n">CN 6</td><td class="n"><b>Cm–O 2.320 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; not measured at this CN</td></tr>
+<tr><td>Cm³⁺ (Cm3+)</td><td class="n">CN 9</td><td class="n"><b>Cm–O 2.487 Å</b></td><td class="why">bond valence for equal bonds, Gagné and Hawthorne (2015) parameters; measured 2.490 Å over only 1 polyhedron</td></tr>
+<tr id="Cm4" class="first"><td>Cm⁴⁺ (Cm4+)</td><td class="n">CN 6</td><td class="n"><b>Cm–O 2.222 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Cm⁴⁺ (Cm4+)</td><td class="n">CN 8</td><td class="n"><b>Cm–O 2.323 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Bk3" class="first"><td>Bk³⁺ (Bk3+)</td><td class="n">CN 6</td><td class="n"><b>Bk–O 2.336 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Bk4" class="first"><td>Bk⁴⁺ (Bk4+)</td><td class="n">CN 6</td><td class="n"><b>Bk–O 2.212 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Bk⁴⁺ (Bk4+)</td><td class="n">CN 8</td><td class="n"><b>Bk–O 2.313 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Cf3" class="first"><td>Cf³⁺ (Cf3+)</td><td class="n">CN 6</td><td class="n"><b>Cf–O 2.326 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="Cf4" class="first"><td>Cf⁴⁺ (Cf4+)</td><td class="n">CN 6</td><td class="n"><b>Cf–O 2.202 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr><td>Cf⁴⁺ (Cf4+)</td><td class="n">CN 8</td><td class="n"><b>Cf–O 2.303 Å</b></td><td class="why">bond valence for equal bonds, Brown&#x27;s bvparm2020 parameters; not measured at this CN</td></tr>
+<tr id="No2" class="first"><td>No²⁺ (No2+)</td><td class="n">CN 6</td><td class="n"><b>No–O 2.466 Å</b></td><td class="why">Shannon radius + 1.366 Å for O²⁻ (Eir holds no bond valence parameters for this pair); not measured at this CN</td></tr>
+</tbody>
+</table></div>
+</main>
+<footer><div class="wrap">Alin is open source: <a href="https://github.com/SuperBladesman/Alin">github.com/SuperBladesman/Alin</a>, MIT licence for the code; the data come from the sources above, under their own terms. No cookies: visits are counted by <a href="https://www.goatcounter.com">GoatCounter</a>, which keeps no personal data. A companion to <a href="https://github.com/SuperBladesman/Eir">Eir</a>. Nik Reeves-McLaren, University of Sheffield.</div></footer>
+<script data-goatcounter="https://superbladesman.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

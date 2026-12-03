@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alin: recommended bond lengths and ionic radii, plain tables</title>
+<meta name="description" content="Recommended cation–anion bond lengths and Shannon ionic radii for 198 cations and nine anions, with the reason for each value, as plain HTML tables and CSV.">
+<link rel="canonical" href="https://superbladesman.github.io/Alin/values.html">
+<link rel="alternate" type="text/csv" href="data/recommended.csv" title="All recommended values as CSV">
+<style>
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:dark;--bg:#0D1925;--band:#0F2236;--rule:#1A446D;--div:#122D48;--ink:#ECEDEE;--body:#C5C9D2;--lab:#A3B1CA;--quiet:#7494C9;--acc:#F29D6D;--acc2:#FDAFA7;--on:#011959;--meas:#ECEDEE;--sh:#F19D6B;--bvc:#FACCFA}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--body);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--ink);line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:20ch}
+h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:12px}
+h3{font-size:19px;margin-bottom:6px}
+a{color:var(--acc)}
+a:hover{color:var(--acc2)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--body);max-width:68ch;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{color:var(--lab);font-weight:400;text-align:left;border-bottom:1px solid var(--rule);padding:6px 8px;vertical-align:bottom}
+td{border-bottom:1px solid var(--div);padding:6px 8px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td b{color:var(--ink)}
+.kick{color:var(--acc);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px;margin:0 0 10px}
+footer{padding:22px max(5vw,16px) 40px;color:var(--lab);font-size:14px}
+footer .wrap{border-top:1px solid var(--div);padding-top:14px}
+
+main.wrap{padding:8px 24px 40px}
+.band .wrap,footer .wrap{padding-left:24px;padding-right:24px}
+.rules{max-width:80ch}
+.rules li{margin:.4em 0}
+.jump{display:flex;flex-wrap:wrap;gap:4px 12px;margin:14px 0 22px;font-size:15px}
+.scroll{overflow-x:auto}
+table.plain{font-size:14px}
+table.plain td.why{color:var(--lab);font-size:13px;min-width:18em}
+table.plain td.nil{color:var(--quiet)}
+table.plain tr.first td{border-top:1px solid var(--rule)}
+
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<p class="kick"><a href="./">Alin</a> · <a href="values.html">plain tables</a></p>
+<h1>Recommended bond lengths and radii, as plain tables</h1>
+<p class="lede">The bond lengths and radii the ion panels on <a href="./">Alin</a> recommend, for 198 cations and nine anions, as plain tables that need no JavaScript. Each value comes with the reason it was chosen.</p>
+</div></header>
+<main class="wrap">
+<h2>The tables</h2>
+<ul class="rules">
+<li><a href="values-O.html">Bond lengths to O²⁻</a> (measured where Gagné measured)</li><li><a href="values-N.html">Bond lengths to N³⁻</a> (measured where Gagné measured)</li><li><a href="values-F.html">Bond lengths to F⁻</a> (predictions)</li><li><a href="values-Cl.html">Bond lengths to Cl⁻</a> (predictions)</li><li><a href="values-Br.html">Bond lengths to Br⁻</a> (predictions)</li><li><a href="values-I.html">Bond lengths to I⁻</a> (predictions)</li><li><a href="values-S.html">Bond lengths to S²⁻</a> (predictions)</li><li><a href="values-Se.html">Bond lengths to Se²⁻</a> (predictions)</li><li><a href="values-Te.html">Bond lengths to Te²⁻</a> (predictions)</li>
+<li><a href="values-radii.html">Ionic radii</a> (Shannon, 1976)</li>
+<li><a href="data/recommended.csv">recommended.csv</a>: everything above, one row per ion, anion and CN. Columns ending _A are in ångström; empty means no value.</li>
+<li><a href="data/alin-data.json">alin-data.json</a>: everything the main page draws on.</li>
+</ul>
+<h2>How each value is chosen</h2>
+<p>These are the rules the ion panels on the <a href="./">main page</a> follow; the tables give what those panels show, one row per ion and coordination number (CN). A CN appears where Shannon lists a radius for the ion or Gagné measured its bonds to that anion; an ion with neither has one row saying so.</p>
+<ul class="rules">
+<li><b>Bond length.</b> Where Gagné measured at least 10 polyhedra, his mean. Otherwise the bond valence length for a polyhedron of equal bonds, from the parameters Eir uses. Failing that, Shannon's cation radius plus an anion radius: 1.366 Å for O²⁻, the value Hawthorne and Gagné (2024) derived from measured bond lengths, and Shannon's own value for the other anions (1.46 Å for N³⁻). A mean over fewer than 10 polyhedra is used only when there is nothing else.</li>
+<li><b>Which anions were measured.</b> Gagné's surveys cover bonds to O²⁻ (Gagné and Hawthorne) and N³⁻ (Gagné, 2021) only. For F⁻, Cl⁻, Br⁻, I⁻, S²⁻, Se²⁻ and Te²⁻ every value is a prediction: none of the surveys Alin uses covers these anions, although the bond valence parameters for them were fitted to measured structures elsewhere.</li>
+<li><b>Lone-pair cations</b> (Tl⁺, Sn²⁺, Pb²⁺, Sb³⁺, Bi³⁺, Te⁴⁺ and others) have short bonds on one side and long contacts on the other, so they get no single radius. They get a bond length only where Gagné measured them and every bond lay within 0.2 Å of the others; the nitride survey records no bond range, so lone-pair nitrides get none. A bond valence sum, which weights each contact by its length, suits them better.</li>
+<li><b>Radius.</b> Shannon's (1976) effective ionic radius at that CN, not his crystal radius (which is 0.14 Å larger for cations). Where he lists more than one, the ordinary shape comes before square-planar or pyramidal entries, then his starred entry, then high spin; the others are listed in the reason. These are defaults: where your site is low spin, square planar or pyramidal, use his entry for that. Read it with his flag: * most reliable, R from r³–volume plots, C calculated, E estimated, M from metallic oxides, A from Ahrens (1952), P from Pauling (1960). Never borrow a radius from a neighbouring CN.</li>
+<li><b>Tolerance factors.</b> Use Shannon's radii throughout, with O²⁻ at 1.40 Å and F⁻, Cl⁻, Br⁻ and I⁻ at Shannon's own values: the published ranges were drawn that way. Do not use the 1.366 Å bond-length sum here.</li>
+</ul>
+<h2>Cautions</h2>
+<ul class="rules">
+<li>Gagné and Hawthorne fitted the oxide bond valence parameters, and Gagné the nitride ones, to the same surveys that supply the measured means, and the 1.366 Å oxygen radius was set from them too, so every comparison with measurement is flattered.</li>
+<li>Ten polyhedra is a judgement, not a measured threshold: it is the number Eir uses before a nitride fit of Gagné's replaces an older parameter.</li>
+<li>For halides and chalcogenides nothing in Alin's sources tests the order of the rules at all.</li>
+<li>The evidence for the order, with figures, is under <a href="./#guide">Which value should I use?</a> on the main page.</li>
+</ul>
+<h2>Sources</h2>
+<ol class="rules">
+<li>R. D. Shannon, Acta Cryst. A32 (1976) 751–767, doi:10.1107/S0567739476001551.</li>
+<li>F. C. Hawthorne and O. C. Gagné, Acta Cryst. B80 (2024) 326–339, doi:10.1107/S2052520624005080 (CC BY).</li>
+<li>O. C. Gagné and F. C. Hawthorne, Acta Cryst. B71 (2015) 562–578; B72 (2016) 602–625; B74 (2018) 63–78 and 79–96; IUCrJ 7 (2020) 581–629. O. C. Gagné, Acta Cryst. B74 (2018) 49–62.</li>
+<li>O. C. Gagné, Chem. Sci. 12 (2021) 4599–4622, doi:10.1039/D0SC06028C (Table 1).</li>
+<li>I. D. Brown, bvparm2020.cif, International Union of Crystallography (iucr.org/resources/data/datasets/bond-valence-parameters). Copyright I. D. Brown; used and redistributed here without fee for non-profit purposes under his notice, which the repository reproduces with the changes made: one row read as Pm³⁺–I rather than Pm³⁺–Cl, only rows at each anion&#x27;s usual charge kept, and notes reworded. N. E. Brese and M. O&#x27;Keeffe, Acta Cryst. B47 (1991) 192–197.</li>
+<li>H. Chen and S. Adams, IUCrJ 4 (2017) 614–625.</li>
+<li>Eir 2.0.51, Data folder: the bond valence parameters Eir uses, each with its source (github.com/SuperBladesman/Eir, doi:10.5281/zenodo.24755882).</li>
+</ol>
+</main>
+<footer><div class="wrap">Alin is open source: <a href="https://github.com/SuperBladesman/Alin">github.com/SuperBladesman/Alin</a>, MIT licence for the code; the data come from the sources above, under their own terms. No cookies: visits are counted by <a href="https://www.goatcounter.com">GoatCounter</a>, which keeps no personal data. A companion to <a href="https://github.com/SuperBladesman/Eir">Eir</a>. Nik Reeves-McLaren, University of Sheffield.</div></footer>
+<script data-goatcounter="https://superbladesman.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>
