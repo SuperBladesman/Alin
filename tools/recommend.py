@@ -107,13 +107,15 @@ def bond_length(d, an, c, anion_r):
     else:
         seen = 'predicted (no survey Alin uses covers this anion)'
     lp_ok = f'; a lone-pair cation, but every bond measured here is short ({m[4]:.2f} to {m[5]:.2f} Å)' if d['lp'] and tight else ''
-    if d['lp'] and not tight:
+    hb = d['el'] == 'H' and c >= 2
+    if (d['lp'] or hb) and not tight:
+        who = 'hydrogen, with a short bond and longer hydrogen bonds' if hb else 'lone-pair cation'
         if m and sp is not None:
-            why = f'lone-pair cation, bonds from {m[4]:.2f} to {m[5]:.2f} Å (measured mean {m[1]:.3f} Å over {poly(m[3])})'
+            why = f'{who}: single bonds from {m[4]:.2f} to {m[5]:.2f} Å (measured mean {m[1]:.3f} Å over {poly(m[3])})'
         elif m:
-            why = f'lone-pair cation (measured mean {m[1]:.3f} Å over {poly(m[3])}; the survey gives no bond range to show the bonds are all short)'
+            why = f'{who} (measured mean {m[1]:.3f} Å over {poly(m[3])}; the survey gives no bond range to show the bonds are all short)'
         else:
-            why = 'lone-pair cation; ' + ('not measured at this CN' if an in MEASURED else 'no survey Alin uses covers this anion')
+            why = f'{who}; ' + ('not measured at this CN' if an in MEASURED else 'no survey Alin uses covers this anion')
         return None, 'no single value', why + '. A bond valence sum suits it better.'
     if m and m[3] >= MEASURED_MIN:
         return m[1], 'value', f'measured mean over {poly(m[3])} (Gagné)' + lp_ok

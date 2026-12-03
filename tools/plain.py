@@ -163,7 +163,7 @@ def rules_html(D):
 <ul class="rules">
 <li><b>Bond length.</b> Where Gagné measured at least {R.MEASURED_MIN} polyhedra, his mean. Otherwise the bond valence length for a polyhedron of equal bonds, from the parameters Eir uses. Failing that, Shannon's cation radius plus an anion radius: {R.O_SUM} Å for O²⁻, the value Hawthorne and Gagné (2024) derived from measured bond lengths, and Shannon's own value for the other anions ({rN} Å for N³⁻). A mean over fewer than {R.MEASURED_MIN} polyhedra is used only when there is nothing else.</li>
 <li><b>Which anions were measured.</b> Gagné's surveys cover bonds to O²⁻ (Gagné and Hawthorne) and N³⁻ (Gagné, 2021) only. For F⁻, Cl⁻, Br⁻, I⁻, S²⁻, Se²⁻ and Te²⁻ every value is a prediction: none of the surveys Alin uses covers these anions, although the bond valence parameters for them were fitted to measured structures elsewhere.</li>
-<li><b>Lone-pair cations</b> (Tl⁺, Sn²⁺, Pb²⁺, Sb³⁺, Bi³⁺, Te⁴⁺ and others) have short bonds on one side and long contacts on the other, so they get no single radius. They get a bond length only where Gagné measured them and every bond lay within {R.TIGHT} Å of the others; the nitride survey records no bond range, so lone-pair nitrides get none. A bond valence sum, which weights each contact by its length, suits them better.</li>
+<li><b>Lone-pair cations</b> (Tl⁺, Sn²⁺, Pb²⁺, Sb³⁺, Bi³⁺, Te⁴⁺ and others) have short bonds on one side and long contacts on the other, so they get no single radius. They get a bond length only where Gagné measured them and every bond lay within {R.TIGHT} Å of the others; the nitride survey records no bond range, so lone-pair nitrides get none. A bond valence sum, which weights each contact by its length, suits them better. H⁺ bonded to more than one anion is treated the same way: its short bond and its longer hydrogen bonds are different things.</li>
 <li><b>Radius.</b> Shannon's (1976) effective ionic radius at that CN, not his crystal radius (which is 0.14 Å larger for cations). Where he lists more than one, the ordinary shape comes before square-planar or pyramidal entries, then his starred entry, then high spin; the others are listed in the reason. These are defaults: where your site is low spin, square planar or pyramidal, use his entry for that. Read it with his flag: * most reliable, R from r³–volume plots, C calculated, E estimated, M from metallic oxides, A from Ahrens (1952), P from Pauling (1960). Never borrow a radius from a neighbouring CN.</li>
 <li><b>Tolerance factors.</b> Use Shannon's radii throughout, with O²⁻ at 1.40 Å and F⁻, Cl⁻, Br⁻ and I⁻ at Shannon's own values: the published ranges were drawn that way. Do not use the {R.O_SUM} Å bond-length sum here.</li>
 </ul>
@@ -367,7 +367,7 @@ def guide(D):
             continue
         if d.get('bv'):
             for m in d['m']:
-                if m[3] >= 10:
+                if m[3] >= 10 or (d['el'] == 'H' and m[0] >= 2):
                     continue
                 sh = R.sh_pick(d, m[0])
                 if not sh:
@@ -383,11 +383,13 @@ def guide(D):
                     continue
                 na.append(abs(R.bv_len(pn, d['v'], m[0]) - m[1]) / m[1] * 100)
                 nb.append(abs(sh[2] + rN - m[1]) / m[1] * 100)
+    n_o = sum(1 for d in D['ions'].values() for m in d['m'] if m[3] < 10)
+    n_t = sum(len(d.get('mN') or []) for d in D['ions'].values())
     F = {x[0]: x for x in D.get('flags') or []}
     f = lambda k: f'{F[k][2]:.2f}%' if k in F else '–'
     return {'g_n': str(len(a)), 'g_bv': f'{_median(a):.2f}', 'g_s1': f'{_median(b):.2f}',
             'g_s0': f'{_median(c):.2f}', 'g_nbv': f'{_median(na):.2f}', 'g_ns': f'{_median(nb):.2f}',
-            'g_nn': str(len(na)),
+            'g_nn': str(len(na)), 'g_no': str(n_o), 'g_nt': str(n_t),
             'g_fl': ('In oxides, once 1.366 Å is added for oxygen, his starred radii sit a median ' + f('R*')
                      + ' from measured bond lengths and those from his plots of cell volume ' + f('R')
                      + '; unflagged, estimated and calculated radii ' + f('-') + ', ' + f('E') + ' and ' + f('C')
