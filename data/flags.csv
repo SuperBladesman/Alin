@@ -1,0 +1,199 @@
+﻿ion,element,oxidation_state,clp_carcinogen,clp_mutagen,clp_reprotoxic,clp_fatal_if,clp_index_numbers,iarc_group,iarc_agent,rohs_limit,radioactivity,price_usd_per_kg,price_is_lower_bound,price_basis,price_year,supply_hhi,top_producer,top_producer_share_pct,production_series,uk_critical_2024,eu_critical_2024,crustal_abundance_mg_per_kg
+H+,H,1,,,,,,,,,none,,,,,,,,,,,1400
+Li+,Li,1,,,,,,,,,none,47.91,no,battery-grade lithium carbonate (converted as Li2CO3),2025,2047,Australia,32,lithium mine production,lithium,lithium,20
+Be2+,Be,2,1B,,,inhaled,004-002-00-2 004-003-00-8,1,Beryllium and beryllium compounds,,none,1600.0,no,"Be–Cu master alloy, per kg of contained Be",2025,3582,United States,53,beryllium mine production,,beryllium,2.8
+B3+,B,3,,,1B,,005-007-00-2 005-008-00-8 005-011-00-4 005-020-00-3 005-022-00-4 005-023-00-X 005-024-00-5,,,,none,0.54,yes,"boron imports, gross weight",2025,,,,,borates,boron,10
+C4+,C,4,,,,,,,,,none,1.0,no,natural flake graphite (import value),2025,6447,China,80,natural graphite production,natural graphite,graphite,200
+N3+,N,3,,,,,,,,,none,0.6031,no,ammonia (converted as NH3),2025,1322,China,31,ammonia production,,,19
+N5+,N,5,,,,,,,,,none,0.6031,no,ammonia (converted as NH3),2025,1322,China,31,ammonia production,,,19
+F7+,F,7,,,,,,,,,none,0.9657,no,acid-grade fluorspar (converted as CaF2),2025,3889,China,59,fluorspar mine production,,fluorspar,585
+Na+,Na,1,,,,,,,,,none,0.3458,no,soda ash (converted as Na2CO3),2025,899,China,21,salt production,sodium (compounds),,23600
+Mg2+,Mg,2,,,,,,,,,none,7.05,no,metal (US spot),2025,7736,China,88,magnesium metal production,magnesium and magnesite,magnesium,23300
+Al3+,Al,3,,,,,,,,,none,3.97,no,"metal (ingot, US spot)",2025,3788,China,61,aluminium smelter production,aluminium,bauxite/alumina/aluminium,82300
+Si4+,Si,4,,,,,,,,,none,2.87,no,metal,2025,7622,China,87,silicon metal production,silicon,silicon metal,282000
+P3+,P,3,,,,,,,,,none,0.1,yes,"phosphate rock, gross weight",2025,2382,China,45,phosphate rock production,phosphorus,phosphate rock and phosphorus,1050
+P5+,P,5,,,,,,,,,none,0.1,yes,"phosphate rock, gross weight",2025,2382,China,45,phosphate rock production,phosphorus,phosphate rock and phosphorus,1050
+S4+,S,4,,,,,,,,,none,0.18,no,element,2025,957,China,23,sulfur production,,,350
+S6+,S,6,,,,,,,,,none,0.18,no,element,2025,957,China,23,sulfur production,,,350
+Cl3+,Cl,3,,,,,,,,,none,,,,,,,,,,,145
+Cl5+,Cl,5,,,,,,,,,none,,,,,,,,,,,145
+Cl7+,Cl,7,,,,,,,,,none,,,,,,,,,,,145
+K+,K,1,,,,,,,,,weakly radioactive,1.45,no,"potash, per tonne of K2O equivalent (converted as K2O)",2025,1786,Canada,31,potash production,,,20900
+Ca2+,Ca,2,,,,,,,,,none,0.3638,no,quicklime (converted as CaO),2025,5978,China,77,lime production,,,41500
+Sc3+,Sc,3,,,,,,,,,none,981.65,no,"oxide, 99.99% (converted as Sc2O3)",2025,,,,,rare earth elements,scandium,22
+Ti2+,Ti,2,,,,,,,,,none,12.0,no,titanium sponge (US import value),2025,1909,China,34,ilmenite production,titanium,titanium metal,5650
+Ti3+,Ti,3,,,,,,,,,none,12.0,no,titanium sponge (US import value),2025,1909,China,34,ilmenite production,titanium,titanium metal,5650
+Ti4+,Ti,4,,,,,,,,,none,12.0,no,titanium sponge (US import value),2025,1909,China,34,ilmenite production,titanium,titanium metal,5650
+V2+,V,2,,,,,,,,,none,19.76,no,vanadium pentoxide (converted as V2O5),2025,5623,China,72,vanadium mine production,vanadium,vanadium,120
+V3+,V,3,,,,,,,,,none,19.76,no,vanadium pentoxide (converted as V2O5),2025,5623,China,72,vanadium mine production,vanadium,vanadium,120
+V4+,V,4,,,,,,,,,none,19.76,no,vanadium pentoxide (converted as V2O5),2025,5623,China,72,vanadium mine production,vanadium,vanadium,120
+V5+,V,5,1B,,,inhaled,023-001-00-8,,,,none,19.76,no,vanadium pentoxide (converted as V2O5),2025,5623,China,72,vanadium mine production,vanadium,vanadium,120
+Cr2+,Cr,2,,,,,,,,,none,13.01,no,metal,2025,2623,South Africa,45,chromite mine production,,,102
+Cr3+,Cr,3,,,,,,,,,none,13.01,no,metal,2025,2623,South Africa,45,chromite mine production,,,102
+Cr4+,Cr,4,,,,,,,,,none,13.01,no,metal,2025,2623,South Africa,45,chromite mine production,,,102
+Cr5+,Cr,5,,,,,,,,,none,13.01,no,metal,2025,2623,South Africa,45,chromite mine production,,,102
+Cr6+,Cr,6,1A,1B,1B,inhaled,024-001-00-0 024-002-00-6 024-003-00-1 024-004-00-7 024-005-00-2 024-006-00-8 024-007-00-3 024-008-00-9 024-009-00-4 024-010-00-X 024-017-00-8 024-018-00-3,1,Chromium (VI) compounds,"hexavalent chromium, 0.1%",none,13.01,no,metal,2025,2623,South Africa,45,chromite mine production,,,102
+Mn2+,Mn,2,,,,,,,,,none,0.45,no,"ore, per kg of contained Mn",2025,2248,South Africa,38,manganese mine production,manganese,manganese,950
+Mn3+,Mn,3,,,,,,,,,none,0.45,no,"ore, per kg of contained Mn",2025,2248,South Africa,38,manganese mine production,manganese,manganese,950
+Mn4+,Mn,4,,,,,,,,,none,0.45,no,"ore, per kg of contained Mn",2025,2248,South Africa,38,manganese mine production,manganese,manganese,950
+Mn5+,Mn,5,,,,,,,,,none,0.45,no,"ore, per kg of contained Mn",2025,2248,South Africa,38,manganese mine production,manganese,manganese,950
+Mn6+,Mn,6,,,,,,,,,none,0.45,no,"ore, per kg of contained Mn",2025,2248,South Africa,38,manganese mine production,manganese,manganese,950
+Mn7+,Mn,7,,,,,,,,,none,0.45,no,"ore, per kg of contained Mn",2025,2248,South Africa,38,manganese mine production,manganese,manganese,950
+Fe2+,Fe,2,,,,,,,,,none,0.319,no,"steel scrap (No. 1 heavy melting), mostly iron",2025,1996,Australia,38,iron ore production (iron content),iron,,56300
+Fe3+,Fe,3,,,,,,,,,none,0.319,no,"steel scrap (No. 1 heavy melting), mostly iron",2025,1996,Australia,38,iron ore production (iron content),iron,,56300
+Fe4+,Fe,4,,,,,,,,,none,0.319,no,"steel scrap (No. 1 heavy melting), mostly iron",2025,1996,Australia,38,iron ore production (iron content),iron,,56300
+Fe6+,Fe,6,,,,,,,,,none,0.319,no,"steel scrap (No. 1 heavy melting), mostly iron",2025,1996,Australia,38,iron ore production (iron content),iron,,56300
+Co+,Co,1,,,,,,,,,none,46.3,no,"metal (cathode, US spot)",2025,5554,Congo (Kinshasa),73,cobalt mine production,cobalt,cobalt,25
+Co2+,Co,2,1B,,1B,,027-004-00-5 027-005-00-0 027-006-00-6 027-009-00-2 027-010-00-8,2A,Soluble cobalt(II) salts,,none,46.3,no,"metal (cathode, US spot)",2025,5554,Congo (Kinshasa),73,cobalt mine production,cobalt,cobalt,25
+Co3+,Co,3,,,,,,,,,none,46.3,no,"metal (cathode, US spot)",2025,5554,Congo (Kinshasa),73,cobalt mine production,cobalt,cobalt,25
+Co4+,Co,4,,,,,,,,,none,46.3,no,"metal (cathode, US spot)",2025,5554,Congo (Kinshasa),73,cobalt mine production,cobalt,cobalt,25
+Ni2+,Ni,2,1A,,1B,,028-003-00-2 028-006-00-9 028-008-00-X 028-009-00-5 028-010-00-0 028-011-00-6 028-012-00-1 028-016-00-3 028-017-00-9 028-018-00-4 028-019-00-X 028-021-00-0 028-022-00-6 028-029-00-4 028-030-00-X 028-031-00-5 028-032-00-0 028-036-00-2 028-039-00-9 028-043-00-0 028-044-00-6 028-055-00-6 028-057-00-7,1,Nickel compounds,,none,15.0,no,metal (LME cash),2025,4594,Indonesia,67,nickel mine production,nickel,nickel (battery grade),84
+Ni3+,Ni,3,1A,,,inhaled,028-005-00-3 028-058-00-2,1,Nickel compounds,,none,15.0,no,metal (LME cash),2025,4594,Indonesia,67,nickel mine production,nickel,nickel (battery grade),84
+Ni4+,Ni,4,1A,,,,028-004-00-8,1,Nickel compounds,,none,15.0,no,metal (LME cash),2025,4594,Indonesia,67,nickel mine production,nickel,nickel (battery grade),84
+Cu+,Cu,1,,,,,,,,,none,10.8,no,metal (cathode),2025,1036,Chile,23,copper mine production,,copper,60
+Cu2+,Cu,2,,,,inhaled,029-021-00-3,,,,none,10.8,no,metal (cathode),2025,1036,Chile,23,copper mine production,,copper,60
+Cu3+,Cu,3,,,,,,,,,none,10.8,no,metal (cathode),2025,1036,Chile,23,copper mine production,,copper,60
+Zn2+,Zn,2,,,,,,,,,none,3.28,no,metal,2025,1444,China,33,zinc mine production,zinc,,70
+Ga3+,Ga,3,,,,,,,,,none,580.0,no,metal (US import value),2025,9804,China,99,primary gallium production,gallium,gallium,19
+Ge2+,Ge,2,,,,,,,,,none,4100.0,no,metal,2025,,,,,germanium,germanium,1.5
+Ge4+,Ge,4,,,,,,,,,none,4100.0,no,metal,2025,,,,,germanium,germanium,1.5
+As3+,As,3,1A,,,swallowed,033-003-00-0,1,Arsenic and inorganic arsenic compounds,,none,4.08,no,"metal, at least 99% As",2025,4104,Peru,50,arsenic trioxide production,,arsenic,1.8
+As5+,As,5,1A,,,,033-004-00-6 033-005-00-1,1,Arsenic and inorganic arsenic compounds,,none,4.08,no,"metal, at least 99% As",2025,4104,Peru,50,arsenic trioxide production,,arsenic,1.8
+Se4+,Se,4,,,,swallowed,034-003-00-3,,,,none,28.0,no,element,2025,3115,China,52,selenium refinery production,,,0.05
+Se6+,Se,6,,,,,,,,,none,28.0,no,element,2025,3115,China,52,selenium refinery production,,,0.05
+Br3+,Br,3,,,,,,,,,none,3.0,no,per kg of contained bromine,2025,3237,Israel,46,bromine production,,,2.4
+Br5+,Br,5,1B,,,,035-003-00-6,,,,none,3.0,no,per kg of contained bromine,2025,3237,Israel,46,bromine production,,,2.4
+Br7+,Br,7,,,,,,,,,none,3.0,no,per kg of contained bromine,2025,3237,Israel,46,bromine production,,,2.4
+Rb+,Rb,1,,,,,,,,,weakly radioactive,9687.07,no,"rubidium carbonate, 99.8%, in 10 g lots (laboratory price; converted as Rb2CO3)",2025,,,,,,,90
+Sr2+,Sr,2,,,,,,,,,none,0.3354,no,celestine (converted as SrSO4),2025,3904,Iran,55,strontium mineral production,,strontium,370
+Y3+,Y,3,,,,,,,,,none,11.43,no,"oxide, 99.999% (converted as Y2O3)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),33
+Zr4+,Zr,4,,,,,,,,,none,22.0,no,zirconium sponge,2025,1860,Australia,32,zircon production,,,165
+Nb3+,Nb,3,,,,,,,,,none,26.0,yes,"ferroniobium, gross weight",2025,8709,Brazil,93,niobium mine production,niobium,niobium,20
+Nb4+,Nb,4,,,,,,,,,none,26.0,yes,"ferroniobium, gross weight",2025,8709,Brazil,93,niobium mine production,niobium,niobium,20
+Nb5+,Nb,5,,,,,,,,,none,26.0,yes,"ferroniobium, gross weight",2025,8709,Brazil,93,niobium mine production,niobium,niobium,20
+Mo3+,Mo,3,,,,,,,,,none,51.0,no,"molybdic oxide, per kg of contained Mo",2025,2172,China,37,molybdenum mine production,,,1.2
+Mo4+,Mo,4,,,,,,,,,none,51.0,no,"molybdic oxide, per kg of contained Mo",2025,2172,China,37,molybdenum mine production,,,1.2
+Mo5+,Mo,5,,,,,,,,,none,51.0,no,"molybdic oxide, per kg of contained Mo",2025,2172,China,37,molybdenum mine production,,,1.2
+Mo6+,Mo,6,,,,,,,,,none,51.0,no,"molybdic oxide, per kg of contained Mo",2025,2172,China,37,molybdenum mine production,,,1.2
+Tc4+,Tc,4,,,,,,,,,no stable isotope,,,,,,,,,,,
+Tc5+,Tc,5,,,,,,,,,no stable isotope,,,,,,,,,,,
+Tc7+,Tc,7,,,,,,,,,no stable isotope,,,,,,,,,,,
+Ru3+,Ru,3,,,,,,,,,none,22184.02,no,metal,2025,5324,South Africa,71,platinum mine production,ruthenium,platinum group metals,0.001
+Ru4+,Ru,4,,,,,,,,,none,22184.02,no,metal,2025,5324,South Africa,71,platinum mine production,ruthenium,platinum group metals,0.001
+Ru5+,Ru,5,,,,,,,,,none,22184.02,no,metal,2025,5324,South Africa,71,platinum mine production,ruthenium,platinum group metals,0.001
+Ru7+,Ru,7,,,,,,,,,none,22184.02,no,metal,2025,5324,South Africa,71,platinum mine production,ruthenium,platinum group metals,0.001
+Ru8+,Ru,8,,,,,,,,,none,22184.02,no,metal,2025,5324,South Africa,71,platinum mine production,ruthenium,platinum group metals,0.001
+Rh3+,Rh,3,,,,,,,,,none,186474.33,no,metal,2025,5324,South Africa,71,platinum mine production,rhodium,platinum group metals,0.001
+Rh4+,Rh,4,,,,,,,,,none,186474.33,no,metal,2025,5324,South Africa,71,platinum mine production,rhodium,platinum group metals,0.001
+Rh5+,Rh,5,,,,,,,,,none,186474.33,no,metal,2025,5324,South Africa,71,platinum mine production,rhodium,platinum group metals,0.001
+Pd+,Pd,1,,,,,,,,,none,35365.82,no,metal,2025,3311,Russia,43,palladium mine production,,platinum group metals,0.015
+Pd2+,Pd,2,,,,,,,,,none,35365.82,no,metal,2025,3311,Russia,43,palladium mine production,,platinum group metals,0.015
+Pd3+,Pd,3,,,,,,,,,none,35365.82,no,metal,2025,3311,Russia,43,palladium mine production,,platinum group metals,0.015
+Pd4+,Pd,4,,,,,,,,,none,35365.82,no,metal,2025,3311,Russia,43,palladium mine production,,platinum group metals,0.015
+Ag+,Ag,1,,,,,,,,,none,1221.73,no,metal,2025,1127,Mexico,24,silver mine production,,,0.075
+Ag2+,Ag,2,,,,,,,,,none,1221.73,no,metal,2025,1127,Mexico,24,silver mine production,,,0.075
+Ag3+,Ag,3,,,,,,,,,none,1221.73,no,metal,2025,1127,Mexico,24,silver mine production,,,0.075
+Cd2+,Cd,2,1B,1B,1B,inhaled,048-002-00-0 048-006-00-2 048-008-00-3 048-009-00-9 048-010-00-4 048-012-00-5 048-013-00-0 048-014-00-6,1,Cadmium and cadmium compounds,"cadmium, 0.01%",none,3.9,no,metal,2025,2182,China,41,cadmium refinery production,,,0.15
+In3+,In,3,,,,,,,,,weakly radioactive,370.0,no,metal,2025,5181,China,70,indium refinery production,indium,,0.25
+Sn2+,Sn,2,,,,,,,,,none,35.27,no,metal,2025,1426,China,24,tin mine production,tin,,2.3
+Sn4+,Sn,4,,,,,,,,,none,35.27,no,metal,2025,1426,China,24,tin mine production,tin,,2.3
+Sb3+,Sb,3,,,,,,2A,Trivalent antimony,,none,55.12,no,metal,2025,2582,China,36,antimony mine production,antimony,antimony,0.2
+Sb5+,Sb,5,,,,,,,,,none,55.12,no,metal,2025,2582,China,36,antimony mine production,antimony,antimony,0.2
+Te4+,Te,4,,,1B,,052-002-00-6,,,,none,120.0,no,element,2025,6761,China,82,tellurium refinery production,tellurium,,0.001
+Te6+,Te,6,,,,,,,,,none,120.0,no,element,2025,6761,China,82,tellurium refinery production,tellurium,,0.001
+I5+,I,5,,,,,,,,,none,68.0,no,crude iodine (import value),2025,5360,Chile,68,iodine production,,,0.45
+I7+,I,7,,,,,,,,,none,68.0,no,crude iodine (import value),2025,5360,Chile,68,iodine production,,,0.45
+Xe8+,Xe,8,,,,,,,,,none,,,,,,,,,,,3e-05
+Cs+,Cs,1,,,,,,,,,none,3589.01,no,"caesium carbonate, 99.9%, in 50 g lots (laboratory price; converted as Cs2CO3)",2025,,,,,,,3
+Ba2+,Ba,2,,,,,,,,,none,0.3569,no,"baryte, ground (converted as BaSO4)",2025,2075,India,34,barite mine production,,baryte,425
+La3+,La,3,,,,,,,,,weakly radioactive,1.17,no,"oxide, 99.5% (converted as La2O3)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),39
+Ce3+,Ce,3,,,,,,,,,none,2.1,no,"oxide, 99.5% (converted as CeO2)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),66.5
+Ce4+,Ce,4,,,,,,,,,none,2.1,no,"oxide, 99.5% (converted as CeO2)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),66.5
+Pr3+,Pr,3,,,,,,,,,none,89.4,no,"oxide, 99.99% (converted as Pr6O11)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),9.2
+Pr4+,Pr,4,,,,,,,,,none,89.4,no,"oxide, 99.99% (converted as Pr6O11)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),9.2
+Nd2+,Nd,2,,,,,,,,,none,85.15,no,"oxide, 99.5% (converted as Nd2O3)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),41.5
+Nd3+,Nd,3,,,,,,,,,none,85.15,no,"oxide, 99.5% (converted as Nd2O3)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),41.5
+Pm3+,Pm,3,,,,,,,,,no stable isotope,,,,,,,,,,,
+Sm2+,Sm,2,,,,,,,,,weakly radioactive,3.27,no,"oxide, 99.5% (converted as Sm2O3)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),7.05
+Sm3+,Sm,3,,,,,,,,,weakly radioactive,3.27,no,"oxide, 99.5% (converted as Sm2O3)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),7.05
+Eu2+,Eu,2,,,,,,,,,none,31.26,no,"oxide, 99.99% (converted as Eu2O3)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),2
+Eu3+,Eu,3,,,,,,,,,none,31.26,no,"oxide, 99.99% (converted as Eu2O3)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),2
+Gd3+,Gd,3,,,,,,,,,none,34.58,no,"oxide, 99.99% (converted as Gd2O3)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),6.2
+Tb3+,Tb,3,,,,,,,,,none,1187.93,no,"oxide, 99.99% (converted as Tb4O7)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),1.2
+Tb4+,Tb,4,,,,,,,,,none,1187.93,no,"oxide, 99.99% (converted as Tb4O7)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),1.2
+Dy2+,Dy,2,,,,,,,,,none,274.3,no,"oxide, 99.5% (converted as Dy2O3)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),5.2
+Dy3+,Dy,3,,,,,,,,,none,274.3,no,"oxide, 99.5% (converted as Dy2O3)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),5.2
+Ho3+,Ho,3,,,,,,,,,none,80.19,no,"oxide, 99.5% (converted as Ho2O3)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),1.3
+Er3+,Er,3,,,,,,,,,none,52.6,no,"oxide, 99.5% (converted as Er2O3)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),3.5
+Tm2+,Tm,2,,,,,,,,,none,,,,,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),0.52
+Tm3+,Tm,3,,,,,,,,,none,,,,,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),0.52
+Yb2+,Yb,2,,,,,,,,,none,17.08,no,"oxide, 99.99% (converted as Yb2O3)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),3.2
+Yb3+,Yb,3,,,,,,,,,none,17.08,no,"oxide, 99.99% (converted as Yb2O3)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),3.2
+Lu3+,Lu,3,,,,,,,,,weakly radioactive,1009.8,no,"oxide, 99.99% (converted as Lu2O3)",2025,5072,China,69,rare earth mine production,rare earth elements,rare earth elements (light or heavy),0.8
+Hf4+,Hf,4,,,,,,,,,none,3800.0,no,"metal, unwrought",2025,1860,Australia,32,zircon production,hafnium,hafnium,3
+Ta3+,Ta,3,,,,,,,,,none,219.79,no,"tantalite, per kg of contained Ta2O5 (converted as Ta2O5)",2025,3319,Congo (Kinshasa),52,tantalum mine production,tantalum,tantalum,2
+Ta4+,Ta,4,,,,,,,,,none,219.79,no,"tantalite, per kg of contained Ta2O5 (converted as Ta2O5)",2025,3319,Congo (Kinshasa),52,tantalum mine production,tantalum,tantalum,2
+Ta5+,Ta,5,,,,,,,,,none,219.79,no,"tantalite, per kg of contained Ta2O5 (converted as Ta2O5)",2025,3319,Congo (Kinshasa),52,tantalum mine production,tantalum,tantalum,2
+W4+,W,4,,,,,,,,,none,47.92,no,"concentrate, per kg of contained W",2025,6234,China,79,tungsten mine production,tungsten,tungsten,1.25
+W5+,W,5,,,,,,,,,none,47.92,no,"concentrate, per kg of contained W",2025,6234,China,79,tungsten mine production,tungsten,tungsten,1.25
+W6+,W,6,,,,,,,,,none,47.92,no,"concentrate, per kg of contained W",2025,6234,China,79,tungsten mine production,tungsten,tungsten,1.25
+Re4+,Re,4,,,,,,,,,weakly radioactive,2600.0,no,metal,2025,2370,Chile,37,rhenium production,rhenium,,0.0007
+Re5+,Re,5,,,,,,,,,weakly radioactive,2600.0,no,metal,2025,2370,Chile,37,rhenium production,rhenium,,0.0007
+Re6+,Re,6,,,,,,,,,weakly radioactive,2600.0,no,metal,2025,2370,Chile,37,rhenium production,rhenium,,0.0007
+Re7+,Re,7,,,,,,,,,weakly radioactive,2600.0,no,metal,2025,2370,Chile,37,rhenium production,rhenium,,0.0007
+Os4+,Os,4,,,,,,,,,none,,,,,5324,South Africa,71,platinum mine production,,platinum group metals,0.0015
+Os5+,Os,5,,,,,,,,,none,,,,,5324,South Africa,71,platinum mine production,,platinum group metals,0.0015
+Os6+,Os,6,,,,,,,,,none,,,,,5324,South Africa,71,platinum mine production,,platinum group metals,0.0015
+Os7+,Os,7,,,,,,,,,none,,,,,5324,South Africa,71,platinum mine production,,platinum group metals,0.0015
+Os8+,Os,8,,,,swallowed; in contact with skin; inhaled,076-001-00-5,,,,none,,,,,5324,South Africa,71,platinum mine production,,platinum group metals,0.0015
+Ir3+,Ir,3,,,,,,,,,none,141463.29,no,metal,2025,5324,South Africa,71,platinum mine production,iridium,platinum group metals,0.001
+Ir4+,Ir,4,,,,,,,,,none,141463.29,no,metal,2025,5324,South Africa,71,platinum mine production,iridium,platinum group metals,0.001
+Ir5+,Ir,5,,,,,,,,,none,141463.29,no,metal,2025,5324,South Africa,71,platinum mine production,iridium,platinum group metals,0.001
+Pt2+,Pt,2,,,,,,,,,none,38580.9,no,metal,2025,5324,South Africa,71,platinum mine production,platinum,platinum group metals,0.005
+Pt4+,Pt,4,,,,,,,,,none,38580.9,no,metal,2025,5324,South Africa,71,platinum mine production,platinum,platinum group metals,0.005
+Pt5+,Pt,5,,,,,,,,,none,38580.9,no,metal,2025,5324,South Africa,71,platinum mine production,platinum,platinum group metals,0.005
+Au+,Au,1,,,,,,,,,none,106097.46,no,metal,2025,469,China,12,gold mine production,,,0.004
+Au3+,Au,3,,,,,,,,,none,106097.46,no,metal,2025,469,China,12,gold mine production,,,0.004
+Au5+,Au,5,,,,,,,,,none,106097.46,no,metal,2025,469,China,12,gold mine production,,,0.004
+Hg+,Hg,1,,,,swallowed; in contact with skin; inhaled,080-002-00-6,,,"mercury, 0.1%",none,50.0,no,metal (US import value),2024,8910,China,94,mercury mine production,,,0.085
+Hg2+,Hg,2,,,,swallowed; in contact with skin; inhaled,080-002-00-6 080-010-00-X,,,"mercury, 0.1%",none,50.0,no,metal (US import value),2024,8910,China,94,mercury mine production,,,0.085
+Tl+,Tl,1,,,,swallowed; inhaled,081-002-00-9 081-003-00-4,,,,none,9300.0,no,"metal, 99.99% granules in 100 g lots (retail price)",2025,,,,,,,0.85
+Tl3+,Tl,3,,,,swallowed; inhaled,081-002-00-9,,,,none,9300.0,no,"metal, 99.99% granules in 100 g lots (retail price)",2025,,,,,,,0.85
+Pb2+,Pb,2,,,1A,,082-001-00-6 082-003-00-7 082-003-01-4 082-004-00-2 082-005-00-8 082-006-00-3 082-007-00-9 082-008-00-4 082-009-00-X 082-010-00-5 082-011-00-0,2A,"Lead compounds, inorganic","lead, 0.1%",none,2.34,no,metal,2025,2085,China,42,lead mine production,,,14
+Pb4+,Pb,4,,,1A,,082-001-00-6,2A,"Lead compounds, inorganic","lead, 0.1%",none,2.34,no,metal,2025,2085,China,42,lead mine production,,,14
+Bi3+,Bi,3,,,,,,,,,none,44.09,no,metal,2025,7453,China,86,bismuth refinery production,bismuth,bismuth,0.0085
+Bi5+,Bi,5,,,,,,,,,none,44.09,no,metal,2025,7453,China,86,bismuth refinery production,bismuth,bismuth,0.0085
+Po4+,Po,4,,,,,,,,,no stable isotope,,,,,,,,,,,2e-10
+Po6+,Po,6,,,,,,,,,no stable isotope,,,,,,,,,,,2e-10
+At7+,At,7,,,,,,,,,no stable isotope,,,,,,,,,,,
+Fr+,Fr,1,,,,,,,,,no stable isotope,,,,,,,,,,,
+Ra2+,Ra,2,,,,,,,,,no stable isotope,,,,,,,,,,,9e-07
+Ac3+,Ac,3,,,,,,,,,no stable isotope,,,,,,,,,,,5.5e-10
+Th4+,Th,4,,,,,,,,,no stable isotope,26.0,yes,"thorium compounds, gross weight (US import value)",2025,,,,,,,9.6
+Pa3+,Pa,3,,,,,,,,,no stable isotope,,,,,,,,,,,1.4e-06
+Pa4+,Pa,4,,,,,,,,,no stable isotope,,,,,,,,,,,1.4e-06
+Pa5+,Pa,5,,,,,,,,,no stable isotope,,,,,,,,,,,1.4e-06
+U3+,U,3,,,,swallowed; inhaled,092-002-00-3,,,,no stable isotope,,,,,,,,,,,2.7
+U4+,U,4,,,,swallowed; inhaled,092-002-00-3,,,,no stable isotope,,,,,,,,,,,2.7
+U5+,U,5,,,,swallowed; inhaled,092-002-00-3,,,,no stable isotope,,,,,,,,,,,2.7
+U6+,U,6,,,,swallowed; inhaled,092-002-00-3,,,,no stable isotope,,,,,,,,,,,2.7
+Np2+,Np,2,,,,,,,,,no stable isotope,,,,,,,,,,,
+Np3+,Np,3,,,,,,,,,no stable isotope,,,,,,,,,,,
+Np4+,Np,4,,,,,,,,,no stable isotope,,,,,,,,,,,
+Np5+,Np,5,,,,,,,,,no stable isotope,,,,,,,,,,,
+Np6+,Np,6,,,,,,,,,no stable isotope,,,,,,,,,,,
+Np7+,Np,7,,,,,,,,,no stable isotope,,,,,,,,,,,
+Pu3+,Pu,3,,,,,,,,,no stable isotope,,,,,,,,,,,
+Pu4+,Pu,4,,,,,,,,,no stable isotope,,,,,,,,,,,
+Pu5+,Pu,5,,,,,,,,,no stable isotope,,,,,,,,,,,
+Pu6+,Pu,6,,,,,,,,,no stable isotope,,,,,,,,,,,
+Am2+,Am,2,,,,,,,,,no stable isotope,,,,,,,,,,,
+Am3+,Am,3,,,,,,,,,no stable isotope,,,,,,,,,,,
+Am4+,Am,4,,,,,,,,,no stable isotope,,,,,,,,,,,
+Cm3+,Cm,3,,,,,,,,,no stable isotope,,,,,,,,,,,
+Cm4+,Cm,4,,,,,,,,,no stable isotope,,,,,,,,,,,
+Bk3+,Bk,3,,,,,,,,,no stable isotope,,,,,,,,,,,
+Bk4+,Bk,4,,,,,,,,,no stable isotope,,,,,,,,,,,
+Cf3+,Cf,3,,,,,,,,,no stable isotope,,,,,,,,,,,
+Cf4+,Cf,4,,,,,,,,,no stable isotope,,,,,,,,,,,
+No2+,No,2,,,,,,,,,no stable isotope,,,,,,,,,,,

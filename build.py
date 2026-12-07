@@ -20,7 +20,11 @@ import plain
 template = (ROOT / 'template.html').read_text(encoding='utf-8')
 data = (ROOT / 'data' / 'alin-data.json').read_text(encoding='utf-8')
 assert template.count('__DATA__') == 1
+import flags
+flags.build()
 page = plain.fill(template, json.loads(data))
-(ROOT / 'index.html').write_text(page.replace('__DATA__', data), encoding='utf-8')
+fdata = (ROOT / 'data' / 'alin-flags.json').read_text(encoding='utf-8')
+assert page.count('__FLAGS__') == 1
+(ROOT / 'index.html').write_text(page.replace('__DATA__', data).replace('__FLAGS__', fdata), encoding='utf-8')
 n = plain.write(ROOT, template, data)
 print(f'index.html, the plain tables ({n} rows), data/recommended.csv and llms.txt written')

@@ -296,6 +296,7 @@ Headline findings, from the main page: in oxides, Shannon's most reliable radii 
 {an_lines}
 - [Ionic radii]({BASE}values-radii.html): Shannon's effective ionic radius (not his crystal radius) for each cation and CN, with his flag and the reason.
 - [CSV, all of the above]({BASE}data/recommended.csv): one row per ion, anion and CN. Columns: ion (e.g. Ti4+), element, oxidation_state, lone_pair (yes/no), anion (e.g. O2-), cn (empty where the ion has no CN to work at with that anion), bond_length_status (value, no single value, none), bond_length_method (measured_mean, bond_valence, shannon_sum, measured_few; empty without a value), recommended_bond_length_A, bond_length_basis, measured_mean_A, measured_polyhedra, bv_r0_A, bv_b_A, bv_source, radius_status, recommended_radius_A (Shannon's effective ionic radius), shannon_label (Shannon's CN and shape, e.g. VI or IVSQ), shannon_spin (HS, LS or empty), shannon_flag (none where he gave no flag), radius_basis. Columns ending _A are in ångström; an empty cell means no value. UTF-8 with a byte-order mark.
+- [Hazard, cost and supply flags, CSV]({BASE}data/flags.csv): one row per ion. Hazards are per ion: CLP Annex VI (ATP23) carcinogen, mutagen and reprotoxic categories 1A/1B and fatal acute toxicity (categories 1-2), with index numbers; IARC Groups 1 and 2A; RoHS limits. Per element: radioactivity (none, weakly radioactive, no stable isotope), USGS 2025 price (2024 for mercury) in USD per kg of the element (with its basis; 'price_is_lower_bound' marks gross-weight prices), supply concentration (Herfindahl-Hirschman index of country shares of 2025 world production, 0-10,000), UK 2024 and EU 2024 critical lists, crustal abundance (mg/kg, CRC Handbook). How each is chosen: {BASE}#flagsrc and tools/flag_sources.py in the repository.
 - [Rules, cautions and sources]({BASE}{SHEET})
 - [Full data, JSON]({BASE}data/alin-data.json): everything the main page draws on: Shannon's table, Gagné's measured means, Brown's bvparm2020 compilation (rows at each anion's usual charge only) and the parameters Eir uses.
 
@@ -321,6 +322,32 @@ def R_fmt(x):
     return f'{x:.1f}'
 
 
+def flags_csv(D, F):
+    """One row per ion: its hazard flags, and its element's radioactivity, cost, supply, lists and abundance."""
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator='\n')
+    w.writerow(['ion', 'element', 'oxidation_state', 'clp_carcinogen', 'clp_mutagen', 'clp_reprotoxic', 'clp_fatal_if',
+                'clp_index_numbers', 'iarc_group', 'iarc_agent', 'rohs_limit', 'radioactivity', 'price_usd_per_kg',
+                'price_is_lower_bound', 'price_basis', 'price_year', 'supply_hhi', 'top_producer', 'top_producer_share_pct',
+                'production_series', 'uk_critical_2024', 'eu_critical_2024', 'crustal_abundance_mg_per_kg'])
+    RAD = {0: 'none', 1: 'weakly radioactive', 2: 'no stable isotope'}
+    for key, d in ordered(D):
+        f = F['ion'].get(key, {})
+        c = f.get('clp', {})
+        e = F['el'].get(d['el'], {})
+        p, h, r = e.get('price'), e.get('hhi'), e.get('radio')
+        idx = sorted({t[0] for v in c.values() for t in v['entries']})
+        w.writerow([R.ascii_ion(d), d['el'], d['v'],
+                    c.get('carc', {}).get('cat', ''), c.get('muta', {}).get('cat', ''), c.get('repr', {}).get('cat', ''),
+                    '; '.join(c.get('acute', {}).get('routes', [])), ' '.join(idx),
+                    f.get('iarc', {}).get('group', ''), f.get('iarc', {}).get('agent', ''), f.get('rohs', ''),
+                    RAD[r['level']] if r else 'none',
+                    p['usd_kg'] if p else '', ('yes' if p['gross'] else 'no') if p else '', p['basis'] if p else '', p['year'] if p else '',
+                    h['hhi'] if h else '', h['top'] if h else '', h['top_share'] if h else '', h['series'] if h else '',
+                    e.get('uk', ''), e.get('eu', ''), '' if e.get('abund') is None else f"{e['abund']:g}"])
+    return '\ufeff' + buf.getvalue()
+
+
 def write(root, template, data_text):
     D = json.loads(data_text)
     rs = rows(D)
@@ -330,6 +357,8 @@ def write(root, template, data_text):
     (root / 'values-radii.html').write_text(radii_page(D, rs, template), encoding='utf-8')
     (root / 'data' / 'recommended.csv').write_text(csv_text(rs), encoding='utf-8')
     (root / 'llms.txt').write_text(llms(D, rs, template), encoding='utf-8')
+    F = json.loads((root / 'data' / 'alin-flags.json').read_text(encoding='utf-8'))
+    (root / 'data' / 'flags.csv').write_text(flags_csv(D, F), encoding='utf-8')
     return len(rs)
 
 

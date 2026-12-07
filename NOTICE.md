@@ -37,6 +37,20 @@ Alin's bond valence tables include parameter values, reference codes and notes f
 
 Shannon's radii (1976), Gagné's measured bond lengths and parameters, Hawthorne and Gagné's (2024) table and Chen and Adams's (2017) parameters are published values, cited on the page where they are used. The raw bond lengths behind the corrected means are not redistributed: they are in the supporting information of the original papers.
 
+## Hazard, cost and supply data
+
+The extracts in `data/sources/` and the flags built from them (`data/alin-flags.json`, `data/flags.csv`) draw on:
+
+- U.S. Geological Survey, Mineral Commodity Summaries 2026 and its data release (doi:10.5066/P1WKQ63T), a work of the US Government in the public domain (CC0 1.0). Prices and production are copied from it; prices are converted to US dollars per kilogram of the element, as `tools/flags.py` records.
+- Regulation (EC) No 1272/2008, Annex VI, Table 3, as amended to its 23rd adaptation to technical progress. Index numbers, names and hazard classes are the text of the Regulation; the binding version is the one published in the Official Journal of the European Union. The entries were found with ECHA's unofficial table of Annex VI (ATP23), which is not redistributed here.
+- The IARC Monographs list of classifications (monographs.iarc.who.int, read 7th December 2026): group numbers and agent names only.
+- Directive 2011/65/EU (RoHS), Annex II as amended by Commission Delegated Directive (EU) 2015/863.
+- Regulation (EU) 2024/1252 (Critical Raw Materials Act), Annex II.
+- G. Mudd et al., UK 2024 Criticality Assessment, British Geological Survey Open Report OR/24/047: membership of the UK critical minerals list only, with acknowledgement to the British Geological Survey.
+- Isotope data from NUBASE2020 (Kondev et al., Chin. Phys. C 45 (2021) 030001) and crustal abundances from the CRC Handbook of Chemistry and Physics, 95th edition, both as given in the mendeleev Python package (MIT licence).
+
+These flags are a screen, not a risk assessment or a safety data sheet, and come with no warranty.
+
 ## Visit counter
 
 `js/count.js` is GoatCounter's counting script (https://github.com/arp242/goatcounter, `public/count.js`), released under the ISC licence, copied unchanged.

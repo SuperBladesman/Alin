@@ -191,9 +191,30 @@ footer .wrap{border-top:1px solid var(--div);padding-top:14px}
 .tabs .wrap{display:flex;flex-wrap:wrap;gap:0 6px}
 .tabs a{display:block;padding:13px 14px 10px;color:var(--lab);text-decoration:none;font-weight:600;font-size:16px;border-bottom:3px solid transparent;margin-bottom:-1px}
 .tabs a:hover{color:var(--ink)}
-@media (max-width:560px){.tabs{padding:0 8px}.tabs .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.tabs a{padding:12px 9px 9px;font-size:15px;white-space:nowrap}}
-@media (max-width:370px){.tabs{padding:0 4px}.tabs a{padding:12px 5px 9px;font-size:14px}}
+@media (max-width:720px){.tabs{padding:0 8px}.tabs .wrap{gap:0 2px}.tabs a{padding:10px 8px 7px;font-size:15px;white-space:nowrap}}
+@media (max-width:370px){.tabs{padding:0 4px}.tabs a{padding:9px 6px 6px;font-size:14px}}
+#cands table{min-width:900px}
 .tabs a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+.pt button.out{background:transparent;border:1px dotted var(--quiet);color:var(--quiet);opacity:.55}
+.filt{display:grid;gap:6px;margin-top:6px;padding-top:12px;border-top:1px solid var(--div)}
+.filt .ck{display:flex;flex-wrap:wrap;gap:6px}
+.filt .ck label,.filt label.tg{display:flex;align-items:center;gap:7px;min-height:36px;padding:4px 12px;border:1px solid var(--rule);border-radius:18px;font-size:14px;color:var(--ink);cursor:pointer}
+.filt .ck label:has(input:checked),.filt label.tg:has(input:checked){border-color:var(--acc);color:var(--acc)}
+.filt input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px;margin:0}
+.filt input[type=range]{width:min(220px,46vw);accent-color:var(--acc)}
+.filt input[type=range]:disabled{opacity:.35}
+.filt output{min-width:9em;color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.bdg{display:inline-block;font-size:12px;line-height:1.5;padding:0 7px;border-radius:9px;border:1px solid var(--rule);color:var(--lab);margin:1px 4px 1px 0;white-space:nowrap}
+.bdg.hz{border-color:var(--acc);color:var(--acc)}
+.bdg.rad{border-color:var(--bvc);color:var(--bvc)}
+.flags{margin:4px 0 16px;border:1px solid var(--div);border-radius:6px;padding:12px 14px;max-width:110ch}
+.flags h3{margin-bottom:8px}
+.flags dl{display:grid;grid-template-columns:max-content 1fr;gap:7px 16px;margin:0;font-size:14.5px}
+.flags dt{color:var(--lab)}
+.flags dd{margin:0;color:var(--body)}
+#cands td .cmp{font:inherit;font-size:13px;padding:2px 10px;border-radius:12px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+#cands td .cmp:hover{border-color:var(--acc)}
+.outs{font-size:14px;color:var(--lab);margin-top:8px;max-width:110ch}
 .teaser{color:var(--lab);font-size:16px;max-width:72ch;margin-top:12px}
 header.band{padding-bottom:clamp(10px,1.4vw,16px)}
 header.band h1{max-width:32ch;font-size:clamp(30px,3.6vw,44px)}
@@ -210,28 +231,30 @@ header.band h1{max-width:32ch;font-size:clamp(30px,3.6vw,44px)}
 </div></header>
 <nav class="tabs" id="tabs" aria-label="Sections"><div class="wrap wide">
 <a href="#lookup" id="t-lookup">Look up</a>
+<a href="#dopant" id="t-dopant">Find a dopant</a>
 <a href="#calculators" id="t-calculators">Calculators</a>
 <a href="#findings" id="t-findings">Findings</a>
 <a href="#how" id="t-how">How it works</a>
 </div></nav>
 
 <div class="tab" id="lookup" role="tabpanel" aria-labelledby="t-lookup">
-<section class="band" style="padding-top:20px"><div class="wrap wide">
-<h2>Every cation: what is known, how predictions compare, and which ions fit</h2>
-<p>Click an element to open its radii, measured bond lengths and bond valence parameters below; click it again to close it.</p>
+<section class="band" style="padding-top:20px" id="tablesec"><div class="wrap wide">
+<h2 id="tblh">Every cation: what is known, how predictions compare, and which ions fit</h2>
+<p id="tblp">Click an element to open its radii, measured bond lengths and bond valence parameters below; click it again to close it.</p>
 <details><summary>Reading the table, and the two coloured views</summary>
 <p>At rest, each cell lists the charges an element has data for. Choose a coordination number to see which of those ions are known there.</p>
 <p><b>How far predictions miss</b> compares two ways of predicting a bond length with the mean Gagné measured, for bonds to O²⁻ or N³⁻: Shannon's cation radius plus an anion radius, and a bond valence calculation for a regular polyhedron. Each number is the average gap for that element's cations, weighted by how many polyhedra were measured. Blue means the prediction is too short, red too long. A ringed cell includes a lone-pair cation, such as Sn²⁺, Pb²⁺ or Bi³⁺, whose lopsided polyhedra no single radius describes well. Choose a charge to see it on its own.</p>
-<p><b>Find an ion of a given size</b> is a first pass at choosing a dopant. Pick a coordination number and a measure of size, then click a host ion or set a size with the slider. Ions within the tolerance are coloured by how much bigger (red) or smaller (blue) they are and listed below the table, largest at the top. Ions are only compared at the same coordination number and on the same measure. Size is only the first filter: charge, site preference and the host's chemistry decide the rest.</p>
+<p>Under <b>Find a dopant</b>, the table finds ions of a given size, a first pass at choosing a dopant. Pick a coordination number and a measure of size, then click a host ion or set a size with the slider, and rule out what you can't use with the filters. Ions within the tolerance are coloured by how much bigger (red) or smaller (blue) they are and listed below the table, largest at the top. Ions are only compared at the same coordination number and on the same measure. Size is only the first filter: charge, site preference and the host's chemistry decide the rest.</p>
 </details>
 <div class="ctl">
 <div class="row"><span class="rl" id="anl">Bonded to</span><div class="modes" id="anion" role="radiogroup" aria-labelledby="anl"></div></div>
-<div class="row"><span class="rl" id="vwl">Show</span><div class="modes" id="view" role="radiogroup" aria-labelledby="vwl"></div></div>
+<div class="row" id="viewRow"><span class="rl" id="vwl">Show</span><div class="modes" id="view" role="radiogroup" aria-labelledby="vwl"></div></div>
 <div class="row" id="auditCtl"><span class="rl" id="pdl">Prediction</span><div class="modes" id="modes" role="radiogroup" aria-labelledby="pdl"></div></div>
 <div id="sizeCtl" hidden><div class="row"><span class="rl" id="qtl">Size</span><div class="modes" id="qty" role="radiogroup" aria-labelledby="qtl"></div></div></div>
 <div class="row"><span class="rl" id="cnl">Coordination</span><div class="chips" id="cns" role="group" aria-labelledby="cnl"></div></div>
 <div class="row"><span class="rl" id="chl">Charge</span><div class="chips" id="chg" role="group" aria-labelledby="chl"></div></div>
 <div class="row sl" id="sliders"><label class="rl" for="tgt">Target</label><input type="range" id="tgt" min="0" max="2" step="0.005" value="0.6"><output id="tgto" for="tgt"></output><label class="rl" for="tol">within</label><input type="range" id="tol" min="1" max="20" step="1" value="8"><output id="tolo" for="tol"></output><button id="clr" type="button">Clear target</button></div>
+<div class="filt" id="filtCtl" hidden></div>
 </div>
 <div class="scroll ptw"><div class="pt" id="pt" aria-label="Periodic table of cations"></div></div>
 <div class="key"><div id="rampbox"><canvas class="ramp" id="ramp" width="360" height="12" aria-hidden="true"></canvas><div id="keylab"></div></div><span id="modenote"></span></div>
@@ -244,6 +267,7 @@ header.band h1{max-width:32ch;font-size:clamp(30px,3.6vw,44px)}
 <div class="chips" id="chips" aria-label="Oxidation state"></div>
 <div id="ionwarn"></div>
 <div id="rec"></div>
+<div id="ionflags"></div>
 <div class="panel">
 <div><div class="leg"><span class="m">measured mean (bigger dot: more polyhedra; bar: spread of single bonds)</span><span class="s">Shannon radius + anion radius (letters: his flag)</span><span class="b">bond valence, regular polyhedron</span><span class="h">2024 table, where it differs</span></div>
 <div class="fig" id="chart"><svg id="svg" role="img" aria-labelledby="ionh"></svg></div><p class="small" id="bvnote"></p></div>
@@ -252,12 +276,21 @@ header.band h1{max-width:32ch;font-size:clamp(30px,3.6vw,44px)}
 </div></section>
 </div>
 
+<div class="tab" id="dopant" role="tabpanel" aria-labelledby="t-dopant">
+<div id="dslot"></div>
+<section class="band" id="dcalc"><div class="wrap">
+<h2>Compare a host and a dopant</h2>
+<p>Choose "compare" on a candidate above, or pick any two ions here. The comparison uses Shannon's radii at the host's coordination and shape, says how large the mismatch is, and checks it against Gagné's measured bond lengths where he has both.</p>
+<div id="dpanel"></div>
+</div></section>
+</div>
+
 <div class="tab" id="calculators" role="tabpanel" aria-labelledby="t-calculators">
 <section class="band" id="calc"><div class="wrap">
 <h2>Calculators that say what they used</h2>
-<p class="lede">Each answer comes with the radii, flags and anion radius behind it. Ask for a coordination number Shannon didn't list and the calculator says so, rather than borrowing a nearby one.</p>
+<p class="lede">Each answer comes with the radii, flags and anion radius behind it. Ask for a coordination number Shannon didn't list and the calculator says so, rather than borrowing a nearby one. The dopant size comparison is under <a href="#dopant">Find a dopant</a>.</p>
 <details class="terms"><summary>Terms used here</summary><p><b>CN</b>, coordination number: how many anions surround the cation. Shannon writes it in Roman numerals (XII is 12) and marks square-planar and pyramidal shapes. <b>Flags</b>: Shannon's note on how he got each radius; starred ones are his most reliable. <b>v.u.</b>, valence units: the share of a cation's charge each bond carries, so a cation's bonds should add up to its charge. <b>R₀ and b</b>: the two constants fitted for each cation–anion pair in the bond valence formula. Older sets fix b at 0.37 Å.</p></details>
-<div class="chips" id="ctab" aria-label="Calculator"><button aria-pressed="true" data-k="pv">Perovskite factors</button><button aria-pressed="false" data-k="dp">Dopant size</button><button aria-pressed="false" data-k="bs">Bond valence sum, one site</button></div>
+<div class="chips" id="ctab" aria-label="Calculator"><button aria-pressed="true" data-k="pv">Perovskite factors</button><button aria-pressed="false" data-k="bs">Bond valence sum, one site</button></div>
 <div id="cpanel"></div>
 </div></section>
 </div>
@@ -362,12 +395,32 @@ header.band h1{max-width:32ch;font-size:clamp(30px,3.6vw,44px)}
 <div><h2>Sources</h2><ol class="refs" id="refs"></ol></div>
 </div></section>
 
-<section class="band" id="downloads"><div class="wrap">
-<h2>Data and downloads</h2>
-<p>Every bond length and radius the ion panels recommend is also in <a href="values.html">plain tables</a> that need no JavaScript, one per anion and one for radii, and in <a href="data/recommended.csv">recommended.csv</a>. Everything this page draws on is in <a href="data/alin-data.json">alin-data.json</a>, and <a href="llms.txt">llms.txt</a> describes the site for language models and other tools that read pages as text. The code is on <a href="https://github.com/SuperBladesman/Alin">GitHub</a>.</p>
+<section class="band" id="flagsrc"><div class="wrap">
+<h2>Hazards, cost and supply: where the flags come from</h2>
+<p class="lede">The filters under Find a dopant and the "Hazards, cost and supply" box in each ion panel draw on public lists. Every flag names its source, every choice behind it is written down in <a href="https://github.com/SuperBladesman/Alin/blob/main/tools/flag_sources.py">tools/flag_sources.py</a>, and all of it is in <a href="data/flags.csv">flags.csv</a>, one row per ion.</p>
+<h3>Hazards, per ion</h3>
+<p>Each ion carries the harmonised classifications in Annex VI of the CLP Regulation, (EC) No 1272/2008, as amended to its 23rd adaptation: carcinogen, mutagen or reproductive toxicant in category 1A or 1B, and acute toxicity in category 1 or 2, where the hazard statements say "fatal". Annex VI usually files each entry under the element that drives its classification, though not always: barium chromate is filed under barium, for its chromate. An entry is applied to an ion when it covers that element's compounds as a group, or a simple inorganic compound whose classification comes from the cation. Metals, organic and organometallic compounds, volatile molecular halides and hydrides, and entries classified for their anion or their form are left out. So boric acid's reproductive toxicity sits on B³⁺ and the chromates' carcinogenicity on Cr⁶⁺, but nothing from barium chromate sits on Ba²⁺, and Sn²⁺ and Sn⁴⁺ carry nothing because every tin entry with these classes is an organotin. Of the 290 entries with these classes, 85 apply to an ion; each decision, with its reason, is in <a href="https://github.com/SuperBladesman/Alin/blob/main/data/sources/clp_annex_vi_atp23.csv">clp_annex_vi_atp23.csv</a>. What that file records for each entry, its index number, name and classes, is the text of Annex VI; ECHA's unofficial spreadsheet was used only to find the entries, and the binding version is in the Official Journal of the European Union.</p>
+<p>Each flag says how far it reaches: the ion's compounds as a group, its oxide among others, or only some compounds, such as soluble salts. Copper(II) hydroxide is fatal if inhaled, for example, but copper(II) oxide carries no such class, so Cu²⁺'s flag says "some compounds"; likewise cobalt(II) chloride, sulfate and carbonate are carcinogens in category 1B, but cobalt oxide is not. The filters count all three unless you untick "count hazards that only some compounds carry".</p>
+<p>IARC Groups 1 and 2A are added where IARC's agent is an element or one of its oxidation states, such as nickel compounds, trivalent antimony and soluble cobalt(II) salts; single compounds such as indium phosphide are not carried over to the ion. RoHS (Directive 2011/65/EU, Annex II) marks lead, mercury, cadmium and hexavalent chromium; its Annex III exempts some uses, such as lead in electronic ceramics, piezoelectric devices included.</p>
+<p>These are classifications of hazard, not assessments of risk: they say what a substance can do, not what a few per cent of dopant in a sintered ceramic will do. Nor is a missing flag a clean bill of health; plenty of compounds have never been classified.</p>
+<h3>Radioactivity, per element</h3>
+<p>"No stable isotope" covers Tc, Pm and everything from Po on, with Th and U marked as occurring naturally. Bi counts as stable, since its only isotope has a half-life of 2 × 10¹⁹ years. "Weakly radioactive" marks elements whose natural radioisotope gives more than 0.1 Bq per gram of the natural element: K, Rb, In, La, Sm, Lu and Re. Half-lives and abundances are from NUBASE2020 (Kondev et al., 2021).</p>
+<h3>Cost, per element</h3>
+<p>One price from the USGS Mineral Commodity Summaries 2026 for each element it covers: the 2025 average (2024 for mercury), in US dollars per kg of the element. Metal prices are used where USGS gives one; the rare earths, Sc and Y are priced as oxides, and compound prices are converted by mass fraction. Boron imports, ferroniobium, phosphate rock and thorium compounds are gross-weight prices that cannot be converted, so they are shown as "≥": the element itself costs more. Caesium, rubidium and thallium have only laboratory or retail prices, for the carbonates in 10–50 g lots and the metal in 100 g lots. The rest are prices for bulk commodities, mostly on the US market, some quoted in Rotterdam, on the London Metal Exchange or at Chinese ports. None is what a laboratory pays for a 99.99% precursor, and they move a lot from year to year: the 2025 price for celestine was a fifth of 2024's.</p>
+<h3>Supply, per element</h3>
+<p>The Herfindahl–Hirschman index of country shares of 2025 world production, from 0 (spread across many countries) to 10,000 (one country), with USGS's world production series for each element. Shares are of the world total including "other countries", which count as many small producers and so pull the index down a little; producers whose figures USGS withholds, or does not have, are left out, which pushes it up a little. Read it as approximate. The rare earths share one figure, hafnium follows zircon, its source, and rhodium, ruthenium, iridium and osmium follow platinum, since USGS gives country figures only for platinum and palladium. Boron has none: USGS reports it in forms that cannot be added together.</p>
+<h3>Critical lists, per element</h3>
+<p>UK: the 34 critical minerals of the UK criticality assessment 2024 (Critical Minerals Intelligence Centre, British Geological Survey), with its rare earth elements taken as Sc, Y and the lanthanides. EU: the critical raw materials in Annex II of Regulation (EU) 2024/1252, with the light and heavy rare earths together taken as Y and the lanthanides, and the platinum group metals as Ru, Rh, Pd, Os, Ir and Pt. Promethium is left off both.</p>
+<h3>Abundance, per element</h3>
+<p>Mass fraction in the continental crust, in mg/kg, from the CRC Handbook of Chemistry and Physics, 95th edition (Haynes, 2014).</p>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band alt" id="downloads"><div class="wrap">
+<h2>Data and downloads</h2>
+<p>Every bond length and radius the ion panels recommend is also in <a href="values.html">plain tables</a> that need no JavaScript, one per anion and one for radii, and in <a href="data/recommended.csv">recommended.csv</a>. Every ion's hazard, cost and supply flags are in <a href="data/flags.csv">flags.csv</a>. Everything this page draws on is in <a href="data/alin-data.json">alin-data.json</a> and <a href="data/alin-flags.json">alin-flags.json</a>, and <a href="llms.txt">llms.txt</a> describes the site for language models and other tools that read pages as text. The code is on <a href="https://github.com/SuperBladesman/Alin">GitHub</a>.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
 <h2>What the site could become</h2>
 <p>The calculators and tours were the first of these ideas. The rest would make it a reference people open every week, and something to learn from. Everything runs in the browser from versioned data files, and every number can be traced to its table and page.</p>
 <div class="cols" id="ideas"></div>
@@ -377,9 +430,85 @@ header.band h1{max-width:32ch;font-size:clamp(30px,3.6vw,44px)}
 
 
 <script type="application/json" id="d">__DATA__</script>
+<script type="application/json" id="f">__FLAGS__</script>
 <script>
 {
 const D=JSON.parse(document.getElementById('d').textContent);
+const F=JSON.parse(document.getElementById('f').textContent);
+// ---------- hazards, cost and supply (data/alin-flags.json; sources in tools/flag_sources.py)
+const FIL={some:true,carc:false,muta:false,repr:false,acute:false,rohs:false,rad2:false,rad1:false,uk:false,eu:false,price:null,hhi:null,abund:null,keep:true};
+const RLIM={price:[-1,5,.1,2],hhi:[0,10000,100,5000],abund:[-4,5,.1,0]};
+const money=v=>'$'+(v<10?v.toFixed(2):v<1000?Math.round(v).toString():Math.round(v).toLocaleString('en-GB'));
+const sig=v=>v>=100?Math.round(v).toLocaleString('en-GB'):v>=1?v.toPrecision(2).replace(/\.0$/,''):v.toPrecision(2);
+const fatal=rs=>{const p=[];if(rs.includes('swallowed'))p.push('if swallowed');if(rs.includes('in contact with skin'))p.push('in contact with skin');if(rs.includes('inhaled'))p.push('if inhaled');return 'Fatal '+(p.length>1?p.slice(0,-1).join(', ')+' or '+p[p.length-1]:p[0])};
+const SUPN='⁰¹²³⁴⁵⁶⁷⁸⁹',supn=n=>String(n).split('').map(c=>SUPN[+c]).join('');
+const p3=v=>String(Number(v.toPrecision(3)));
+const yrs=y=>y>=1e15?(y/10**Math.floor(Math.log10(y))).toFixed(1)+' × 10'+supn(Math.floor(Math.log10(y)))+' years':y>=1e12?p3(y/1e12)+' trillion years':y>=1e9?p3(y/1e9)+' billion years':y>=1e6?p3(y/1e6)+' million years':Math.round(y).toLocaleString('en-GB')+' years';
+const counts=x=>!!x&&(FIL.some||x.scope!=='compound');
+function hzOf(d){const f=F.ion[d.el+d.v]||{},c=f.clp||{};return {carc:c.carc||null,iarc:f.iarc||null,muta:c.muta||null,repr:c.repr||null,acute:c.acute||null,rohs:f.rohs||null}}
+function outWhy(d){const r=[],h=hzOf(d),e=F.el[d.el]||{},lv=e.radio?e.radio.level:0;
+ if(FIL.carc&&(counts(h.carc)||counts(h.iarc)))r.push('carcinogen');if(FIL.muta&&counts(h.muta))r.push('mutagen');if(FIL.repr&&counts(h.repr))r.push('reproductive toxicant');
+ if(FIL.acute&&counts(h.acute))r.push(fatal(h.acute.routes).toLowerCase());if(FIL.rohs&&h.rohs)r.push('RoHS-restricted');
+ if(FIL.rad2&&lv===2)r.push('no stable isotope');if(FIL.rad1&&lv===1)r.push('weakly radioactive');
+ if(FIL.uk&&e.uk)r.push('UK critical');if(FIL.eu&&e.eu)r.push('EU critical');
+ if(FIL.price!=null){if(e.price){if(e.price.usd_kg>FIL.price)r.push('over '+money(FIL.price)+' per kg')}else if(!FIL.keep)r.push('no price')}
+ if(FIL.hhi!=null){if(e.hhi){if(e.hhi.hhi>FIL.hhi)r.push('supply HHI '+e.hhi.hhi)}else if(!FIL.keep)r.push('no supply data')}
+ if(FIL.abund!=null){if(e.abund!=null){if(e.abund<FIL.abund)r.push(sig(e.abund)+' mg/kg in the crust')}else if(!FIL.keep)r.push('no abundance')}
+ return r}
+function badges(d){const h=hzOf(d),e=F.el[d.el]||{},b=[],lv=e.radio?e.radio.level:0;
+ const sc=x=>x&&x.scope==='compound'?' (some compounds)':'';
+ if(h.carc||h.iarc)b.push(['hz','carcinogen '+[h.carc&&'CLP '+h.carc.cat+sc(h.carc),h.iarc&&'IARC '+h.iarc.group+sc(h.iarc)].filter(Boolean).join(', ')]);
+ if(h.muta)b.push(['hz','mutagen '+h.muta.cat+sc(h.muta)]);if(h.repr)b.push(['hz','reprotoxic '+h.repr.cat+sc(h.repr)]);
+ if(h.acute)b.push(['hz',fatal(h.acute.routes).toLowerCase()+sc(h.acute)]);if(h.rohs)b.push(['hz','RoHS']);
+ if(lv===2)b.push(['rad','no stable isotope']);if(lv===1)b.push(['rad','weakly radioactive']);
+ if(e.uk)b.push(['','UK critical']);if(e.eu)b.push(['','EU critical']);
+ return b.map(([c,t])=>'<span class="bdg'+(c?' '+c:'')+'">'+esc(t)+'</span>').join('')}
+const rOut=(k,v)=>k==='price'?'over '+money(Math.pow(10,v))+' per kg':k==='hhi'?'HHI over '+Math.round(v).toLocaleString('en-GB'):'under '+sig(Math.pow(10,v))+' mg/kg';
+function drawFilters(){const fc=document.getElementById('filtCtl');
+ const ck=(k,l,t)=>'<label'+(t?' title="'+esc(t)+'"':'')+'><input type="checkbox" data-f="'+k+'"'+(FIL[k]?' checked':'')+'> '+l+'</label>';
+ const rg=(k,lab,what)=>{const [mn,mx,st,df]=RLIM[k],on=FIL[k]!=null,v=on?(k==='hhi'?FIL[k]:Math.log10(FIL[k])):df;
+  return '<div class="row"><span class="rl">'+lab+'</span><label class="tg"><input type="checkbox" data-t="'+k+'"'+(on?' checked':'')+'> '+what+'</label><input type="range" data-r="'+k+'" min="'+mn+'" max="'+mx+'" step="'+st+'" value="'+v+'"'+(on?'':' disabled')+' aria-label="'+esc(what)+'"><output id="o_'+k+'">'+rOut(k,v)+'</output></div>'};
+ fc.innerHTML='<div class="row"><span class="rl">Rule out</span><div class="ck">'
+  +ck('carc','carcinogens','CLP Annex VI category 1A or 1B, or IARC Group 1 or 2A')+ck('muta','mutagens','CLP Annex VI category 1A or 1B')
+  +ck('repr','reproductive toxicants','CLP Annex VI category 1A or 1B')+ck('acute','fatal on exposure','CLP Annex VI acute toxicity category 1 or 2')
+  +ck('rohs','RoHS-restricted','Lead, mercury, cadmium and hexavalent chromium in electrical and electronic equipment')+'</div></div>'
+  +'<div class="row"><span class="rl"></span><div class="ck">'+ck('rad2','no stable isotope','Tc, Pm and everything from Po on, including Th and U')
+  +ck('rad1','weakly radioactive','Stable isotopes plus a natural radioisotope giving more than '+F.meta.weak_bq_per_g+' Bq per gram: K, Rb, In, La, Sm, Lu, Re')
+  +ck('uk','UK critical (2024)','UK critical minerals list, 2024')+ck('eu','EU critical (2024)','EU Critical Raw Materials Act, Regulation (EU) 2024/1252, Annex II')+'</div></div>'
+  +'<div class="row"><span class="rl"></span><div class="ck">'+ck('some','count hazards that only some compounds carry, such as soluble salts','When off, a hazard counts only if Annex VI classifies the ion\'s compounds as a group or its oxide')+'</div></div>'
+  +rg('price','Cost','price over')+rg('hhi','Supply','concentrated supply')+rg('abund','Scarcity','rarer than')
+  +'<div class="row"><span class="rl"></span><div class="ck">'+ck('keep','keep ions with no data for a limit that is on')+'</div></div>'
+  +'<p class="small">Prices are USGS 2025 averages (2024 for mercury) per kg of the element; gross-weight prices (B, Nb, P, Th) are compared as they stand, though the element itself costs more. Supply concentration is the Herfindahl–Hirschman index of country shares of 2025 world production, from 0 to 10,000; abundance is in the continental crust. <a href="#flagsrc">Where the flags come from</a>.</p>'}
+document.getElementById('filtCtl').addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.f){FIL[t.dataset.f]=t.checked}
+ else if(t.dataset.t){const k=t.dataset.t,r=document.querySelector('#filtCtl input[data-r="'+k+'"]');r.disabled=!t.checked;FIL[k]=t.checked?(k==='hhi'?+r.value:Math.pow(10,+r.value)):null}
+ else if(t.dataset.r){const k=t.dataset.r;document.getElementById('o_'+k).textContent=rOut(k,+t.value);if(FIL[k]!=null)FIL[k]=k==='hhi'?+t.value:Math.pow(10,+t.value)}
+ else return;
+ drawTable()});
+function drawFlags(d){const box=document.getElementById('ionflags');if(!d){box.innerHTML='';return}
+ const f=F.ion[d.el+d.v]||{},c=f.clp||{},e=F.el[d.el]||{},rows=[],nm=ion(d.el,d.v);
+ const nm1=t=>{const n=t[1].split('; ')[0];return n.length>72?n.slice(0,n.lastIndexOf(' ',70))+'…':n};
+ const ents=x=>{const n=x.entries.length,show=x.entries.slice(0,2).map(t=>esc(nm1(t))+' ('+t[0]+')').join(n===2?' and ':', ');return 'CLP Annex VI: '+show+(n>2?' <span title="'+esc(x.entries.slice(2).map(t=>t[0]+' '+t[1]).join('; '))+'">and '+(n-2)+' other entr'+(n===3?'y':'ies')+'</span>':'')};
+ const reach=x=>x.scope==='group'?'for '+esc(nm)+' compounds as a group':x.scope==='oxide'?'including its oxide':'for some compounds only, not its oxide or its compounds as a group';
+ const hz=[];
+ if(c.carc)hz.push('<b>Carcinogen, category '+c.carc.cat+'</b>, '+reach(c.carc)+'. '+ents(c.carc)+'.');
+ if(c.muta)hz.push('<b>Mutagen, category '+c.muta.cat+'</b>, '+reach(c.muta)+'. '+ents(c.muta)+'.');
+ if(c.repr)hz.push('<b>Reproductive toxicant, category '+c.repr.cat+'</b>, '+reach(c.repr)+'. '+ents(c.repr)+'.');
+ if(c.acute)hz.push('<b>'+fatal(c.acute.routes)+'</b> (acute toxicity, category 1 or 2), '+reach(c.acute)+'. '+ents(c.acute)+'.');
+ if(f.iarc)hz.push('<b>IARC Group '+f.iarc.group+'</b> ('+(f.iarc.group==='1'?'carcinogenic':'probably carcinogenic')+' to humans): '+esc(/^[A-Z][a-z]/.test(f.iarc.agent)?f.iarc.agent[0].toLowerCase()+f.iarc.agent.slice(1):f.iarc.agent)+'; IARC Monographs '+esc(f.iarc.ref)+'.');
+ if(f.rohs)hz.push('<b>Restricted under RoHS</b>: at most '+esc(f.rohs.replace(/^.*, /,''))+' by weight in each homogeneous material of electrical and electronic equipment (Directive 2011/65/EU, Annex II). Annex III exempts some uses'+(d.el==='Pb'?', such as lead in glass or ceramic in electronic components, piezoelectric devices included (exemption 7(c)-I)':'')+'.');
+ rows.push(['Hazards',hz.length?hz.join('<br>'):'No harmonised classification at these levels, no IARC Group 1 or 2A agent and no RoHS restriction for '+esc(nm)+'. That is not the same as safe.']);
+ const r=e.radio;
+ if(r&&r.level===2)rows.push(['Radioactivity',r.natural&&r.iso.length?'No stable isotope. It occurs naturally: '+supn(r.iso[0][1])+r.iso[0][0]+' has a half-life of '+yrs(r.iso[0][3])+'.':'No stable isotope, and none long-lived enough to survive from the Earth\'s formation.']);
+ if(r&&r.level===1)rows.push(['Radioactivity','Weakly radioactive: '+r.iso.map(x=>supn(x[1])+x[0]+' makes up '+x[2].toPrecision(2)+'% of natural '+x[0]+' and has a half-life of '+yrs(x[3])).join('; ')+', giving about '+(r.act>=100?Math.round(r.act).toLocaleString('en-GB'):r.act.toPrecision(2))+' Bq per gram of the element.']);
+ const p=e.price;rows.push(['Cost',p?'<b>US$'+money(p.usd_kg).slice(1)+' per kg</b> of '+d.el+(p.gross?' or more':'')+', from the USGS '+p.year+' price for '+esc(p.basis)+(p.as_traded?', quoted as '+esc(p.as_traded):'')+'.'+(p.gross?' That is a gross-weight price, so the element itself costs more.':'')+(p.lab?' That is a laboratory or retail price for small lots; bulk would be cheaper.':''):'USGS gives no price for '+d.el+'.']);
+ const h=e.hhi,ex=[h&&h.withheld.length&&'figures for '+h.withheld.join('; ')+' withheld',h&&h.na.length&&'figures for '+h.na.join('; ')+' not available'].filter(Boolean);
+ rows.push(['Supply',h?'<b>HHI '+h.hhi.toLocaleString('en-GB')+'</b> out of 10,000'+(h.proxy?', which '+esc(h.proxy.replace(/^the /,'is for the '))+'':'')+': '+esc(h.top)+' accounted for '+h.top_share+'% of world '+esc(h.series)+' in 2025 (USGS'+(ex.length?'; '+esc(ex.join('; ')):'')+').':e.hhi_none?esc(e.hhi_none)+'.':'USGS gives no production by country for '+d.el+'.']);
+ const ls=[e.uk&&'UK critical minerals 2024 (as '+esc(e.uk)+')',e.eu&&'EU critical raw materials, Regulation (EU) 2024/1252 (as '+esc(e.eu)+')'].filter(Boolean);
+ rows.push(['Critical lists',ls.length?ls.join('; ')+'.':'On neither the UK 2024 nor the EU 2024 list.']);
+ if(e.abund!=null)rows.push(['Abundance',sig(e.abund)+' mg/kg in the continental crust (CRC Handbook).']);
+ box.innerHTML='<div class="flags"><h3>Hazards, cost and supply</h3><dl>'+rows.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl><p class="small">Hazards are for '+esc(nm)+' and come from regulatory classifications, which are not a risk assessment; cost, supply and abundance are for the element. <a href="#flagsrc">Where these come from</a>.</p></div>'}
+document.getElementById('cands').addEventListener('click',e=>{const b=e.target.closest('button.cmp');if(!b)return;if(host&&D.ions[host].sh.length){CS.H=host;CS.Hi=null}CS.Dk=b.dataset.k;CS.Di=null;drawCalc();goTo('dcalc')});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const VIK=['#001261','#02256d','#02397a','#044d87','#116496','#307da6','#5496b7','#7db0c9','#a7c9da','#cfe0e8','#ece5e0','#ecd1c3','#e1b8a0','#d69f7e','#cc875f','#c27041','#b75a26','#a13c0b','#852206','#6d1007','#590008'];
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -400,6 +529,7 @@ const AUDIT={O:[['s140','Shannon radius + O²⁻ 1.40 Å'],['s1366','Shannon rad
 const QN={ri:'Shannon ionic radius',rc:'Shannon crystal radius',bl:'bond valence length',ms:'measured mean'};
 const QRANGE={ri:[0,2,.005],rc:[.1,2.1,.005],bl:[1,3.6,.005],ms:[1,3.6,.005]};
 const CNS=[2,3,4,5,6,7,8,9,10,11,12];
+const TBL=[document.getElementById('tblh').textContent,document.getElementById('tblp').textContent];
 let an='O',view='ions',mode='s140',qty='ri',cn=null,scn=6,chg=new Set(),target=null,tol=8,host=null,selEl='Mn',selV=null;
 const IONS=Object.values(D.ions);
 const aR=()=>an==='O'?(mode==='s1366'&&view==='audit'?1.366:1.40):ANI[an].r;
@@ -422,11 +552,11 @@ function sizeOf(d,c){
  if(qty==='ri'||qty==='rc'){const s=shPick(d,c);return s?{x:s[2]+(qty==='rc'?.14:0),why:'Shannon '+s[1]+(s[3]?' '+s[3]:'')+(s[4]?' ['+s[4]+']':'')}:null}
  if(qty==='bl'){const q=bvOf(d,an);return q&&knownAt(d,c)?{x:bvL(q,d.v,c),why:'R₀ '+q[0]+' Å, b '+q[1]+' Å'}:null}
  const m=meas(d,an).find(x=>x[0]===c);return m?{x:m[1],why:'mean of '+m[3]+' polyhedra'}:null}
-function sizeEl(el){const cand=[];
- for(const d of IONS){if(d.el!==el||!okCharge(d))continue;const s=sizeOf(d,scn);if(s)cand.push(Object.assign({d},s))}
- if(!cand.length)return null;cand.sort((a,b)=>a.d.v-b.d.v);
- if(target==null)return {cand};
- cand.forEach(k=>k.dp=100*(k.x-target)/target);cand.sort((a,b)=>Math.abs(a.dp)-Math.abs(b.dp));return {cand,best:cand[0]}}
+function sizeEl(el){const cand=[],outs=[];
+ for(const d of IONS){if(d.el!==el||!okCharge(d))continue;const s=sizeOf(d,scn);if(!s)continue;const w=host&&d===D.ions[host]?[]:outWhy(d);if(w.length)outs.push(Object.assign({d,w},s));else cand.push(Object.assign({d},s))}
+ if(!cand.length)return outs.length?{cand,outs}:null;cand.sort((a,b)=>a.d.v-b.d.v);
+ if(target==null)return {cand,outs};
+ cand.forEach(k=>k.dp=100*(k.x-target)/target);cand.sort((a,b)=>Math.abs(a.dp)-Math.abs(b.dp));return {cand,outs,best:cand[0]}}
 
 const pt=document.getElementById('pt');
 function drawTable(){
@@ -443,6 +573,7 @@ function drawTable(){
     const lpI=IONS.filter(d=>d.el===e.s&&d.lp&&okCharge(d)&&meas(d,an).length);if(a&&lpI.length){cls+=' lp';lab+='; includes the lone-pair cation'+(lpI.length>1?'s ':' ')+lpI.map(d=>ion(d.el,d.v)).join(', ')}}
    else{const z=sizeEl(e.s);
     if(!z){cls='none';lab+=': no ion tabulated at CN '+scn}
+    else if(!z.cand.length){cls='out';txt=z.outs.map(k=>SUP[k.d.v]).join(' ');lab+=' at CN '+scn+': ruled out by your filters ('+z.outs.map(k=>ion(k.d.el,k.d.v)+': '+k.w.join(', ')).join('; ')+')'}
     else if(target==null){cls='lit';txt=z.cand.map(k=>SUP[k.d.v]).join(' ');lab+=' at CN '+scn+': '+z.cand.map(k=>ion(k.d.el,k.d.v)+' '+k.x.toFixed(3)+' Å').join(', ')}
     else{const b=z.best,inn=Math.abs(b.dp)<=tol;
      if(inn){const col=vik(.5+.5*b.dp/tol);sty='background:'+col+';color:'+(lum(col)>.28?'#0D1925':'#ECEDEE')}else cls='far';
@@ -462,27 +593,37 @@ function drawKey(){
   const h=host?D.ions[host]:null;
   note.textContent=target==null?'Lit: elements with an ion '+(qty==='ms'?'Gagné measured':qty==='bl'?'known':'Shannon lists')+' at CN '+scn+'. Click one to make it the host, or set a size with the slider.':'Target '+target.toFixed(3)+' Å'+(h?' ('+ion(h.el,h.v)+', '+QN[qty]+' at CN '+scn+')':'')+'. Each number is how far that element\'s closest ion is from it.'}}
 
+let lastHost=null;
 function drawCands(){const box=document.getElementById('cands');if(view!=='size'||target==null){box.innerHTML='';return}
- const all=[];for(const d of IONS){if(!okCharge(d))continue;const s=sizeOf(d,scn);if(!s)continue;const dp=100*(s.x-target)/target;if(Math.abs(dp)<=tol)all.push(Object.assign({d,dp},s))}
+ if(host!==lastHost){lastHost=host;if(host&&D.ions[host].sh.length){CS.H=host;CS.Hi=null;CS.Di=null;drawCalc()}}
+ const all=[],outs=[];for(const d of IONS){if(!okCharge(d))continue;const s=sizeOf(d,scn);if(!s)continue;const dp=100*(s.x-target)/target;if(Math.abs(dp)>tol)continue;const w=outWhy(d);if(w.length&&d!==D.ions[host])outs.push({d,w});else all.push(Object.assign({d,dp},s))}
  const h=host?D.ions[host]:null;
  const near=all.slice().sort((a,b)=>Math.abs(a.dp)-Math.abs(b.dp)).filter(r=>r.d!==h).slice(0,40);
  const big=near.filter(r=>r.dp>0).sort((a,b)=>b.dp-a.dp),same=near.filter(r=>r.dp===0),small=near.filter(r=>r.dp<0).sort((a,b)=>b.dp-a.dp);
  const hr=h&&all.find(r=>r.d===h);const n=all.length-(hr?1:0);
- const cols=h?5:4;
- const row=r=>'<tr'+(r===hr?' class="host"':'')+'><td><b>'+esc(ion(r.d.el,r.d.v))+'</b>'+(r===hr?' <small>host</small>':'')+'</td><td class="n">'+r.x.toFixed(3)+'</td><td class="n">'+(r===hr?'–':fmt(r.dp,1)+'%')+'</td>'+(h?'<td class="n">'+(r===hr?'–':r.d.v===h.v?'same':fmt(r.d.v-h.v,0))+'</td>':'')+'<td><small>'+esc(r.why)+'</small></td></tr>';
+ const cols=h?9:8;
+ const row=r=>{const e=F.el[r.d.el]||{},p=e.price;return '<tr'+(r===hr?' class="host"':'')+'><td><b>'+esc(ion(r.d.el,r.d.v))+'</b>'+(r===hr?' <small>host</small>':'')+'</td><td class="n">'+r.x.toFixed(3)+'</td><td class="n">'+(r===hr?'–':fmt(r.dp,1)+'%')+'</td>'+(h?'<td class="n">'+(r===hr?'–':r.d.v===h.v?'same':fmt(r.d.v-h.v,0))+'</td>':'')+'<td><small>'+esc(r.why)+'</small></td>'
+  +'<td class="n"'+(p?' title="'+esc(p.basis+', USGS '+p.year+(p.gross?'; a gross-weight price, so the element itself costs more':'')+(p.lab?'; a laboratory price':''))+'"':'')+'>'+(p?(p.gross?'≥':'')+money(p.usd_kg):'–')+'</td>'
+  +'<td class="n"'+(e.hhi?' title="'+esc(e.hhi.top+': '+e.hhi.top_share+'% of world '+e.hhi.series+', 2025')+'"':'')+'>'+(e.hhi?e.hhi.hhi:'–')+'</td>'
+  +'<td>'+badges(r.d)+'</td><td>'+(r===hr||!r.d.sh.length?'':'<button class="cmp" data-k="'+IK(r.d)+'">compare</button>')+'</td></tr>'};
  const mid=hr?row(hr):'<tr class="host"><td colspan="'+cols+'"><b>target '+target.toFixed(3)+' Å</b></td></tr>';
  const lab=t=>'<tr class="grp"><td colspan="'+cols+'">'+t+'</td></tr>';
  box.innerHTML='<h3>'+n+' ion'+(n===1?'':'s')+' within ±'+tol+'% of '+(h?esc(ion(h.el,h.v)):target.toFixed(3)+' Å')+' at CN '+scn+'</h3>'
-  +'<div class="scroll"><table><thead><tr><th>Ion</th><th class="n">'+QN[qty]+' (Å)</th><th class="n">difference</th>'+(h?'<th class="n">charge against host</th>':'')+'<th>from</th></tr></thead><tbody>'
+  +'<div class="scroll"><table><thead><tr><th>Ion</th><th class="n">'+QN[qty]+' (Å)</th><th class="n">difference</th>'+(h?'<th class="n">charge against host</th>':'')+'<th>from</th><th class="n">US$ per kg</th><th class="n">supply HHI</th><th>flags</th><th></th></tr></thead><tbody>'
   +(big.length?lab('larger, largest first'):'')+big.map(row).join('')+mid+same.map(row).join('')+(small.length?lab('smaller'):'')+small.map(row).join('')
   +'</tbody></table></div>'+(n>40?'<p class="small">The 40 closest of '+n+' are listed.</p>':'')
-  +'<p class="small">Same coordination number, same measure of size. Size is only the first filter: charge, site preference and the host\'s chemistry decide the rest.</p>'}
+  +(outs.length?'<p class="outs">Also within ±'+tol+'% but ruled out by your filters: '+outs.slice(0,40).map(o=>'<b>'+esc(ion(o.d.el,o.d.v))+'</b> ('+esc(o.w.join(', '))+')').join(', ')+(outs.length>40?' and '+(outs.length-40)+' more':'')+'.</p>':'')
+  +'<p class="small">Same coordination number, same measure of size. Size is only the first filter: charge, site preference and the host\'s chemistry decide the rest. Cost and supply are for the element; the flags are explained under <a href="#flagsrc">How it works</a>.</p>'}
 
 function radios(id,name,opts,cur){document.getElementById(id).innerHTML=opts.map(([k,l,dis])=>'<label'+(dis?' title="'+esc(dis)+'"':'')+'><input type="radio" name="'+name+'" value="'+k+'"'+(String(k)===String(cur)?' checked':'')+(dis?' disabled':'')+'> '+l+'</label>').join('')}
 function drawCtl(){
- const hasM=MEASURED.has(an);if(!hasM&&view==='audit')view='size';if(!hasM&&qty==='ms')qty='ri';
+ const hasM=MEASURED.has(an);if(!hasM&&view==='audit')view='ions';if(!hasM&&qty==='ms')qty='ri';
  radios('anion','an',D.anions.map(a=>[a.s,ANAME[a.s]]),an);
- radios('view','view',[['ions','Ions'],['audit','How far predictions miss',hasM?'':'Gagné measured bond lengths to O and N only'],['size','Find an ion of a given size']],view);
+ if(view!=='size')radios('view','view',[['ions','Ions'],['audit','How far predictions miss',hasM?'':'Gagné measured bond lengths to O and N only']],view);
+ document.getElementById('viewRow').hidden=view==='size';document.getElementById('filtCtl').hidden=view!=='size';
+ document.getElementById('tblh').textContent=view==='size'?'Ions of a given size, minus what you rule out':TBL[0];
+ document.getElementById('tblp').textContent=view==='size'?'Click a host ion, or set a size with the slider. Ions within the tolerance are coloured by how much bigger (red) or smaller (blue) they are and listed below the table; anything your filters rule out is dimmed and left off the list.':TBL[1];
+ if(view==='size'&&!document.getElementById('filtCtl').innerHTML)drawFilters();
  document.getElementById('auditCtl').hidden=view!=='audit';document.getElementById('sizeCtl').hidden=view!=='size';document.getElementById('sliders').hidden=view!=='size';
  if(view==='audit'){const ms=AUDIT[an];if(!ms.some(m=>m[0]===mode))mode=ms[0][0];radios('modes','mode',ms,mode)}
  else radios('qty','qty',[['ri',QN.ri],['rc',QN.rc],['bl','Bond length to '+ANAME[an]+', by bond valence'],['ms','Measured bond length to '+ANAME[an],hasM?'':'Gagné measured bond lengths to O and N only']],qty);
@@ -520,12 +661,12 @@ pt.addEventListener('keydown',ev=>{const k={ArrowLeft:[0,-1],ArrowRight:[0,1],Ar
 const svg=document.getElementById('svg');
 function ionsOf(el){return IONS.filter(d=>d.el===el).sort((a,b)=>a.v-b.v)}
 function drawIon(){
- if(selEl==null){document.getElementById('ionh').textContent='Pick an element in the table to open it here';['chips','ionwarn','rows','rec','bvsets'].forEach(i=>document.getElementById(i).innerHTML='');document.getElementById('bvnote').textContent='';svg.innerHTML='';drawIon._d=null;return}
+ if(selEl==null){document.getElementById('ionh').textContent='Pick an element in the table to open it here';['chips','ionwarn','rows','rec','bvsets','ionflags'].forEach(i=>document.getElementById(i).innerHTML='');document.getElementById('bvnote').textContent='';svg.innerHTML='';drawIon._d=null;return}
  const list=ionsOf(selEl);if(!list.length)return;
  const tot=x=>meas(x,an).reduce((s,m)=>s+m[3],0);
  if(selV==null||!list.some(d=>d.v===selV)){selV=(list.slice().sort((a,b)=>tot(b)-tot(a)||b.m.reduce((s,x)=>s+x[3],0)-a.m.reduce((s,x)=>s+x[3],0))[0]).v}
  const d=list.find(x=>x.v===selV);const O=aR();const Ot=(Math.round(O*1000)%10===0?O.toFixed(2):O.toFixed(3));const M=meas(d,an);const bv=bvOf(d,an);
- document.getElementById('ionh').textContent=ion(d.el,d.v)+' bonded to '+ANAME[an];
+ document.getElementById('ionh').textContent=ion(d.el,d.v)+' bonded to '+ANAME[an];drawFlags(d);
  document.getElementById('chips').innerHTML=list.map(x=>'<button aria-pressed="'+(x.v===selV)+'" data-v="'+x.v+'">'+ion(x.el,x.v)+'</button>').join('');
  document.getElementById('ionwarn').innerHTML=(d.lp?'<div class="warn">Lone-pair cation. Its short bonds are well described; once the long contacts on the lone-pair side are counted, no single radius or regular polyhedron fits it.</div>':'')+(M.length?'':'<div class="warn">'+(MEASURED.has(an)?'Gagné measured no '+esc(ion(d.el,d.v))+'–'+an+' polyhedra':'Gagné\'s surveys cover bonds to O and N only')+', so only Shannon\'s radii'+(bv?' and the bond valence prediction':'')+' are shown.</div>');
  const SRC={Gagne2015:'Gagné and Hawthorne (2015)',Gagne2021:'Gagné (2021)',Brown_2020:'Brown\'s bvparm2020',ChenAdams2017_softNC1:'Chen and Adams (2017)',GilsonBurns2021:'Gilson and Burns (2021)',Brown_2009_Table2_ref54:'Brown (2009)'};
@@ -656,7 +797,7 @@ const IDEAS=[['An ion page for every cation','The ion panel, with its own addres
 ['Downloads and citation','Versioned CSV and JSON with a DOI for each release, a cite-this box, and sources at every value. Cookie-free visitor counts from day one.']];
 document.getElementById('ideas').innerHTML=IDEAS.map(i=>'<div><h3>'+esc(i[0])+'</h3><p>'+esc(i[1])+'</p></div>').join('');
 
-const REFS=['R. D. Shannon, Acta Cryst. A32 (1976) 751–767, doi:10.1107/S0567739476001551.','F. C. Hawthorne and O. C. Gagné, Acta Cryst. B80 (2024) 326–339, doi:10.1107/S2052520624005080 (CC BY).','O. C. Gagné and F. C. Hawthorne, Acta Cryst. B71 (2015) 562–578; B72 (2016) 602–625; B74 (2018) 63–78 and 79–96; IUCrJ 7 (2020) 581–629. O. C. Gagné, Acta Cryst. B74 (2018) 49–62.','O. C. Gagné, Chem. Sci. 12 (2021) 4599–4622, doi:10.1039/D0SC06028C (Table 1).','I. D. Brown, bvparm2020.cif, International Union of Crystallography (iucr.org/resources/data/datasets/bond-valence-parameters). Copyright I. D. Brown; used and redistributed here without fee for non-profit purposes under his notice, which the repository reproduces with the changes made: one row read as Pm³⁺–I rather than Pm³⁺–Cl, only rows at each anion\'s usual charge kept, and notes reworded. N. E. Brese and M. O\'Keeffe, Acta Cryst. B47 (1991) 192–197.','H. Chen and S. Adams, IUCrJ 4 (2017) 614–625.','I. D. Brown and D. Altermatt, Acta Cryst. B41 (1985) 244–247. Other bond valence parameters in the calculator: as cited in bvparm2020 (hover over a source).','V. M. Goldschmidt, Naturwissenschaften 14 (1926) 477–485.','C. J. Bartel, C. Sutton, B. R. Goldsmith, R. Ouyang, C. B. Musgrave, L. M. Ghiringhelli and M. Scheffler, Sci. Adv. 5 (2019) eaav0693, doi:10.1126/sciadv.aav0693.','Supporting information of the five Gagné and Gagné and Hawthorne papers: raw bond lengths per polyhedron (journals.iucr.org).','Eir 2.0.51, Data folder (github.com/SuperBladesman/Eir, doi:10.5281/zenodo.24755882); Eir 2.0.50 for the before; mendeleev 1.4.0; pymatgen 2026.10.24; pyrolite 0.3.9; github.com/prtkm/ionic-radii.','Colour: F. Crameri, Scientific colour maps, Zenodo (2018), doi:10.5281/zenodo.1243862; Geosci. Model Dev. 11 (2018) 2541–2562; F. Crameri, G. E. Shephard and P. J. Heron, Nat. Commun. 11 (2020) 5444. Vik and batlow, v8.0.'];
+const REFS=['R. D. Shannon, Acta Cryst. A32 (1976) 751–767, doi:10.1107/S0567739476001551.','F. C. Hawthorne and O. C. Gagné, Acta Cryst. B80 (2024) 326–339, doi:10.1107/S2052520624005080 (CC BY).','O. C. Gagné and F. C. Hawthorne, Acta Cryst. B71 (2015) 562–578; B72 (2016) 602–625; B74 (2018) 63–78 and 79–96; IUCrJ 7 (2020) 581–629. O. C. Gagné, Acta Cryst. B74 (2018) 49–62.','O. C. Gagné, Chem. Sci. 12 (2021) 4599–4622, doi:10.1039/D0SC06028C (Table 1).','I. D. Brown, bvparm2020.cif, International Union of Crystallography (iucr.org/resources/data/datasets/bond-valence-parameters). Copyright I. D. Brown; used and redistributed here without fee for non-profit purposes under his notice, which the repository reproduces with the changes made: one row read as Pm³⁺–I rather than Pm³⁺–Cl, only rows at each anion\'s usual charge kept, and notes reworded. N. E. Brese and M. O\'Keeffe, Acta Cryst. B47 (1991) 192–197.','H. Chen and S. Adams, IUCrJ 4 (2017) 614–625.','I. D. Brown and D. Altermatt, Acta Cryst. B41 (1985) 244–247. Other bond valence parameters in the calculator: as cited in bvparm2020 (hover over a source).','V. M. Goldschmidt, Naturwissenschaften 14 (1926) 477–485.','C. J. Bartel, C. Sutton, B. R. Goldsmith, R. Ouyang, C. B. Musgrave, L. M. Ghiringhelli and M. Scheffler, Sci. Adv. 5 (2019) eaav0693, doi:10.1126/sciadv.aav0693.','Supporting information of the five Gagné and Gagné and Hawthorne papers: raw bond lengths per polyhedron (journals.iucr.org).','Eir 2.0.51, Data folder (github.com/SuperBladesman/Eir, doi:10.5281/zenodo.24755882); Eir 2.0.50 for the before; mendeleev 1.4.0; pymatgen 2026.10.24; pyrolite 0.3.9; github.com/prtkm/ionic-radii.','Colour: F. Crameri, Scientific colour maps, Zenodo (2018), doi:10.5281/zenodo.1243862; Geosci. Model Dev. 11 (2018) 2541–2562; F. Crameri, G. E. Shephard and P. J. Heron, Nat. Commun. 11 (2020) 5444. Vik and batlow, v8.0.','U.S. Geological Survey, Mineral Commodity Summaries 2026, doi:10.3133/mcs2026; data release, doi:10.5066/P1WKQ63T (public domain). Prices and world production behind the cost and supply flags.','Regulation (EC) No 1272/2008 (CLP), Annex VI, Table 3, as amended to its 23rd adaptation to technical progress; entries found with ECHA\'s unofficial table of Annex VI (ATP23).','IARC Monographs on the Identification of Carcinogenic Hazards to Humans, list of classifications, monographs.iarc.who.int (read 7 December 2026).','Directive 2011/65/EU (RoHS), Annex II as amended by Commission Delegated Directive (EU) 2015/863, and Annex III.','F. G. Kondev, M. Wang, W. J. Huang, S. Naimi and G. Audi, Chin. Phys. C 45 (2021) 030001 (NUBASE2020), and W. M. Haynes (ed.), CRC Handbook of Chemistry and Physics, 95th edn (CRC Press, 2014), both as given in the mendeleev Python package.','G. Mudd et al., UK 2024 Criticality Assessment, British Geological Survey Open Report OR/24/047 (2024).','Regulation (EU) 2024/1252 (Critical Raw Materials Act), Annex II.'];
 document.getElementById('refs').innerHTML=REFS.map(r=>'<li>'+esc(r)+'</li>').join('');
 
 drawCtl();drawTable();drawIon();
@@ -681,12 +822,16 @@ const pl=(n,a,b)=>n+' '+(n===1?a:b);
 const XN={S:'sulfide',Se:'selenide',Te:'telluride'};
 const R3=v=>(+v).toFixed(3);
 const RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TABS=['lookup','calculators','findings','how'];
+const TABS=['lookup','dopant','calculators','findings','how'],SHARED=['tablesec','ion'];
+function place(t){const slot=document.getElementById(t==='dopant'?'dslot':'lookup');for(const id of SHARED){const x=document.getElementById(id);if(x.parentNode!==slot)slot.appendChild(x)}}
 const tabOf=el=>{const t=el&&el.closest('.tab');return t?t.id:null};
-function showTab(id){for(const t of TABS){document.getElementById(t).hidden=t!==id;const a=document.getElementById('t-'+t);if(t===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}}
+function showTab(id){for(const t of TABS){document.getElementById(t).hidden=t!==id;const a=document.getElementById('t-'+t);if(t===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}
+ if(id==='lookup'||id==='dopant'){place(id);if(id==='dopant'&&view!=='size')lookView=view;const want=id==='dopant'?'size':(view==='size'?lookView:view);if(want!==view){view=want;redraw()}}}
+let lookView='ions';
 const barTop=()=>document.querySelector('header.band').offsetHeight;
-const goTo=id=>{const el=document.getElementById(id),t=tabOf(el);if(t&&document.getElementById(t).hidden)showTab(t);if(location.hash!=='#'+id)history.pushState(null,'','#'+id);el.scrollIntoView({behavior:RED?'auto':'smooth',block:'start'})};
-function route(first){const h=decodeURIComponent(location.hash.slice(1)),el=h?document.getElementById(h):null,t=TABS.includes(h)?h:(tabOf(el)||'lookup');showTab(t);if(TABS.includes(h)){if(!first||h!=='lookup')scrollTo({top:Math.min(scrollY,barTop())})}else if(el)el.scrollIntoView({block:'start'})}
+const tabFor=el=>el&&el.closest('#tablesec,#ion')?(view==='size'?'dopant':'lookup'):tabOf(el);
+const goTo=id=>{const el=document.getElementById(id),t=tabFor(el);if(t&&document.getElementById(t).hidden)showTab(t);if(location.hash!=='#'+id)history.pushState(null,'','#'+id);el.scrollIntoView({behavior:RED?'auto':'smooth',block:'start'})};
+function route(first){const h=decodeURIComponent(location.hash.slice(1)),el=h?document.getElementById(h):null,t=TABS.includes(h)?h:(tabFor(el)||'lookup');showTab(t);if(TABS.includes(h)){if(!first||h!=='lookup')scrollTo({top:Math.min(scrollY,barTop())})}else if(el)el.scrollIntoView({block:'start'})}
 document.getElementById('tabs').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const t=a.getAttribute('href').slice(1);showTab(t);if(location.hash!=='#'+t)history.pushState(null,'','#'+t);if(scrollY>barTop())scrollTo({top:barTop()})});
 addEventListener('popstate',()=>route(false));
 const PVX=['O','F','Cl','Br','I','S','Se','Te'];
@@ -786,15 +931,16 @@ function bsHTML(){
   +'<p class="small">One site only. For whole structures, with every site, the global instability index and the checks around them, use <a href="https://github.com/SuperBladesman/Eir">Eir</a>.</p></div>';
  return h}
 
-const cpanel=document.getElementById('cpanel');
-function drawCalc(){
+const cpanel=document.getElementById('cpanel'),dpanel=document.getElementById('dpanel');
+function drawCalc(){if(CS.tab==='dp')CS.tab='pv';
  document.querySelectorAll('#ctab button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===CS.tab)));
- cpanel.innerHTML=CS.tab==='pv'?pvHTML():CS.tab==='dp'?dpHTML():bsHTML()}
+ cpanel.innerHTML=CS.tab==='pv'?pvHTML():bsHTML();dpanel.innerHTML=dpHTML()}
 document.getElementById('ctab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;CS.tab=b.dataset.k;drawCalc()});
-cpanel.addEventListener('change',e=>{const t=e.target,v=t.value;
+function calcChange(e){const t=e.target,v=t.value;
  const set={pvA:()=>{CS.A=v;CS.Ai=null},pvAi:()=>CS.Ai=v===''?null:v,pvB:()=>{CS.B=v;CS.Bi=null},pvBi:()=>CS.Bi=v===''?null:v,pvX:()=>CS.X=v,pvO:()=>CS.ox=v,
   dpH:()=>{CS.H=v;CS.Hi=null;CS.Di=null},dpHi:()=>{CS.Hi=v===''?null:v;CS.Di=null},dpD:()=>{CS.Dk=v;CS.Di=null},dpDi:()=>CS.Di=v,bsS:()=>CS.S=v,bsX:()=>CS.SX=v}[t.id];
- if(set){set();const id=t.id;drawCalc();document.getElementById(id)?.focus()}});
+ if(set){set();const id=t.id;drawCalc();document.getElementById(id)?.focus()}}
+cpanel.addEventListener('change',calcChange);dpanel.addEventListener('change',calcChange);
 let bsT=null;
 cpanel.addEventListener('input',e=>{if(e.target.id!=='bsL')return;CS.bonds=e.target.value;clearTimeout(bsT);bsT=setTimeout(()=>{const ta=document.getElementById('bsL'),a=ta.selectionStart,b=ta.selectionEnd;drawCalc();const n=document.getElementById('bsL');n.focus();n.setSelectionRange(a,b)},350)});
 drawCalc();
