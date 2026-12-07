@@ -30,6 +30,24 @@
 @font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Find a dopant on a wide screen: size controls left, table centre, filters right */
+.tlay>#filtCtl{margin:-8px 0 14px}
+@media (min-width:1480px){
+#dopant .tlay{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,2.3fr) minmax(300px,1fr);grid-template-areas:"a t f";gap:0 22px;align-items:start;margin-top:16px}
+#dopant #ctlA{grid-area:a}#dopant .tmain{grid-area:t}#dopant #filtCtl{grid-area:f}
+#dopant #ctlA,#dopant #filtCtl{margin:0;padding:14px 14px 16px;background:var(--band);border:1px solid var(--div);border-radius:12px;gap:10px}
+#dopant .tlay .row{gap:6px}
+#dopant .tlay .row>.rl{flex-basis:100%;min-width:0;font-size:13.5px}
+#dopant .tlay .row>.rl:empty{display:none}
+#dopant .tlay .row .modes label{min-height:36px;padding:5px 11px;font-size:14px}
+#dopant .tlay .row .chips button{min-height:34px;min-width:40px;padding:3px 8px}
+#dopant .tlay .sl input[type=range],#dopant .filt input[type=range]{flex:1 1 120px;width:auto;min-width:110px}
+#dopant .tlay .sl output{min-width:4.6em}
+#dopant .filt .ck label,#dopant .filt label.tg{min-height:32px;padding:3px 10px;font-size:13.5px}
+#dopant .filt>p.small{margin:4px 0 0;font-size:12.5px}
+#dopant .tmain .key{margin-top:10px}
+}
 </style>
 <style>
 /* VOICE work: an audit for a crystallographer, graphics-desk calm, every number traceable
@@ -95,7 +113,7 @@ details[open]>summary{margin-bottom:6px}
 details p{font-size:15.5px}
 .scroll{overflow-x:auto}
 .pt{display:grid;grid-template-columns:repeat(18,minmax(36px,1fr));gap:3px;min-width:690px}
-.pt button{aspect-ratio:1/1.02;border:0;border-radius:4px;padding:2px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;transition:transform .15s}
+.pt button{aspect-ratio:auto;min-height:max(36.2px,calc((100cqi - 51px)/18*1.02));border:0;border-radius:4px;padding:2px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;transition:transform .15s}
 .pt button b{font-size:clamp(13px,1.45cqi,22px)}
 .pt button i{font-style:normal;font-size:clamp(11px,1cqi,16px);font-variant-numeric:tabular-nums}
 .pt button.none{background:transparent;border:1px dashed var(--rule);color:var(--quiet);cursor:default}
@@ -195,7 +213,7 @@ footer .wrap{border-top:1px solid var(--div);padding-top:14px}
 @media (max-width:370px){.tabs{padding:0 4px}.tabs a{padding:9px 6px 6px;font-size:14px}}
 #cands table{min-width:900px}
 .tabs a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--acc)}
-.pt button.out{background:transparent;border:1px dotted var(--quiet);color:var(--quiet);opacity:.55}
+.pt button.out{margin:0;background:transparent;border:1px dotted var(--quiet);color:var(--quiet);opacity:.55}
 .filt{display:grid;gap:6px;margin-top:6px;padding-top:12px;border-top:1px solid var(--div)}
 .filt .ck{display:flex;flex-wrap:wrap;gap:6px}
 .filt .ck label,.filt label.tg{display:flex;align-items:center;gap:7px;min-height:36px;padding:4px 12px;border:1px solid var(--rule);border-radius:18px;font-size:14px;color:var(--ink);cursor:pointer}
@@ -246,7 +264,8 @@ header.band h1{max-width:32ch;font-size:clamp(30px,3.6vw,44px)}
 <p><b>How far predictions miss</b> compares two ways of predicting a bond length with the mean Gagné measured, for bonds to O²⁻ or N³⁻: Shannon's cation radius plus an anion radius, and a bond valence calculation for a regular polyhedron. Each number is the average gap for that element's cations, weighted by how many polyhedra were measured. Blue means the prediction is too short, red too long. A ringed cell includes a lone-pair cation, such as Sn²⁺, Pb²⁺ or Bi³⁺, whose lopsided polyhedra no single radius describes well. Choose a charge to see it on its own.</p>
 <p>Under <b>Find a dopant</b>, the table finds ions of a given size, a first pass at choosing a dopant. Pick a coordination number and a measure of size, then click a host ion or set a size with the slider, and rule out what you can't use with the filters. Ions within the tolerance are coloured by how much bigger (red) or smaller (blue) they are and listed below the table, largest at the top. Ions are only compared at the same coordination number and on the same measure. Size is only the first filter: charge, site preference and the host's chemistry decide the rest.</p>
 </details>
-<div class="ctl">
+<div class="tlay">
+<div class="ctl" id="ctlA">
 <div class="row"><span class="rl" id="anl">Bonded to</span><div class="modes" id="anion" role="radiogroup" aria-labelledby="anl"></div></div>
 <div class="row" id="viewRow"><span class="rl" id="vwl">Show</span><div class="modes" id="view" role="radiogroup" aria-labelledby="vwl"></div></div>
 <div class="row" id="auditCtl"><span class="rl" id="pdl">Prediction</span><div class="modes" id="modes" role="radiogroup" aria-labelledby="pdl"></div></div>
@@ -254,10 +273,13 @@ header.band h1{max-width:32ch;font-size:clamp(30px,3.6vw,44px)}
 <div class="row"><span class="rl" id="cnl">Coordination</span><div class="chips" id="cns" role="group" aria-labelledby="cnl"></div></div>
 <div class="row"><span class="rl" id="chl">Charge</span><div class="chips" id="chg" role="group" aria-labelledby="chl"></div></div>
 <div class="row sl" id="sliders"><label class="rl" for="tgt">Target</label><input type="range" id="tgt" min="0" max="2" step="0.005" value="0.6"><output id="tgto" for="tgt"></output><label class="rl" for="tol">within</label><input type="range" id="tol" min="1" max="20" step="1" value="8"><output id="tolo" for="tol"></output><button id="clr" type="button">Clear target</button></div>
-<div class="filt" id="filtCtl" hidden></div>
 </div>
+<div class="filt" id="filtCtl" hidden></div>
+<div class="tmain">
 <div class="scroll ptw"><div class="pt" id="pt" aria-label="Periodic table of cations"></div></div>
 <div class="key"><div id="rampbox"><canvas class="ramp" id="ramp" width="360" height="12" aria-hidden="true"></canvas><div id="keylab"></div></div><span id="modenote"></span></div>
+</div>
+</div>
 <div id="cands" aria-live="polite"></div>
 <p class="small">Data: <a href="https://doi.org/10.5281/zenodo.24755882">Eir 2.0.51</a>, which includes the fixes described under <a href="#findings">Findings</a>.</p>
 </div></section>
