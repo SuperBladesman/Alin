@@ -6,13 +6,12 @@ Open it at **https://superbladesman.github.io/Alin/**
 
 Alin compares Shannon's 1976 effective ionic radii, the bond valence model and Gagné's measured bond lengths, ion by ion, and says where each one holds up. Short version: the radii Shannon marked as most reliable still match measured bond lengths to within 0.3%. Most of the error people see comes from adding 1.40 Å for oxygen, when the measurements imply about 1.37.
 
-On the page:
+The page has four tabs:
 
-- **A periodic table explorer.** Pick an element and an anion to see what is known about each of its ions: measured mean bond lengths, Shannon's radii with his flags, and the bond length a regular polyhedron would have by bond valence.
-- **Every published bond valence parameter set** for each cation–anion pair, with the one Eir uses marked.
-- **Calculators that say what they used:** tolerance factors and the octahedral factor, dopant size mismatch, and a bond valence sum for one site. Each shows the radii, flags and parameters behind its answer, and refuses a coordination number Shannon didn't list rather than borrowing a nearby one.
-- **Three short tours:** why Co³⁺ in oxides measures low spin, why Se⁴⁺ has no single radius, and how little the oxygen radius moves a tolerance factor.
-- **An audit of the reference data,** including four copies of Shannon's table that software commonly imports, and the errors it found and fixed in [Eir](https://github.com/SuperBladesman/Eir).
+- **Look up.** A periodic table explorer. Pick an element and an anion to see what is known about each of its ions: measured mean bond lengths, Shannon's radii with his flags, the bond length a regular polyhedron would have by bond valence, and every published bond valence parameter set for the pair, with the one Eir uses marked. Each ion panel recommends a bond length and a radius at the coordination you choose, and says why, or why no single value will do.
+- **Calculators** that say what they used: tolerance factors and the octahedral factor, dopant size mismatch, and a bond valence sum for one site. Each shows the radii, flags and parameters behind its answer, and refuses a coordination number Shannon didn't list rather than borrowing a nearby one.
+- **Findings.** An audit of the reference data, including four copies of Shannon's table that software commonly imports and the errors it found and fixed in [Eir](https://github.com/SuperBladesman/Eir), with three short tours: why Co³⁺ in oxides measures low spin, why Se⁴⁺ has no single radius, and how little the oxygen radius moves a tolerance factor.
+- **How it works.** The rules behind each recommended value, the method and sources, and the data downloads.
 
 Alin is a companion to Eir, which checks whole crystal structures. Alin is for one ion or one site at a time.
 

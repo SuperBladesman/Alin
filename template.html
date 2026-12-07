@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alin: Shannon's ionic radii, checked</title>
-<meta name="description" content="Shannon's 1976 ionic radii checked against measured bond lengths, with calculators that say what they used. Open source, no cookies.">
+<title>Alin: ionic radii and bond lengths, which value to use and why</title>
+<meta name="description" content="Look up Shannon's ionic radii, measured bond lengths and bond valence parameters for every cation in Shannon's table, with a recommended value and the reason for it, and calculators that say what they used. Open source, no cookies.">
 <link rel="canonical" href="https://superbladesman.github.io/Alin/">
 <link rel="alternate" type="text/html" href="values.html" title="Every recommended value as plain tables, no JavaScript">
 <link rel="alternate" type="text/csv" href="data/recommended.csv" title="Every recommended value as CSV">
@@ -187,21 +187,40 @@ footer .wrap{border-top:1px solid var(--div);padding-top:14px}
 .rech{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.rech h3{font-size:17px;margin:0}.rech .chips{margin:0}
 .recg{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:10px 28px;margin-top:8px}
 .recg b{display:block;font-size:clamp(22px,2.4vw,28px);color:var(--ink);font-variant-numeric:tabular-nums}.recg p{margin:4px 0 0;font-size:14.5px}.rec>p.small{margin-top:12px}.recl{color:var(--lab);font-size:14px}
+.tabs{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px)}
+.tabs .wrap{display:flex;flex-wrap:wrap;gap:0 6px}
+.tabs a{display:block;padding:13px 14px 10px;color:var(--lab);text-decoration:none;font-weight:600;font-size:16px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a:hover{color:var(--ink)}
+@media (max-width:560px){.tabs{padding:0 8px}.tabs .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.tabs a{padding:12px 9px 9px;font-size:15px;white-space:nowrap}}
+@media (max-width:370px){.tabs{padding:0 4px}.tabs a{padding:12px 5px 9px;font-size:14px}}
+.tabs a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+.teaser{color:var(--lab);font-size:16px;max-width:72ch;margin-top:12px}
+header.band{padding-bottom:clamp(10px,1.4vw,16px)}
+header.band h1{max-width:32ch;font-size:clamp(30px,3.6vw,44px)}
+.tab .wrap,footer .wrap{max-width:1640px}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
+<header class="band"><div class="wrap wide">
 <p class="kick">Alin</p>
-<h1>Shannon's ionic radii, checked against measured bond lengths</h1>
-<p class="lede">Shannon's 1976 radii hold up well. The ones he marked as most reliable still match today's measured bond lengths to within 0.3%. What makes sums run long, by about 1.3%, is the habit of adding 1.40 Å for oxygen. The same checks found and fixed errors in Eir's own reference data.</p>
+<h1>Ionic radii and bond lengths: which value to use, and why</h1>
+<p class="lede">Pick an element and a charge to see Shannon's radii, the bond lengths Gagné measured in oxides and nitrides, and the bond valence parameters <a href="https://github.com/SuperBladesman/Eir">Eir</a> uses, with a recommended value at each coordination number.</p>
+<p class="teaser">Shannon's radii hold up well; what makes sums run long, by about 1.3%, is the habit of adding 1.40 Å for oxygen. <a href="#findings">See the findings</a>.</p>
 <noscript><p class="lede">The periodic table, ion panels and calculators need JavaScript. Every value the ion panels recommend is also in <a href="values.html">plain tables</a> and a <a href="data/recommended.csv">CSV file</a>.</p></noscript>
-<div class="figs" id="figs"></div>
 </div></header>
+<nav class="tabs" id="tabs" aria-label="Sections"><div class="wrap wide">
+<a href="#lookup" id="t-lookup">Look up</a>
+<a href="#calculators" id="t-calculators">Calculators</a>
+<a href="#findings" id="t-findings">Findings</a>
+<a href="#how" id="t-how">How it works</a>
+</div></nav>
 
-<section class="band" style="padding-top:0"><div class="wrap wide">
+<div class="tab" id="lookup" role="tabpanel" aria-labelledby="t-lookup">
+<section class="band" style="padding-top:20px"><div class="wrap wide">
 <h2>Every cation: what is known, how predictions compare, and which ions fit</h2>
-<p>At rest, each cell lists the charges an element has data for. Choose a coordination number to see which of those ions are known there. Click an element to open its radii, measured bond lengths and bond valence parameters below; click it again to close it.</p>
-<details><summary>The two coloured views</summary>
+<p>Click an element to open its radii, measured bond lengths and bond valence parameters below; click it again to close it.</p>
+<details><summary>Reading the table, and the two coloured views</summary>
+<p>At rest, each cell lists the charges an element has data for. Choose a coordination number to see which of those ions are known there.</p>
 <p><b>How far predictions miss</b> compares two ways of predicting a bond length with the mean Gagné measured, for bonds to O²⁻ or N³⁻: Shannon's cation radius plus an anion radius, and a bond valence calculation for a regular polyhedron. Each number is the average gap for that element's cations, weighted by how many polyhedra were measured. Blue means the prediction is too short, red too long. A ringed cell includes a lone-pair cation, such as Sn²⁺, Pb²⁺ or Bi³⁺, whose lopsided polyhedra no single radius describes well. Choose a charge to see it on its own.</p>
 <p><b>Find an ion of a given size</b> is a first pass at choosing a dopant. Pick a coordination number and a measure of size, then click a host ion or set a size with the slider. Ions within the tolerance are coloured by how much bigger (red) or smaller (blue) they are and listed below the table, largest at the top. Ions are only compared at the same coordination number and on the same measure. Size is only the first filter: charge, site preference and the host's chemistry decide the rest.</p>
 </details>
@@ -217,7 +236,7 @@ footer .wrap{border-top:1px solid var(--div);padding-top:14px}
 <div class="scroll ptw"><div class="pt" id="pt" aria-label="Periodic table of cations"></div></div>
 <div class="key"><div id="rampbox"><canvas class="ramp" id="ramp" width="360" height="12" aria-hidden="true"></canvas><div id="keylab"></div></div><span id="modenote"></span></div>
 <div id="cands" aria-live="polite"></div>
-<p class="small">Data: <a href="https://doi.org/10.5281/zenodo.24755882">Eir 2.0.51</a>, which includes the fixes described further down.</p>
+<p class="small">Data: <a href="https://doi.org/10.5281/zenodo.24755882">Eir 2.0.51</a>, which includes the fixes described under <a href="#findings">Findings</a>.</p>
 </div></section>
 
 <section class="band alt" id="ion"><div class="wrap wide">
@@ -231,8 +250,26 @@ footer .wrap{border-top:1px solid var(--div);padding-top:14px}
 <div><div class="scroll"><table id="rows"></table></div><p class="small" id="rowsnote"></p><div id="bvsets"></div></div>
 </div>
 </div></section>
+</div>
 
-<section class="band"><div class="wrap two">
+<div class="tab" id="calculators" role="tabpanel" aria-labelledby="t-calculators">
+<section class="band" id="calc"><div class="wrap">
+<h2>Calculators that say what they used</h2>
+<p class="lede">Each answer comes with the radii, flags and anion radius behind it. Ask for a coordination number Shannon didn't list and the calculator says so, rather than borrowing a nearby one.</p>
+<details class="terms"><summary>Terms used here</summary><p><b>CN</b>, coordination number: how many anions surround the cation. Shannon writes it in Roman numerals (XII is 12) and marks square-planar and pyramidal shapes. <b>Flags</b>: Shannon's note on how he got each radius; starred ones are his most reliable. <b>v.u.</b>, valence units: the share of a cation's charge each bond carries, so a cation's bonds should add up to its charge. <b>R₀ and b</b>: the two constants fitted for each cation–anion pair in the bond valence formula. Older sets fix b at 0.37 Å.</p></details>
+<div class="chips" id="ctab" aria-label="Calculator"><button aria-pressed="true" data-k="pv">Perovskite factors</button><button aria-pressed="false" data-k="dp">Dopant size</button><button aria-pressed="false" data-k="bs">Bond valence sum, one site</button></div>
+<div id="cpanel"></div>
+</div></section>
+</div>
+
+<div class="tab" id="findings" role="tabpanel" aria-labelledby="t-findings">
+<section class="band"><div class="wrap">
+<h2>Shannon's ionic radii, checked against measured bond lengths</h2>
+<p class="lede">Shannon's 1976 radii hold up well. The ones he marked as most reliable still match today's measured bond lengths to within 0.3%. What makes sums run long, by about 1.3%, is the habit of adding 1.40 Å for oxygen. The same checks found and fixed errors in Eir's own reference data.</p>
+<div class="figs" id="figs"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
 <div>
 <h2>Shannon told you which radii to trust</h2>
 <p>Shannon flagged each radius with how he got it. The flags still work. The radii he starred, or took from his plots of cell volume, sit within 0.3% of the measured bond lengths; the estimated and calculated ones within about 1 to 1.3%.</p>
@@ -245,7 +282,7 @@ footer .wrap{border-top:1px solid var(--div);padding-top:14px}
 <div class="bars" id="flags"></div>
 </div></section>
 
-<section class="band alt"><div class="wrap two">
+<section class="band"><div class="wrap two">
 <div>
 <h2>Oxygen is about 1.37 Å, not 1.40</h2>
 <p>Take Shannon's cation radius away from each measured bond length and what's left is the oxygen radius the data imply: 1.371 Å. That matches his own value for oxygen bonded to two to four cations (1.35 to 1.38 Å), which is how most oxygen in an oxide sits. 1.40 Å is his value for six-coordinate oxygen. The fault is the habit of adding 1.40, not his table.</p>
@@ -257,35 +294,16 @@ footer .wrap{border-top:1px solid var(--div);padding-top:14px}
 <div><div class="chips" id="obtn" aria-label="Group by"><button aria-pressed="true" data-k="v">by cation charge</button><button aria-pressed="false" data-k="cn">by cation CN</button></div><div class="fig" id="ofig" style="min-height:320px"><svg id="osvg" role="img" aria-label="Implied oxygen radius grouped by the cation"></svg></div><p class="small">Dot: median implied oxygen radius; bar: middle half of the values; number: configurations (each with at least ten polyhedra). Lines: 1.40 Å, the usual choice, and 1.366 Å from Hawthorne and Gagné (2024).</p></div>
 </div></section>
 
-<section class="band" id="guide"><div class="wrap">
-<h2>Which value should I use?</h2>
-<p class="lede">It depends on the job. Each ion panel above recommends a bond length and a radius at the coordination you choose, says why, and says so when no single value will do. These are the rules behind it. Every recommendation is also in <a href="values.html">plain tables</a> that need no JavaScript, and in <a href="data/recommended.csv">CSV</a>.</p>
-<div class="list">
-<div class="item"><span class="tag">Bond length</span><div><h3>Measured first, then bond valence, then Shannon</h3><p>Where Gagné measured at least ten polyhedra, use his mean. Otherwise use the bond valence length from the parameters Eir uses, and failing that, Shannon's radius plus the anion's; a mean over one or two polyhedra is used only when there is nothing else. That order is the one the measurements support. Gagné measured <span id="g_no"></span> oxide configurations fewer than ten times. On the <span id="g_n"></span> of them that bond valence and Shannon can both predict (those with a Shannon radius and bond valence parameters, lone-pair cations aside), bond valence lands a median <span id="g_bv"></span>% from his mean, against <span id="g_s1"></span>% for Shannon's radius plus 1.366 Å and <span id="g_s0"></span>% with 1.40 Å. Of the <span id="g_nt"></span> nitride configurations he measured, <span id="g_nn"></span> can be compared the same way, and there it is <span id="g_nbv"></span>% against <span id="g_ns"></span>%, with N³⁻ at 1.46 Å.</p>
-<details><summary>Cautions</summary><p>Gagné and Hawthorne fitted the oxide parameters, and Gagné the nitride ones, to these same surveys, and the 1.366 Å oxygen radius was set from them too, so every one of these comparisons is flattered. For halides and chalcogenides nothing measured tests the order at all. Ten polyhedra is a judgement, not a measured threshold: it is the number Eir uses before a nitride fit of Gagné's replaces an older parameter. Lone-pair cations are left out of these figures, because no single value suits them; so is H⁺ wherever it bonds to more than one anion, for the same reason.</p></details></div></div>
-<div class="item"><span class="tag">Radius</span><div><h3>Shannon's, read with his flag</h3><p>Use his radius at the coordination and shape you mean, never a neighbour's. <span id="g_fl"></span></p></div></div>
-<div class="item"><span class="tag">Tolerance factor</span><div><h3>Shannon's radii throughout, oxygen at 1.40 Å</h3><p>The published ranges were drawn with Shannon's radii as they are, so a better oxygen radius moves you against them. The calculator below says so when you use one.</p></div></div>
-<div class="item"><span class="tag">Dopant</span><div><h3>Like with like</h3><p>Compare measured means at the same coordination where both ions have them, otherwise radii at the same coordination and shape. Charge is a separate question.</p></div></div>
-<div class="item"><span class="tag">Parameters</span><div><h3>The set Eir uses</h3><p>Gagné and Hawthorne (2015) for oxides and Gagné (2021) for nitrides where his fits rest on enough polyhedra; then Brown's compilation by a published ranking, with Chen and Adams (2017) filling gaps and replacing unpublished values, and Brown (2009) and Gilson and Burns (2021) for one pair each (<a href="https://github.com/SuperBladesman/Eir/blob/main/Data/README.md">Eir's data notes</a>). Rows Brown marks for one setting, such as a distance cut-off, apply only there.</p></div></div>
-<div class="item"><span class="tag q">No answer</span><div><h3>Sometimes no single value will do</h3><p>Lone-pair cations, except where every bond is short; coordinations Shannon never listed; and pairs Eir has no parameters for, with hardly any measurements. The panel says so rather than guessing.</p></div></div>
-</div>
-</div></section>
-
-<section class="band alt" id="calc"><div class="wrap">
-<h2>Calculators that say what they used</h2>
-<p class="lede">Each answer comes with the radii, flags and anion radius behind it. Ask for a coordination number Shannon didn't list and the calculator says so, rather than borrowing a nearby one.</p>
-<details class="terms"><summary>Terms used here</summary><p><b>CN</b>, coordination number: how many anions surround the cation. Shannon writes it in Roman numerals (XII is 12) and marks square-planar and pyramidal shapes. <b>Flags</b>: Shannon's note on how he got each radius; starred ones are his most reliable. <b>v.u.</b>, valence units: the share of a cation's charge each bond carries, so a cation's bonds should add up to its charge. <b>R₀ and b</b>: the two constants fitted for each cation–anion pair in the bond valence formula. Older sets fix b at 0.37 Å.</p></details>
-<div class="chips" id="ctab" aria-label="Calculator"><button aria-pressed="true" data-k="pv">Perovskite factors</button><button aria-pressed="false" data-k="dp">Dopant size</button><button aria-pressed="false" data-k="bs">Bond valence sum, one site</button></div>
-<div id="cpanel"></div>
-</div></section>
-
-<section class="band" id="tours"><div class="wrap">
-<h2>Three short tours</h2>
-<p class="lede">A minute each. The button under each one sets up the widgets on this page, so you can see the evidence for yourself.</p>
-<div class="tours" id="tourbox"></div>
-</div></section>
-
 <section class="band alt"><div class="wrap">
+<h2>The copies of Shannon that everyone imports</h2>
+<p>Most software takes Shannon's radii from one of a few electronic copies. Four were compared value by value. They agree on 486 of 512 values; one copy holds two wrong values, and the other differences are entries added, missed or misfiled.</p>
+<details><summary>More detail</summary>
+<p>The copies are mendeleev 1.4.0, pymatgen 2026.10.24, pyrolite 0.3.9 and a public scrape of the Imperial College page. The two wrong values are mendeleev's; the other 24 differences are fifteen actinide entries that aren't Shannon's, missing OH⁻ and D⁺ rows and one misfiled Eu³⁺ value. Shannon's own rule, that a cation's crystal radius is its ionic radius plus 0.14 Å, catches both wrong values on its own.</p>
+</details>
+<div class="scroll"><table id="copies"></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
 <h2>What this means for Eir</h2>
 <p>Eir checks crystal structures against these same reference data, so the audit also checked Eir. Four things were wrong and are fixed in Eir 2.0.51; one question is still open.</p>
 <div class="list">
@@ -295,7 +313,7 @@ footer .wrap{border-top:1px solid var(--div);padding-top:14px}
 <p>The biggest error was P³⁺ at CN 3: 1.656 Å, not 1.536. The paper's per-bond table gives a value close to the P⁵⁺ mean there, while its own raw data hold pyramidal PO₃ groups at 1.62 to 1.68 Å. For Sn²⁺, Th⁴⁺, Rb⁺ and Cu³⁺, Eir's values included one odd polyhedron that the raw data leave out. Of the eight 2024 values that are wrong, Mg²⁺ at CN 5 comes from a row whose smallest polyhedron average is shorter than any bond the paper measured, and Tl⁺ at CN 8 from a row that repeats CN 7's statistics. Across all 459, 433 match the raw data to within rounding.</p>
 <div class="scroll"><table id="h24"></table></div>
 </details></div></div>
-<div class="item"><span class="tag ok">Fixed, #77</span><div><h3>Nitrides now use Gagné's own parameters</h3><p>Eir took its bond valence parameters for nitrides from an older compilation, which left large cations well short of their valence: Rb⁺ in eight-fold coordination summed to 0.72 instead of 1. It now uses Gagné's 2021 values wherever enough structures support them. Choose <b>N³⁻</b> above to see the result.</p>
+<div class="item"><span class="tag ok">Fixed, #77</span><div><h3>Nitrides now use Gagné's own parameters</h3><p>Eir took its bond valence parameters for nitrides from an older compilation, which left large cations well short of their valence: Rb⁺ in eight-fold coordination summed to 0.72 instead of 1. It now uses Gagné's 2021 values wherever enough structures support them. Choose <b>N³⁻</b> under <a href="#lookup">Look up</a> to see the result.</p>
 <details><summary>More detail</summary>
 <p>Of the 87 nitride parameters Eir could use, 35 were Brese and O'Keeffe's 1991 extrapolations with b fixed at 0.37, and 13 were unpublished. Gagné fitted 76 cations to the survey whose bond lengths Eir already reads, but many on only one to three polyhedra, and with all 76 the rock-salt rare-earth nitrides look badly underbonded (GdN sums to 1.93 instead of 3). So his value replaces an old one only where it rests on at least ten polyhedra, and fills a gap where it rests on at least three: 32 parameters in all.</p>
 </details></div></div>
@@ -313,22 +331,29 @@ footer .wrap{border-top:1px solid var(--div);padding-top:14px}
 </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-<h2>The copies of Shannon that everyone imports</h2>
-<p>Most software takes Shannon's radii from one of a few electronic copies. Four were compared value by value. They agree on 486 of 512 values; one copy holds two wrong values, and the other differences are entries added, missed or misfiled.</p>
-<details><summary>More detail</summary>
-<p>The copies are mendeleev 1.4.0, pymatgen 2026.10.24, pyrolite 0.3.9 and a public scrape of the Imperial College page. The two wrong values are mendeleev's; the other 24 differences are fifteen actinide entries that aren't Shannon's, missing OH⁻ and D⁺ rows and one misfiled Eu³⁺ value. Shannon's own rule, that a cation's crystal radius is its ionic radius plus 0.14 Å, catches both wrong values on its own.</p>
-</details>
-<div class="scroll"><table id="copies"></table></div>
+<section class="band alt" id="tours"><div class="wrap">
+<h2>Three short tours</h2>
+<p class="lede">A minute each. The button under each one sets up the table, ion panel or calculator it needs, so you can see the evidence for yourself.</p>
+<div class="tours" id="tourbox"></div>
+</div></section>
+</div>
+
+<div class="tab" id="how" role="tabpanel" aria-labelledby="t-how">
+<section class="band" id="guide"><div class="wrap">
+<h2>Which value should I use?</h2>
+<p class="lede">It depends on the job. The ion panel under <a href="#lookup">Look up</a> recommends a bond length and a radius at the coordination you choose, says why, and says so when no single value will do. These are the rules behind it. Every recommendation is also in <a href="values.html">plain tables</a> that need no JavaScript, and in <a href="data/recommended.csv">CSV</a>.</p>
+<div class="list">
+<div class="item"><span class="tag">Bond length</span><div><h3>Measured first, then bond valence, then Shannon</h3><p>Where Gagné measured at least ten polyhedra, use his mean. Otherwise use the bond valence length from the parameters Eir uses, and failing that, Shannon's radius plus the anion's; a mean over one or two polyhedra is used only when there is nothing else. That order is the one the measurements support. Gagné measured <span id="g_no"></span> oxide configurations fewer than ten times. On the <span id="g_n"></span> of them that bond valence and Shannon can both predict (those with a Shannon radius and bond valence parameters, lone-pair cations aside), bond valence lands a median <span id="g_bv"></span>% from his mean, against <span id="g_s1"></span>% for Shannon's radius plus 1.366 Å and <span id="g_s0"></span>% with 1.40 Å. Of the <span id="g_nt"></span> nitride configurations he measured, <span id="g_nn"></span> can be compared the same way, and there it is <span id="g_nbv"></span>% against <span id="g_ns"></span>%, with N³⁻ at 1.46 Å.</p>
+<details><summary>Cautions</summary><p>Gagné and Hawthorne fitted the oxide parameters, and Gagné the nitride ones, to these same surveys, and the 1.366 Å oxygen radius was set from them too, so every one of these comparisons is flattered. For halides and chalcogenides nothing measured tests the order at all. Ten polyhedra is a judgement, not a measured threshold: it is the number Eir uses before a nitride fit of Gagné's replaces an older parameter. Lone-pair cations are left out of these figures, because no single value suits them; so is H⁺ wherever it bonds to more than one anion, for the same reason.</p></details></div></div>
+<div class="item"><span class="tag">Radius</span><div><h3>Shannon's, read with his flag</h3><p>Use his radius at the coordination and shape you mean, never a neighbour's. <span id="g_fl"></span></p></div></div>
+<div class="item"><span class="tag">Tolerance factor</span><div><h3>Shannon's radii throughout, oxygen at 1.40 Å</h3><p>The published ranges were drawn with Shannon's radii as they are, so a better oxygen radius moves you against them. The <a href="#calculators">calculators</a> say so when you use one.</p></div></div>
+<div class="item"><span class="tag">Dopant</span><div><h3>Like with like</h3><p>Compare measured means at the same coordination where both ions have them, otherwise radii at the same coordination and shape. Charge is a separate question.</p></div></div>
+<div class="item"><span class="tag">Parameters</span><div><h3>The set Eir uses</h3><p>Gagné and Hawthorne (2015) for oxides and Gagné (2021) for nitrides where his fits rest on enough polyhedra; then Brown's compilation by a published ranking, with Chen and Adams (2017) filling gaps and replacing unpublished values, and Brown (2009) and Gilson and Burns (2021) for one pair each (<a href="https://github.com/SuperBladesman/Eir/blob/main/Data/README.md">Eir's data notes</a>). Rows Brown marks for one setting, such as a distance cut-off, apply only there.</p></div></div>
+<div class="item"><span class="tag q">No answer</span><div><h3>Sometimes no single value will do</h3><p>Lone-pair cations, except where every bond is short; coordinations Shannon never listed; and pairs Eir has no parameters for, with hardly any measurements. The panel says so rather than guessing.</p></div></div>
+</div>
 </div></section>
 
-<section class="band alt"><div class="wrap">
-<h2>What the site could become</h2>
-<p>The calculators and tours above were the first of these ideas. The rest would make it a reference people open every week, and something to learn from. Everything runs in the browser from versioned data files, and every number can be traced to its table and page.</p>
-<div class="cols" id="ideas"></div>
-</div></section>
-
-<section class="band"><div class="wrap two">
+<section class="band alt"><div class="wrap two">
 <div><h2>Method</h2>
 <p>Measured bond lengths are Gagné's, as Eir 2.0.51 holds them, with six corrected from the original papers' raw data. Shannon's radii are kept only where at least two of four electronic copies agree (497 values for 206 ions), with his flags. Where he gives two spin states at one coordination, comparisons use the one he starred, or high spin where he starred neither, as Eir does. Bond valence parameters are Eir's, checked against three copies of Brown's 2020 compilation.</p>
 <details><summary>More detail</summary>
@@ -336,6 +361,20 @@ footer .wrap{border-top:1px solid var(--div);padding-top:14px}
 </details></div>
 <div><h2>Sources</h2><ol class="refs" id="refs"></ol></div>
 </div></section>
+
+<section class="band" id="downloads"><div class="wrap">
+<h2>Data and downloads</h2>
+<p>Every bond length and radius the ion panels recommend is also in <a href="values.html">plain tables</a> that need no JavaScript, one per anion and one for radii, and in <a href="data/recommended.csv">recommended.csv</a>. Everything this page draws on is in <a href="data/alin-data.json">alin-data.json</a>, and <a href="llms.txt">llms.txt</a> describes the site for language models and other tools that read pages as text. The code is on <a href="https://github.com/SuperBladesman/Alin">GitHub</a>.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>What the site could become</h2>
+<p>The calculators and tours were the first of these ideas. The rest would make it a reference people open every week, and something to learn from. Everything runs in the browser from versioned data files, and every number can be traced to its table and page.</p>
+<div class="cols" id="ideas"></div>
+</div></section>
+</div>
+
+
 
 <script type="application/json" id="d">__DATA__</script>
 <script>
@@ -491,7 +530,7 @@ function drawIon(){
  document.getElementById('ionwarn').innerHTML=(d.lp?'<div class="warn">Lone-pair cation. Its short bonds are well described; once the long contacts on the lone-pair side are counted, no single radius or regular polyhedron fits it.</div>':'')+(M.length?'':'<div class="warn">'+(MEASURED.has(an)?'Gagné measured no '+esc(ion(d.el,d.v))+'–'+an+' polyhedra':'Gagné\'s surveys cover bonds to O and N only')+', so only Shannon\'s radii'+(bv?' and the bond valence prediction':'')+' are shown.</div>');
  const SRC={Gagne2015:'Gagné and Hawthorne (2015)',Gagne2021:'Gagné (2021)',Brown_2020:'Brown\'s bvparm2020',ChenAdams2017_softNC1:'Chen and Adams (2017)',GilsonBurns2021:'Gilson and Burns (2021)',Brown_2009_Table2_ref54:'Brown (2009)'};
  document.getElementById('bvnote').textContent=(bv?'Bond valence: R₀ '+bv[0]+' Å, b '+bv[1]+' Å, from '+(SRC[bv[2]]||bv[2])+'.':'No bond valence parameter for this ion with '+ANAME[an]+'.')+' Shannon sums use '+ANAME[an]+' = '+Ot+' Å.';
- const draw=()=>{const W=svg.clientWidth,Hh=svg.clientHeight,ml=52,mr=18,mt=14,mb=40;
+ const draw=()=>{const W=svg.clientWidth,Hh=svg.clientHeight,ml=52,mr=18,mt=14,mb=40;if(!W||!Hh)return;
   const cns=[...M.map(x=>x[0]),...d.sh.map(x=>x[0])];if(!cns.length){svg.innerHTML='';return}
   const c0=Math.min(...cns),c1=Math.max(...cns);let x0=c0-.6,x1=c1+.6;
   const L=n=>bv?bvL(bv,d.v,n):null;
@@ -543,10 +582,10 @@ function drawIon(){
   box.innerHTML=!PL.length?'<h3 class="bvh">Bond valence parameters</h3><p class="small">None published for '+esc(ion(d.el,d.v))+'–'+ANAME[an]+' in Brown\'s 2020 compilation, Gagné (2021) or the other sets Eir uses.</p>':
    '<h3 class="bvh">Bond valence parameters for '+esc(ion(d.el,d.v))+'–'+ANAME[an]+'</h3>'+chipsC+'<div class="scroll"><table class="bst"><thead><tr><th>Source</th><th class="n">R₀ (Å)</th><th class="n">b (Å)</th><th class="n">regular '+(rc!=null?'CN '+rc:'polyhedron')+' (Å)</th><th class="n">against measured</th><th>note</th></tr></thead><tbody>'
    +PL.map(q=>{const sr=D.PS[q[2]]||[q[2],q[2]],L=rc!=null?bvL(q,d.v,rc):null;return '<tr'+(q[4]?' class="eir"':'')+'><td><span title="'+esc(sr[1])+'">'+esc(sr[0])+'</span>'+(q[4]?' <span class="tag ok">Eir uses</span>':'')+'</td><td class="n">'+q[0].toFixed(3)+'</td><td class="n">'+q[1].toFixed(3)+'</td><td class="n">'+(L!=null?L.toFixed(3):'–')+'</td><td class="n">'+(L!=null?dev(L,Lr):'<span class="fl">–</span>')+'</td><td class="fl">'+esc(q[3])+(q[5]?' <span class="ctx">setting-specific</span>':'')+'</td></tr>'}).join('')
-   +'</tbody></table></div><p class="small">Every published set Brown\'s 2020 compilation lists for this pair, with Gagné\'s (2021) nitride fits and the others Eir uses. Each predicts the bond length of a regular polyhedron at CN '+rc+(rc===top&&mr?', the coordination with the most measurements':'')+(mr?', compared with Gagné\'s measured mean of '+mr[1].toFixed(3)+' Å ('+mr[3]+(mr[3]===1?' polyhedron':' polyhedra')+')':MEASURED.has(an)?'; Gagné measured none at this coordination, so there is nothing to compare against':'; Gagné\'s surveys cover bonds to O and N only, so there is nothing measured to compare against')+'. '+(cnAll.length>1?'Choose another CN above to see the others. ':'')+'To sum your own bond lengths with each set, use the bond valence calculator below.</p>';
+   +'</tbody></table></div><p class="small">Every published set Brown\'s 2020 compilation lists for this pair, with Gagné\'s (2021) nitride fits and the others Eir uses. Each predicts the bond length of a regular polyhedron at CN '+rc+(rc===top&&mr?', the coordination with the most measurements':'')+(mr?', compared with Gagné\'s measured mean of '+mr[1].toFixed(3)+' Å ('+mr[3]+(mr[3]===1?' polyhedron':' polyhedra')+')':MEASURED.has(an)?'; Gagné measured none at this coordination, so there is nothing to compare against':'; Gagné\'s surveys cover bonds to O and N only, so there is nothing measured to compare against')+'. '+(cnAll.length>1?'Choose another CN above to see the others. ':'')+'To sum your own bond lengths with each set, use the bond valence calculator under <a href="#calc">Calculators</a>.</p>';
   box.querySelectorAll('.bvc button').forEach(b=>b.onclick=()=>{drawIon._bc=+b.dataset.bc;drawIon();box.querySelector('.bvc button[data-bc="'+b.dataset.bc+'"]')?.focus()});
   // which value should I use? (the same coordination as the parameter table)
-  if(rc==null&&PL.length){const q=box.querySelector('p.small');if(q)q.textContent='Every published set for this pair. With no radius or measurement there is no coordination number to predict at, so use the bond valence calculator below to sum your own bond lengths with each set.'}
+  if(rc==null&&PL.length){const q=box.querySelector('p.small');if(q)q.textContent='Every published set for this pair. With no radius or measurement there is no coordination number to predict at, so use the bond valence calculator, under Calculators, to sum your own bond lengths with each set.'}
   {const rb=document.getElementById('rec'),AL=ANAME[an],nm=n=>n+(n===1?' polyhedron':' polyhedra'),
     SP={HS:'high spin',LS:'low spin'},gm=r=>r.replace(/SQ$/,' square planar').replace(/PY$/,' pyramidal'),
     FW={'*':'starred, most reliable','R':'from r³–volume plots','C':'calculated','E':'estimated','A':'taken from Ahrens (1952)','P':'taken from Pauling (1960)','M':'from metallic oxides'},
@@ -554,7 +593,7 @@ function drawIon(){
     fc=f=>/A/.test(f)?'A':/P/.test(f)?'P':/C/.test(f)?'C':/E/.test(f)?'E':/\*/.test(f)?'R*':/R/.test(f)?'R':'-',
     cmp=(a,b)=>{const q=100*(a-b)/b;return Math.abs(q)<0.05?'the same to within 0.1%':Math.abs(q).toFixed(1)+'% '+(q>0?'longer':'shorter')},
     tl=/^(O|F|Cl|Br|I)$/.test(an)?'In a tolerance factor, use Shannon\'s radii throughout, with '+AL+' at '+(an==='O'?'1.40':ANI[an].r.toFixed(2))+' Å: the published ranges were drawn that way. ':'';
-   if(rc==null){rb.innerHTML='<div class="rec"><div class="rech"><h3>Which value should I use?</h3></div><p>Nothing to recommend for '+esc(ion(d.el,d.v))+'–'+AL+': Shannon lists no radius for this ion, and Gagné measured none with this anion, so there is no coordination number to work at.'+(bv?' Eir does hold bond valence parameters for the pair (R₀ '+bv[0]+' Å, b '+bv[1]+' Å): the bond valence calculator below takes your own bond lengths.':'')+'</p><p class="small"><a href="#guide">How these are chosen</a></p></div>'}
+   if(rc==null){rb.innerHTML='<div class="rec"><div class="rech"><h3>Which value should I use?</h3></div><p>Nothing to recommend for '+esc(ion(d.el,d.v))+'–'+AL+': Shannon lists no radius for this ion, and Gagné measured none with this anion, so there is no coordination number to work at.'+(bv?' Eir does hold bond valence parameters for the pair (R₀ '+bv[0]+' Å, b '+bv[1]+' Å): the bond valence calculator, under Calculators, takes your own bond lengths.':'')+'</p><p class="small"><a href="#guide">How these are chosen</a></p></div>'}
    else{
    const m=M.find(x=>x[0]===rc),sh=shPick(d,rc),others=d.sh.filter(x=>x[0]===rc&&x!==sh),ar=an==='O'?1.366:ANI[an].r,Lb=bv?bvL(bv,d.v,rc):null,
     spread=m&&m[4]!=null&&m[5]!=null?m[5]-m[4]:null,tight=spread!=null&&spread<=0.2,hb=d.el==='H'&&rc>=2,
@@ -591,7 +630,7 @@ document.getElementById('flags').innerHTML='<p class="small" style="margin:0">Sq
 
 const osvg=document.getElementById('osvg');
 let ok='v';
-const drawO=()=>{const W=osvg.clientWidth,Hh=osvg.clientHeight,ml=52,mr=60,mt=12,mb=40;const pts=(ok==='v'?D.orad_v:D.orad).filter(r=>r[1]>=2);
+const drawO=()=>{const W=osvg.clientWidth,Hh=osvg.clientHeight,ml=52,mr=60,mt=12,mb=40;if(!W||!Hh)return;const pts=(ok==='v'?D.orad_v:D.orad).filter(r=>r[1]>=2);
  const x0=Math.min(...pts.map(r=>r[0]))-.5,x1=Math.max(...pts.map(r=>r[0]))+.5,y0=1.32,y1=1.52;
  const X=c=>ml+(c-x0)/(x1-x0)*(W-ml-mr),Y=v=>mt+(1-(v-y0)/(y1-y0))*(Hh-mt-mb);let s='';
  for(let v=1.32;v<=1.521;v+=.04)s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#122D48"/><text x="'+(ml-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v.toFixed(2)+'</text>';
@@ -610,7 +649,7 @@ const CP=[['mendeleev 1.4.0','Ce⁴⁺ CN X ionic radius 0.97 Å (Shannon 1.07);
 const CPL={'mendeleev 1.4.0':[['mendeleev 1.4.0','https://pypi.org/project/mendeleev/1.4.0/']],'pymatgen 2026.10.24':[['pymatgen 2026.10.24','https://pypi.org/project/pymatgen/2026.10.24/']],'pyrolite 0.3.9':[['pyrolite 0.3.9','https://pypi.org/project/pyrolite/0.3.9/']],'Imperial page, as scraped (prtkm/ionic-radii)':[['Imperial College page','http://abulafia.mt.ic.ac.uk/shannon/ptable.php'],['as scraped (prtkm/ionic-radii)','https://github.com/prtkm/ionic-radii']]};
 document.getElementById('copies').innerHTML='<thead><tr><th>Copy</th><th>What was found</th><th>Action</th></tr></thead><tbody>'+CP.map(r=>'<tr><td><b>'+(CPL[r[0]]?CPL[r[0]].map(([t,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+esc(t)+'</a>').join(', '):esc(r[0]))+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</tbody>';
 
-const IDEAS=[['An ion page for every cation','The panel above, with its own address for every ion: every published bond valence parameter side by side, and a warning wherever a radius is the wrong tool.'],
+const IDEAS=[['An ion page for every cation','The ion panel, with its own address for every ion: every published bond valence parameter side by side, and a warning wherever a radius is the wrong tool.'],
 ['Why radii grow with coordination','A slider that shares a cation\'s valence over more bonds and shows each bond lengthening. Shannon\'s trend falls out of bond valence theory, and the measured points sit on it.'],
 ['Series and anomalies','Bond length across the lanthanides, actinides or a transition row, with sample sizes, so an odd value stands out on sight.'],
 ['How we know these numbers','The audit as a living page: every copy compared, every discrepancy with its status and how it was resolved, and checksums for each source table.'],
@@ -642,7 +681,14 @@ const pl=(n,a,b)=>n+' '+(n===1?a:b);
 const XN={S:'sulfide',Se:'selenide',Te:'telluride'};
 const R3=v=>(+v).toFixed(3);
 const RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const goTo=id=>document.getElementById(id).scrollIntoView({behavior:RED?'auto':'smooth',block:'start'});
+const TABS=['lookup','calculators','findings','how'];
+const tabOf=el=>{const t=el&&el.closest('.tab');return t?t.id:null};
+function showTab(id){for(const t of TABS){document.getElementById(t).hidden=t!==id;const a=document.getElementById('t-'+t);if(t===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}}
+const barTop=()=>document.querySelector('header.band').offsetHeight;
+const goTo=id=>{const el=document.getElementById(id),t=tabOf(el);if(t&&document.getElementById(t).hidden)showTab(t);if(location.hash!=='#'+id)history.pushState(null,'','#'+id);el.scrollIntoView({behavior:RED?'auto':'smooth',block:'start'})};
+function route(first){const h=decodeURIComponent(location.hash.slice(1)),el=h?document.getElementById(h):null,t=TABS.includes(h)?h:(tabOf(el)||'lookup');showTab(t);if(TABS.includes(h)){if(!first||h!=='lookup')scrollTo({top:Math.min(scrollY,barTop())})}else if(el)el.scrollIntoView({block:'start'})}
+document.getElementById('tabs').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const t=a.getAttribute('href').slice(1);showTab(t);if(location.hash!=='#'+t)history.pushState(null,'','#'+t);if(scrollY>barTop())scrollTo({top:barTop()})});
+addEventListener('popstate',()=>route(false));
 const PVX=['O','F','Cl','Br','I','S','Se','Te'];
 const OXR=[['1.40','Shannon, six-coordinate O²⁻'],['1.366','Hawthorne and Gagné (2024)'],['1.371','implied by the measurements on this page']];
 const CS={tab:'pv',A:'Sr2',Ai:null,B:'Ti4',Bi:null,X:'O',ox:'1.40',H:'Mn4',Hi:null,Dk:'Ti4',Di:null,S:'Ti4',SX:'O',bonds:'1.9525 ×6'};
@@ -678,9 +724,9 @@ function pvHTML(){
  if(alt){const c=' Bartel and co-workers set this with Shannon\'s radii, so with oxygen at '+CS.ox+' Å the comparison is only approximate.';tt+=c.replace('set this','set the range');if(tau!=null)ta+=c.replace('set this','set the threshold')}
  const mt=mu>=Math.SQRT2-1?'At least 0.414 (√2 − 1): as hard spheres, B is big enough to touch the six anions of an octahedron.':'Below 0.414 (√2 − 1): as hard spheres, B is too small to touch the six anions of an octahedron, and would rattle inside it.';
  h+='<div class="out">'+fig('t = '+t.toFixed(3),'Goldschmidt tolerance factor',tt)+fig('τ = '+(tau==null?'–':tau.toFixed(2)),'Bartel\'s τ (2019)',ta)+fig('μ = '+mu.toFixed(3),'octahedral factor, r<sub>B</sub>/r<sub>X</sub>',mt)+'</div>';
- const xs=CS.X==='O'?{'1.40':'Shannon\'s radius for six-coordinate O²⁻','1.366':'Hawthorne and Gagné\'s (2024) value from measured bond lengths','1.371':'the value the measurements on this page imply (see Oxygen, above)'}[CS.ox]:'Shannon\'s radius for six-coordinate '+ANAME[CS.X];
+ const xs=CS.X==='O'?{'1.40':'Shannon\'s radius for six-coordinate O²⁻','1.366':'Hawthorne and Gagné\'s (2024) value from measured bond lengths','1.371':'the value the measurements on this page imply (see "Oxygen is about 1.37 Å", under Findings)'}[CS.ox]:'Shannon\'s radius for six-coordinate '+ANAME[CS.X];
  h+='<div class="used"><h3>What it used</h3><ul>'+usedR('A',A,a)+usedR('B',B,b)+'<li><b>X</b> '+ANAME[CS.X]+', '+(CS.X==='O'?CS.ox:X.r.toFixed(2))+' Å: '+xs+'.</li><li><b>n<sub>A</sub></b> = '+nA+', the A cation\'s charge (τ only).</li></ul>'
-  +'<details><summary>The formulas and where they come from</summary><p>t = (r<sub>A</sub> + r<sub>X</sub>) / [√2 (r<sub>B</sub> + r<sub>X</sub>)] is Goldschmidt\'s (1926): the cell edge that the A–X contacts call for, divided by the one the B–X contacts call for, in the ideal cubic perovskite. τ = r<sub>X</sub>/r<sub>B</sub> − n<sub>A</sub> [n<sub>A</sub> − (r<sub>A</sub>/r<sub>B</sub>) / ln(r<sub>A</sub>/r<sub>B</sub>)] was found by Bartel and co-workers (<i>Sci. Adv.</i> 5, eaav0693, 2019) from 576 known ABX₃ compounds (X = O, F, Cl, Br, I), using Shannon radii closest to CN 12 for A and CN 6 for B. The t range and the τ threshold quoted above are theirs. μ = r<sub>B</sub>/r<sub>X</sub> is plain geometry.</p>'+(CS.X==='O'?'<p>Change the oxygen radius from 1.40 to 1.366 Å and watch t: the third tour below explains why the change is small and what matters more.</p>':'')+'</details></div>';
+  +'<details><summary>The formulas and where they come from</summary><p>t = (r<sub>A</sub> + r<sub>X</sub>) / [√2 (r<sub>B</sub> + r<sub>X</sub>)] is Goldschmidt\'s (1926): the cell edge that the A–X contacts call for, divided by the one the B–X contacts call for, in the ideal cubic perovskite. τ = r<sub>X</sub>/r<sub>B</sub> − n<sub>A</sub> [n<sub>A</sub> − (r<sub>A</sub>/r<sub>B</sub>) / ln(r<sub>A</sub>/r<sub>B</sub>)] was found by Bartel and co-workers (<i>Sci. Adv.</i> 5, eaav0693, 2019) from 576 known ABX₃ compounds (X = O, F, Cl, Br, I), using Shannon radii closest to CN 12 for A and CN 6 for B. The t range and the τ threshold quoted above are theirs. μ = r<sub>B</sub>/r<sub>X</sub> is plain geometry.</p>'+(CS.X==='O'?'<p>Change the oxygen radius from 1.40 to 1.366 Å and watch t: the third tour, under Findings, explains why the change is small and what matters more.</p>':'')+'</details></div>';
  return h}
 
 function dpHTML(){
@@ -760,7 +806,7 @@ function tourCo(){const d=D.ions.Co3,m=d.m.find(x=>x[0]===6),ls=d.sh.find(x=>x[3
  const f=D.ions.Fe3,fm=f.m.find(x=>x[0]===6),fl=f.sh.find(x=>x[3]==='LS'&&x[0]===6),fh=f.sh.find(x=>x[3]==='HS'&&x[0]===6);
  return {t:'Measured Co³⁺–O bonds point to low spin',
   p:'Gagné measured '+m[3]+' Co³⁺O₆ octahedra: mean Co–O '+m[1].toFixed(3)+' Å. Shannon\'s low-spin radius plus 1.40 Å gives '+(ls[2]+1.4).toFixed(3)+' Å ('+pc1(ls[2]+1.4,m[1])+'); his high-spin radius gives '+(hs[2]+1.4).toFixed(3)+' Å ('+pc1(hs[2]+1.4,m[1])+'). The bond lengths say low spin: the high-spin prediction is '+(hs[2]+1.4-m[1]).toFixed(2)+' Å longer than measured, the low-spin one '+(ls[2]+1.4-m[1]).toFixed(2)+' Å.',
-  more:'<p>Fe³⁺ goes the other way: '+fm[3]+' octahedra average '+fm[1].toFixed(3)+' Å, close to high spin ('+(fh[2]+1.4).toFixed(3)+' Å with 1.40, '+(fh[2]+1.366).toFixed(3)+' with 1.366) and well away from low spin ('+(fl[2]+1.4).toFixed(3)+'). With 1.366 Å for oxygen, Co³⁺ low spin comes to '+(ls[2]+1.366).toFixed(3)+' Å, within '+Math.abs(100*(ls[2]+1.366-m[1])/m[1]).toFixed(1)+'% of the measured mean.</p><p>Shannon starred the low-spin Co³⁺ radius as his most reliable. Where he lists two spin states, this page and Eir both use the starred one (high spin where he starred neither, as for Cr²⁺); the calculators above let you choose either and say which they used. The survey doesn\'t record each structure\'s spin: the bond lengths are the evidence.</p>',
+  more:'<p>Fe³⁺ goes the other way: '+fm[3]+' octahedra average '+fm[1].toFixed(3)+' Å, close to high spin ('+(fh[2]+1.4).toFixed(3)+' Å with 1.40, '+(fh[2]+1.366).toFixed(3)+' with 1.366) and well away from low spin ('+(fl[2]+1.4).toFixed(3)+'). With 1.366 Å for oxygen, Co³⁺ low spin comes to '+(ls[2]+1.366).toFixed(3)+' Å, within '+Math.abs(100*(ls[2]+1.366-m[1])/m[1]).toFixed(1)+'% of the measured mean.</p><p>Shannon starred the low-spin Co³⁺ radius as his most reliable. Where he lists two spin states, this page and Eir both use the starred one (high spin where he starred neither, as for Cr²⁺); the calculators let you choose either and say which they used. The survey doesn\'t record each structure\'s spin: the bond lengths are the evidence.</p>',
   go:()=>openIon('O','Co',3),btn:'Show Co³⁺'}}
 function tourSe(){const d=D.ions.Se4,m3=d.m.find(x=>x[0]===3),m6=d.m.find(x=>x[0]===6),s=d.sh[0];const mins=d.m.filter(x=>x[3]>=3).map(x=>x[4]),cns3=d.m.filter(x=>x[3]>=3).map(x=>x[0]);
  return {t:'Se⁴⁺ has no single radius',
@@ -777,9 +823,10 @@ const TOURS=[tourCo(),tourSe(),tourO()];
 document.getElementById('tourbox').innerHTML=TOURS.map((x,i)=>'<div class="tour"><h3>'+x.t+'</h3><p>'+x.p+'</p><button class="go" data-i="'+i+'">'+x.btn+'</button><details><summary>More detail</summary>'+x.more+'</details></div>').join('');
 document.getElementById('tourbox').addEventListener('click',e=>{const b=e.target.closest('button.go');if(b)TOURS[+b.dataset.i].go()});
 
+route(true);
 }
 </script>
-<footer><div class="wrap">Alin is open source: <a href="https://github.com/SuperBladesman/Alin">github.com/SuperBladesman/Alin</a>, MIT licence for the code, with every number traced to its source above. No cookies: visits are counted by <a href="https://www.goatcounter.com">GoatCounter</a>, which keeps no personal data. A companion to <a href="https://github.com/SuperBladesman/Eir">Eir</a>. Recommended values without JavaScript: <a href="values.html">plain tables</a>, <a href="data/recommended.csv">CSV</a>, <a href="llms.txt">llms.txt</a>. Nik Reeves-McLaren, University of Sheffield.</div></footer>
+<footer><div class="wrap">Alin is open source: <a href="https://github.com/SuperBladesman/Alin">github.com/SuperBladesman/Alin</a>, MIT licence for the code, with every number traced to its source under <a href="#how">How it works</a>. No cookies: visits are counted by <a href="https://www.goatcounter.com">GoatCounter</a>, which keeps no personal data. A companion to <a href="https://github.com/SuperBladesman/Eir">Eir</a>. Recommended values without JavaScript: <a href="values.html">plain tables</a>, <a href="data/recommended.csv">CSV</a>, <a href="llms.txt">llms.txt</a>. Nik Reeves-McLaren, University of Sheffield.</div></footer>
 <script data-goatcounter="https://superbladesman.goatcounter.com/count" async src="js/count.js"></script>
 </body>
 </html>
