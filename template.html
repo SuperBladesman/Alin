@@ -882,8 +882,9 @@ const ionSel=(id,lab,cur,list)=>'<select id="'+id+'" aria-label="'+lab+'">'+list
 const shSel=(id,lab,d,idx,only)=>'<select id="'+id+'" aria-label="'+lab+'">'+(idx<0?'<option value="" selected>choose a coordination</option>':'')+d.sh.map((x,i)=>only&&!only(x)?'':'<option value="'+i+'"'+(i===idx?' selected':'')+'>'+shName(x)+': '+R3(x[2])+' Å</option>').join('')+'</select>';
 const cnList=d=>[...new Set(d.sh.map(x=>x[1]))].map(geo).join(', ');
 const ionSelG=(id,lab,cur,groups)=>'<select id="'+id+'" aria-label="'+lab+'">'+groups.filter(g=>g[1].length).map(([gl,list])=>'<optgroup label="'+esc(gl)+'">'+list.map(d=>'<option value="'+IK(d)+'"'+(IK(d)===cur?' selected':'')+'>'+ionL(d)+'</option>').join('')+'</optgroup>').join('')+'</select>';
-const hasCN=(d,c)=>d.sh.some(x=>x[0]===c);
-const nearest=(d,c)=>d.sh.slice().sort((a,b)=>Math.abs(a[0]-c)-Math.abs(b[0]-c)||b[0]-a[0])[0];
+const hasCN=(d,c)=>d.sh.some(x=>x[0]===c&&x[2]>0);
+const CIP=CI.filter(d=>d.sh.some(x=>x[2]>0)); // cations with a usable (positive) radius somewhere; H⁺'s are negative
+const nearest=(d,c)=>d.sh.filter(x=>x[2]>0).sort((a,b)=>Math.abs(a[0]-c)-Math.abs(b[0]-c)||b[0]-a[0])[0];
 // Shannon's radius at CN c, or else at the listed CN nearest to c (ties go to the larger CN), as Bartel and co-workers chose theirs
 const pickCN=(d,c)=>{let i=defIdx(d,c);if(i<0){const n=nearest(d,c);i=defIdx(d,n[0]);if(i<0)i=d.sh.indexOf(n)}return i};
 // A site: cations Shannon lists at CN XII, then those he lists at VIII or more; cations he never places above VII are too small for it
@@ -922,20 +923,21 @@ function pvHTML(){
  return h}
 
 function dpHTML(){
- const Hd=D.ions[CS.H];
+ if(!CIP.some(d=>IK(d)===CS.H))CS.H=IK(CIP[0]);const Hd=D.ions[CS.H];
  const hi=CS.Hi!=null?+CS.Hi:pickCN(Hd,6);
  const hx=Hd.sh[hi],c=hx[0];
  // only dopants Shannon lists at the host's coordination and shape, so every choice gives an answer
- const DL=CI.filter(d=>d!==Hd&&d.sh.some(x=>x[0]===c&&x[1]===hx[1]));
- if(!DL.some(d=>IK(d)===CS.Dk)&&DL.length){CS.Dk=IK(DL.reduce((m,d)=>{const r=x=>Math.abs(x.sh.find(y=>y[0]===c&&y[1]===hx[1])[2]-hx[2]);return r(d)<r(m)?d:m}));CS.Di=null}
- const Dd=D.ions[CS.Dk];
- let h='<div class="frm"><div class="f"><span>Host</span>'+ionSel('dpH','Host cation',CS.H,CI)+shSel('dpHi','Host coordination',Hd,hi)+'</div>';
+ const DL=CIP.filter(d=>d!==Hd&&d.sh.some(x=>x[0]===c&&x[1]===hx[1]&&x[2]>0));
+ // keep the user's dopant; where it has no radius here, show the nearest in size without forgetting their choice
+ let dk=CS.Dk;if(!DL.some(d=>IK(d)===dk)&&DL.length)dk=IK(DL.reduce((m,d)=>{const r=x=>Math.abs(x.sh.find(y=>y[0]===c&&y[1]===hx[1])[2]-hx[2]);return r(d)<r(m)?d:m}));
+ const Dd=D.ions[dk];if(dk!==CS.Dk)CS.Di=null;
+ let h='<div class="frm"><div class="f"><span>Host</span>'+ionSel('dpH','Host cation',CS.H,CIP)+shSel('dpHi','Host coordination',Hd,hi)+'</div>';
  const hn=CS.Hi==null&&c!==6?'<div class="warn">Shannon lists no CN VI radius for '+ion(Hd.el,Hd.v)+', so the host is at CN '+geo(hx[1])+', the closest he lists. Choose another coordination beside the host to change it.</div>':'';
  if(!DL.length)return h+'</div>'+hn+'<div class="warn">No other cation has a '+shName(hx).replace(/,.*/,'')+' radius in Shannon\'s table, so there is nothing to compare with. Choose another coordination for the host.</div>';
  const atc=Dd.sh.filter(x=>x[0]===c),same=Dd.sh.map((x,i)=>[x,i]).filter(([x])=>x[0]===c&&x[1]===hx[1]);
  let di=CS.Di!=null&&same.some(([,i])=>i===+CS.Di)?+CS.Di:null;
  if(di==null&&same.length)di=((hx[3]&&same.find(([x])=>x[3]===hx[3]))||same.find(([x])=>/\*/.test(x[4]||''))||same.find(([x])=>x[3]==='HS')||same[0])[1];
- h+='<div class="f"><span>Dopant</span>'+ionSelG('dpD','Dopant cation',CS.Dk,[[DL.length+' cations Shannon lists at '+shName(hx).replace(/,.*/,''),DL]])+(same.length>1?shSel('dpDi','Dopant radius',Dd,di,x=>x[0]===c&&x[1]===hx[1]):'')+'</div></div>'+hn;
+ h+='<div class="f"><span>Dopant</span>'+ionSelG('dpD','Dopant cation',dk,[[DL.length+' cations Shannon lists at '+shName(hx).replace(/,.*/,''),DL]])+(same.length>1?shSel('dpDi','Dopant radius',Dd,di,x=>x[0]===c&&x[1]===hx[1]):'')+'</div></div>'+hn;
  if(!same.length)return h+'<div class="warn">'+(atc.length?'Shannon\'s only CN '+c+' radius for '+ion(Dd.el,Dd.v)+' is for '+[...new Set(atc.map(x=>'CN '+geo(x[1])+(/^(IV)$/.test(x[1])?' (tetrahedral)':'')))].join(' or ')+', while the host entry is '+shName(hx).replace(/,.*/,'')+(hx[1]==='IV'?' (tetrahedral)':'')+'. Radii for different shapes don\'t compare, so choose another host entry or another dopant.':'Shannon lists no '+shName(hx).replace(/,.*/,'')+' radius for '+ion(Dd.el,Dd.v)+' (he lists '+cnList(Dd)+'). Size mismatch needs both ions at the same coordination, so choose another host coordination or another dopant.')+'</div>';
  const dx=Dd.sh[di],dr=dx[2]-hx[2],pc=100*dr/hx[2],dv=Dd.v-Hd.v,ap=Math.abs(pc);
  const st=ap<15?'Under 15%: by the usual rule of thumb, size alone won\'t stop the substitution.':ap<30?'Between 15 and 30%: by the usual rule of thumb, expect limited substitution.':'Over 30%: the usual rule of thumb expects little substitution, though charge balance and the rest of the structure can overrule it.';
@@ -1003,15 +1005,17 @@ const selP=(path,lab,opts,cur)=>'<select data-p="'+path+'" id="'+pid(path)+'" ar
 const txtP=(path,lab,cur,w,ph,type)=>'<input type="'+(type||'text')+'" data-p="'+path+'" id="'+pid(path)+'" aria-label="'+lab+'" value="'+esc(String(cur))+'" style="width:'+(w||'7em')+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+(type==='number'?' min="0" max="1" step="0.05"':' inputmode="decimal"')+' spellcheck="false" autocomplete="off">';
 const ionOpts=list=>list.map(d=>[IK(d),ionL(d)]);
 const keep=(obj,key,list)=>{if(!list.some(d=>IK(d)===obj[key]))obj[key]=list.length?IK(list[0]):obj[key]};
-function rowsUI(path,lab,list){const rows=getP(path);rows.forEach(r=>{if(!list.some(d=>IK(d)===r[0]))r[0]=IK(list[0])});
- return '<div class="rws">'+rows.map((r,i)=>'<div class="rw">'+selP(path+'.'+i+'.0',lab+', ion '+(i+1),ionOpts(list),r[0])+txtP(path+'.'+i+'.1',lab+', amount of ion '+(i+1),r[1],'5.5em')
+function rowsUI(path,lab,list){const rows=getP(path);rows.forEach(r=>{if(!D.ions[r[0]])r[0]=IK(list[0])});
+ // an ion with no radius here stays selected (site() says why) rather than being swapped silently
+ const opts=r=>list.some(d=>IK(d)===r[0])?ionOpts(list):[[r[0],ionL(D.ions[r[0]])+' (no radius here)'],...ionOpts(list)];
+ return '<div class="rws">'+rows.map((r,i)=>'<div class="rw">'+selP(path+'.'+i+'.0',lab+', ion '+(i+1),opts(r),r[0])+txtP(path+'.'+i+'.1',lab+', amount of ion '+(i+1),r[1],'5.5em')
   +(rows.length>1?'<button type="button" class="rm" data-rm="'+path+'.'+i+'" aria-label="Remove ion '+(i+1)+'">×</button>':'')+'</div>').join('')
   +(rows.length<8?'<button type="button" class="add" data-add="'+path+'">+ add an ion</button>':'')+'</div>'}
 // a site of several ions at one CN: amount-weighted mean radius and charge
 function site(rows,cn){const parts=[],bad=[];let tot=0;
  for(const [k,a] of rows){const d=D.ions[k],w=amt(a);if(!d)continue;
   if(!(w>=0)){bad.push('“'+esc(String(a))+'” for '+ionL(d)+' isn\'t an amount');continue}
-  const x=shPick(d,cn);if(!x){bad.push('Shannon lists no CN '+ROM[cn]+' radius for '+ionL(d));continue}
+  const x=shPick(d,cn);if(!x||!(x[2]>0)){bad.push(x?ionL(d)+'\'s CN '+ROM[cn]+' radius is not positive, so it can\'t be averaged':'Shannon lists no CN '+ROM[cn]+' radius for '+ionL(d));continue}
   if(w>0){parts.push({d,w,x});tot+=w}}
  const r=tot?parts.reduce((s,p)=>s+p.w*p.x[2],0)/tot:NaN,q=tot?parts.reduce((s,p)=>s+p.w*p.d.v,0)/tot:NaN;
  return {parts,bad,tot,r,q}}
@@ -1036,23 +1040,24 @@ function blHTML(){const S=CS.bl;let d=D.ions[S.k];if(!d||!CI.includes(d)){S.k='M
   out+=fig(L.toFixed(3)+' Å','bond valence, regular polyhedron','Each of '+cn+' bonds carrying '+v+'/'+cn+' = '+(v/cn).toFixed(3)+' v.u., with '+(eir?'the parameters Eir uses ('+esc(D.PS[main[2]][0])+')':esc(D.PS[main[2]][0])+'; Eir holds none for this pair')+'.'+(ls.length>1?' The '+ls.length+' '+(gen.length?'general-purpose ':'')+'parameter sets for this pair give '+lo.toFixed(3)+' to '+hi.toFixed(3)+' Å.':''))}
  else out+=fig('–','bond valence, regular polyhedron','No published bond valence parameters for '+ionL(d)+'–'+ANAME[X]+'.');
  if(m){exp.push(['measured mean',m[1]]);
-  out+=fig(m[1].toFixed(3)+' Å','Gagné\'s measured mean','Over '+pl(m[3],'polyhedron','polyhedra')+', standard deviation '+m[2].toFixed(3)+' Å'+(m[4]!=null&&m[5]!=null?', from '+m[4].toFixed(3)+' to '+m[5].toFixed(3)+' Å':'')+'.'+(m[3]<10?' That is a small sample.':''))}
+  out+=fig(m[1].toFixed(3)+' Å','Gagné\'s measured mean','Over '+pl(m[3],'polyhedron','polyhedra')+'. Single bonds spread with a standard deviation of '+m[2].toFixed(3)+' Å'+(m[4]!=null&&m[5]!=null?', from '+m[4].toFixed(3)+' to '+m[5].toFixed(3)+' Å':'')+'.'+(m[3]<10?' That is a small sample.':''))}
  else out+=fig('–','Gagné\'s measured mean',MEASURED.has(X)?'Gagné measured no '+ionL(d)+'–'+ANAME[X]+' bonds at CN '+ROM[cn]+'.':'Gagné\'s surveys cover bonds to O²⁻ and N³⁻ only.');
  h+=(d.lp?W(ionL(d)+' has a lone pair: its short bonds and its long contacts on the lone-pair side differ, so no single length describes them. Compare like with like.'):'')+(cn===6&&/^(Mn3|Cr2|Cu2)$/.test(S.k)?W(ionL(d)+' is a Jahn–Teller ion: its octahedra are usually elongated, with four short bonds and two long, so compare a mean with a mean.'):'')+'<div class="out">'+out+'</div>';
  const pb=parseBonds(S.obs);
  if(pb.bad.length)h+=W('Couldn\'t read '+pb.bad.slice(0,4).map(t=>'“'+esc(t)+'”').join(', ')+'; left out. Use plain numbers in Å, such as 2.01 or 2.01×4.');
- if(pb.L.length){const L=pb.L,mean=L.reduce((a,b)=>a+b,0)/L.length;
+ if(pb.L.length){const L=pb.L,mean=L.reduce((a,b)=>a+b,0)/L.length,lo0=d.el==='H'?.7:1.2,odd=L.filter(x=>x<lo0||x>4.5);
+  if(odd.length)h+=W(pl(odd.length,'value looks','values look')+' unlike a bond length in Å ('+[...new Set(odd)].slice(0,3).join(', ')+'); '+(odd.length>1?'they are':'it is')+' included as typed.');
   if(L.length!==cn)h+=W('You entered '+pl(L.length,'bond','bonds')+' for CN '+ROM[cn]+'; the comparison uses their mean all the same.');
   h+='<div class="used"><h3>Your bonds against these</h3><p>Mean of your '+pl(L.length,'bond','bonds')+': <b>'+mean.toFixed(3)+' Å</b>.</p><ul>'
-   +exp.map(([n,e])=>'<li>'+(mean-e>=0?'+':'−')+Math.abs(mean-e).toFixed(3)+' Å ('+fmt(100*(mean-e)/e,1)+'%) from the '+n+(n==='measured mean'&&m[2]>0?', or '+Math.abs((mean-e)/m[2]).toFixed(1)+' standard deviations of Gagné\'s polyhedra':'')+'.</li>').join('')
+   +exp.map(([n,e])=>'<li>'+(mean-e>=0?'+':'−')+Math.abs(mean-e).toFixed(3)+' Å ('+fmt(100*(mean-e)/e,1)+'%) from the '+n+'.</li>').join('')
    +'</ul><p class="small">A mean can hide a distorted polyhedron, and the bond valence sum is a better test of a whole site: try <b>Bond valence sum, one site</b>.</p></div>'}
  h+='<div class="used"><h3>What it used</h3><ul>'+(sh?usedR('Cation',d,sh):'')+'<li><b>Anion</b> '+ANAME[X]+', '+ar+' Å'+(X==='O'?'':': Shannon\'s radius at CN '+ROM[ANI[X].cn])+'.</li><li>Bond valence: R = R₀ − b ln(s), with s = '+v+'/'+cn+', the valence each bond carries if all are equal.</li></ul><p class="small">For the value to use and why, with every coordination at once, open '+ionL(d)+' under <a href="#lookup">Look up</a>.</p></div>';
  return h}
 
 // ----- mixed site and doping series -----
 function msHTML(){const S=CS.ms;
- const cnsAll=[...new Set(CI.flatMap(d=>d.sh.map(x=>x[0])))].sort((a,b)=>a-b);if(!cnsAll.includes(+S.cn))S.cn='6';
- const cn=+S.cn,list=CI.filter(d=>hasCN(d,cn));
+ const cnsAll=[...new Set(CIP.flatMap(d=>d.sh.filter(x=>x[2]>0).map(x=>x[0])))].sort((a,b)=>a-b);if(!cnsAll.includes(+S.cn))S.cn='6';
+ const cn=+S.cn,list=CIP.filter(d=>hasCN(d,cn));
  let h='<div class="frm"><div class="f"><span>Coordination</span>'+selP('ms.cn','Coordination',cnsAll.map(c=>[String(c),'CN '+ROM[c]]),S.cn)+'</div>'
   +'<div class="f"><span>Site</span>'+rowsUI('ms.rows','Site',list)+'</div></div>';
  const st=site(S.rows,cn);
@@ -1067,8 +1072,8 @@ function msHTML(){const S=CS.ms;
   +fig(allm?mb.toFixed(3)+' Å':'–','mean bond to O²⁻, measured',allm?'Gagné\'s mean bond lengths at CN '+ROM[cn]+', weighted by amount.':'Gagné measured no '+st.parts.filter((p,i)=>!meas[i]).map(p=>ionL(p.d)).join(', ')+' at CN '+ROM[cn]+'.')
   +'</div>';
  // doping series: a dopant replaces part of one ion
- keep(S,'dop',list);const dd=D.ions[S.dop],dx=shPick(dd,cn),ri=Math.min(+S.rep||0,S.rows.length-1),rp=st.parts.find(p=>IK(p.d)===S.rows[ri][0]);
- h+='<div class="frm"><div class="f"><span>Dopant</span>'+selP('ms.dop','Dopant',ionOpts(list),S.dop)+'</div><div class="f"><span>replacing</span>'+selP('ms.rep','Ion it replaces',S.rows.map((r,i)=>[String(i),ionL(D.ions[r[0]])+' ('+esc(String(r[1]))+')']),String(ri))+'</div><div class="f"><span>up to x =</span>'+txtP('ms.xmax','Largest amount of dopant',S.xmax,'5em')+'</div></div>';
+ const ri=Math.min(+S.rep||0,S.rows.length-1),dlist=list.filter(d=>IK(d)!==S.rows[ri][0]);keep(S,'dop',dlist);const dd=D.ions[S.dop],dx=shPick(dd,cn),rp=st.parts.find(p=>IK(p.d)===S.rows[ri][0]);
+ h+='<div class="frm"><div class="f"><span>Dopant</span>'+selP('ms.dop','Dopant',ionOpts(dlist),S.dop)+'</div><div class="f"><span>replacing</span>'+selP('ms.rep','Ion it replaces',S.rows.map((r,i)=>[String(i),ionL(D.ions[r[0]])+' ('+esc(String(r[1]))+')']),String(ri))+'</div><div class="f"><span>up to x =</span>'+txtP('ms.xmax','Largest amount of dopant',S.xmax,'5em')+'</div></div>';
  const xm=amt(S.xmax);
  if(!rp)h+=W('The ion to replace has no amount on the site.');
  else if(!(xm>0))h+=W('Give the largest amount of dopant, such as 0.1 or 1/6.');
@@ -1082,19 +1087,19 @@ function msHTML(){const S=CS.ms;
  return h}
 
 // ----- pyrochlore or defect fluorite -----
-function pyHTML(){const S=CS.py,LA=CI.filter(d=>hasCN(d,8)),LB=CI.filter(d=>hasCN(d,6));
+function pyHTML(){const S=CS.py,LA=CIP.filter(d=>hasCN(d,8)),LB=CIP.filter(d=>hasCN(d,6));
  let h='<div class="frm"><div class="f"><span>A site, CN VIII</span>'+rowsUI('py.A','A site',LA)+'</div><div class="f"><span>B site, CN VI</span>'+rowsUI('py.B','B site',LB)+'</div></div>';
  const a=site(S.A,8),b=site(S.B,6),bad=[...a.bad,...b.bad];
  if(bad.length)h+=W(bad.join('; ')+'.');
  if(!a.tot||!b.tot)return h+W('Give each site at least one ion with an amount above zero.');
- const q=a.q+b.q,ratio=a.r/b.r,nm=[sumNote(a,'A site'),sumNote(b,'B site')].join('').trim();
+ const q=a.q+b.q,ratio=a.r/b.r,r2=Math.round(ratio*100)/100,nm=[sumNote(a,'A site'),sumNote(b,'B site')].join('').trim();
  const ab=a.parts.every(p=>p.d.v===3)&&b.parts.every(p=>p.d.v===4);
- const t=ratio<1.46?'Below 1.46: expect a defect (disordered) fluorite rather than an ordered pyrochlore.':ratio<=1.78?'Inside 1.46 to 1.78, the window in which A₂B₂O₇ oxides of A³⁺ and B⁴⁺ usually form ordered pyrochlores.':'Above 1.78: A³⁺₂B⁴⁺₂O₇ oxides here usually take a lower-symmetry structure instead, such as the monoclinic layered perovskite of La₂Ti₂O₇.';
- const edge=Math.min(Math.abs(ratio-1.46),Math.abs(ratio-1.78));
+ const t=r2<1.46?'Below 1.46: expect a defect (disordered) fluorite rather than an ordered pyrochlore.':r2<=1.78?'Inside 1.46 to 1.78, the window in which A₂B₂O₇ oxides of A³⁺ and B⁴⁺ usually form ordered pyrochlores.':'Above 1.78: A³⁺₂B⁴⁺₂O₇ oxides here usually take a lower-symmetry structure instead, such as the monoclinic layered perovskite of La₂Ti₂O₇.';
+ const edge=Math.min(Math.abs(ratio-1.46),Math.abs(ratio-1.78));// the window is quoted to two decimals, so the ratio is compared at two (Sm₂Ti₂O₇, 1.7835, is a pyrochlore)
  h+=(nm?W(nm):'')+(Math.abs(q-7)>1e-6?W('The mean charges add up to '+(+q.toFixed(3))+', not 7, so A₂B₂O₇ is not charge-balanced: the formula needs fewer or more anions, or other charges.'):'')
   +'<div class="out">'+fig('r<sub>A</sub>/r<sub>B</sub> = '+ratio.toFixed(3),'mean A radius over mean B radius',t+(edge<0.03?' It sits within 0.03 of a boundary, where synthesis temperature and thermal history decide as much as size.':'')+(ab?'':' The window was drawn for A³⁺ and B⁴⁺; with other charges, treat it as a rough guide.'))
   +fig(R3(a.r)+' Å','mean A radius, CN VIII','Shannon\'s radii weighted by amount.')+fig(R3(b.r)+' Å','mean B radius, CN VI','Shannon\'s radii weighted by amount.')+'</div>'
-  +'<div class="used"><h3>What it used</h3><ul>'+usedList('A',a.parts)+usedList('B',b.parts)+'<li>The window 1.46 ≤ r<sub>A</sub>/r<sub>B</sub> ≤ 1.78 for A³⁺₂B⁴⁺₂O₇ pyrochlores, from Subramanian and co-workers\' review (1983), with Shannon\'s radii at CN VIII for A and CN VI for B.</li></ul>'
+  +'<div class="used"><h3>What it used</h3><ul>'+usedList('A',a.parts)+usedList('B',b.parts)+'<li>The window 1.46 ≤ r<sub>A</sub>/r<sub>B</sub> ≤ 1.78 for A³⁺₂B⁴⁺₂O₇ pyrochlores, from Subramanian and co-workers\' review (1983), with Shannon\'s radii at CN VIII for A and CN VI for B. The ratio is compared to two decimals, as the window is quoted.</li></ul>'
   +'<p class="small">Size is not the whole story: many compositions near the lower boundary come out as defect fluorites when quenched, milled or irradiated, and order on annealing.</p></div>';
  return h}
 
@@ -1103,12 +1108,12 @@ function pyHTML(){const S=CS.py,LA=CI.filter(d=>hasCN(d,8)),LB=CI.filter(d=>hasC
 const spU=R=>{const R2=R*R;if(Math.abs(R2-1)<1e-9)return 6.3/24;return (3*R2-8+Math.sqrt(33*R2-8))/(24*(R2-1))};
 const spD=(a,u)=>[a*Math.sqrt(3)*(u-0.125),a*Math.sqrt(3*u*u-2*u+0.375)];
 const SPO=[['1.38','Shannon, four-coordinate O²⁻, as in spinel'],['1.366','Hawthorne and Gagné (2024)'],['1.40','Shannon, six-coordinate O²⁻']];
-function spHTML(){const S=CS.sp,LA=CI.filter(d=>hasCN(d,4)),LB=CI.filter(d=>hasCN(d,6));keep(S,'A',LA);keep(S,'B',LB);
+function spHTML(){const S=CS.sp,LA=CIP.filter(d=>hasCN(d,4)),LB=CIP.filter(d=>hasCN(d,6));keep(S,'A',LA);keep(S,'B',LB);
  const A=D.ions[S.A],B=D.ions[S.B],canInv=hasCN(A,6)&&hasCN(B,4);
  let h='<div class="frm"><div class="f"><span>A, tetrahedral</span>'+selP('sp.A','A cation',ionOpts(LA),S.A)+'</div><div class="f"><span>B, octahedral</span>'+selP('sp.B','B cation',ionOpts(LB),S.B)+'</div>'
-  +'<div class="f"><span>Inversion</span>'+txtP('sp.inv','Inversion parameter, 0 to 1',S.inv,'5.5em','0 to 1','number')+'</div>'
+  +'<div class="f"><span>Inversion</span>'+txtP('sp.inv','Inversion parameter, 0 to 1',S.inv,'5.5em','0 to 1')+'</div>'
   +'<div class="f"><span>Oxygen</span>'+selP('sp.ox','Oxygen radius',SPO.map(([v,l])=>[v,v+' Å, '+l]),S.ox)+'</div></div>';
- let i=amt(S.inv);const msg=[];
+ let i=String(S.inv).trim()===''?0:amt(S.inv);const msg=[];
  if(!(i>=0&&i<=1)){msg.push('Inversion is a fraction from 0 (normal) to 1 (inverse); 0 is used.');i=0}
  if(i>0&&!canInv){msg.push('Inversion puts B on the tetrahedral site and A on the octahedral one, but Shannon lists no '+(hasCN(B,4)?'CN VI radius for '+ionL(A):'CN IV radius for '+ionL(B))+'; 0 is used.');i=0}
  const aT=shPick(A,4),bM=shPick(B,6),bT=i>0?shPick(B,4):null,aM=i>0?shPick(A,6):null,rO=+S.ox;
@@ -1123,21 +1128,21 @@ function spHTML(){const S=CS.sp,LA=CI.filter(d=>hasCN(d,4)),LB=CI.filter(d=>hasC
  const ya=amt(S.a),yu0=amt(S.u);
  if(S.a.trim()||S.u.trim()){if(!(ya>0)||!(yu0>0))h+=W('Give both a, in Å, and u.');
   else{const ch1=yu0>0.3,yu=ch1?yu0-0.125:yu0,[yT,yM]=spD(ya,yu);
-   if(yu<=0.125||yu>=0.375)h+=W('That u gives no sensible spinel.');
+   if(yu<0.235||yu>0.29)h+=W('Oxide spinels have u between about 0.24 and 0.28 with the origin at the centre of symmetry (0.365 to 0.405 with it on the tetrahedral site), so '+esc(S.u.trim())+' looks wrong: check which origin your refinement used.');
    else h+='<p>'+(ch1?'Read as origin on the tetrahedral site (u > 0.3), so u = '+yu.toFixed(4)+' at the centre of symmetry. ':'')+'Your a and u give tetrahedral bonds of <b>'+yT.toFixed(3)+' Å</b> ('+fmt(100*(yT-dT)/dT,1)+'% from the radii above) and octahedral bonds of <b>'+yM.toFixed(3)+' Å</b> ('+fmt(100*(yM-dM)/dM,1)+'%). A large difference on one site points to the cation distribution, a valence or spin state, or the refinement.</p>'}}
  h+='<div class="used"><h3>What it used</h3><ul>'+usedR('A on T',A,aT)+(i?usedR('B on T',B,bT)+usedR('A on M',A,aM):'')+usedR('B on M',B,bM)
   +'<li>Inversion i puts (1 − i)A + iB on the tetrahedral site and (i/2)A + (1 − i/2)B on the octahedral one; radii are averaged by occupancy.</li>'
   +'<li>Cubic spinel geometry (O\'Neill and Navrotsky, 1983), origin at the centre of symmetry: d<sub>T</sub> = a√3 (u − 1/8) and d<sub>M</sub> = a√(3u² − 2u + 3/8). Given d<sub>T</sub> and d<sub>M</sub>, u = [3R² − 8 + √(33R² − 8)] / [24(R² − 1)] with R = d<sub>M</sub>/d<sub>T</sub>, and a follows from d<sub>T</sub>.</li></ul>'
-  +'<p class="small">Sums of Shannon\'s radii only approximate spinel bond lengths; O\'Neill and Navrotsky fitted their own spinel radii for that reason, so expect the predicted a to be off by a few hundredths of an ångström.</p></div>';
+  +'<p class="small">Sums of Shannon\'s radii only approximate spinel bond lengths, which is why O\'Neill and Navrotsky fitted their own spinel radii. With oxygen at 1.38 Å the predicted a is usually within a few hundredths of an ångström for simple oxide spinels; with the other two oxygen radii it is further off.</p></div>';
  return h}
 
 // ----- composition: molar mass, theoretical capacity, element cost -----
 const SUBD='₀₁₂₃₄₅₆₇₈₉';
-function parseF(s){s=String(s||'').replace(/[₀-₉]/g,c=>String(SUBD.indexOf(c))).replace(/\s+/g,'');const out={};let err=null,i=0;
+function parseF(s){s=String(s||'').replace(/[₀-₉]/g,c=>String(SUBD.indexOf(c))).replace(/\s+/g,'').replace(/\.(\d*)(H2O|D2O)(?=$|[·•*])/g,'·$1$2');const out={};let err=null,i=0;
  const num=()=>{const m=s.slice(i).match(/^(\d*\.?\d+)(?:\/(\d*\.?\d+))?/);if(!m)return 1;i+=m[0].length;return m[2]!=null?(+m[2]?+m[1]/+m[2]:NaN):+m[1]};
  const group=(mult,depth)=>{const acc={};
   while(i<s.length){const ch=s[i];
-   if(ch==='('||ch==='['){i++;const g=group(1,depth+1);if(err)return acc;if(s[i]!==')'&&s[i]!==']'){err='a bracket isn\'t closed';return acc}i++;const n=num();for(const k in g)acc[k]=(acc[k]||0)+g[k]*n}
+   if(ch==='('||ch==='['){i++;const g=group(1,depth+1);if(err)return acc;if(s[i]!==(ch==='('?')':']')){err=s[i]?'brackets don\'t match':'a bracket isn\'t closed';return acc}i++;const n=num();for(const k in g)acc[k]=(acc[k]||0)+g[k]*n}
    else if(ch===')'||ch===']'){if(!depth){err='a closing bracket has no opening one';i++;return acc}break}
    else if(/[A-Z]/.test(ch)){const m=s.slice(i).match(/^[A-Z][a-z]?/);let sym=m[0];if(!(F.el[sym]&&F.el[sym].aw)&&sym.length===2&&F.el[sym[0]]&&F.el[sym[0]].aw)sym=sym[0];
     if(!(F.el[sym]&&F.el[sym].aw)){err='“'+esc(m[0])+'” isn\'t an element';return acc}i+=sym.length;const n=num();acc[sym]=(acc[sym]||0)+n}
@@ -1154,7 +1159,7 @@ function cmOne(j){const S=CS.cm,f=S.f[j],p=parseF(f);if(p.err)return {err:p.err}
  const parts=Object.entries(p.el).map(([k,c])=>({k,c,w:c*F.el[k].aw/M,pr:F.el[k].price}));
  const priced=parts.filter(x=>x.pr),cost=priced.reduce((s,x)=>s+x.w*x.pr.usd_kg,0);
  return {el:p.el,M,n,Q,parts,priced,cost,unpriced:parts.filter(x=>!x.pr).map(x=>x.k),gross:priced.filter(x=>x.pr.gross).map(x=>x.k),lab:priced.filter(x=>x.pr.lab).map(x=>x.k),
-  crit:parts.filter(x=>F.el[x.k].uk||F.el[x.k].eu).map(x=>x.k+' ('+[F.el[x.k].uk&&'UK',F.el[x.k].eu&&'EU'].filter(Boolean).join(', ')+')'),
+  crit:parts.filter(x=>F.el[x.k].uk||F.el[x.k].eu).map(x=>x.k+' ('+[F.el[x.k].uk&&'UK: '+esc(F.el[x.k].uk),F.el[x.k].eu&&'EU: '+esc(F.el[x.k].eu)].filter(Boolean).join('; ')+')'),
   rad:parts.filter(x=>F.el[x.k].radio&&F.el[x.k].radio.level).map(x=>x.k)}}
 function cmHTML(){const S=CS.cm;
  let h=[0,1].map(j=>'<div class="frm"><div class="f"><span>'+(j?'Compare with':'Formula')+'</span>'+txtP('cm.f.'+j,j?'Formula to compare with':'Formula',S.f[j],'16em',j?'optional, e.g. LiCoO2':'e.g. Na2/3Ni1/3Mn2/3O2')+'</div>'
@@ -1165,7 +1170,7 @@ function cmHTML(){const S=CS.cm;
   return '<h3 class="cmh">'+nm+'</h3><div class="out">'+fig(r.M.toFixed(2),'g/mol','From standard atomic weights.')
    +fig(r.Q!=null?r.Q.toFixed(1):'–','mAh/g, theoretical',r.Q!=null?'For '+(+r.n.toFixed(4))+' electron'+(r.n===1?'':'s')+' per formula unit: nF / (3.6 M).':'Give the electrons transferred per formula unit.')
    +fig(r.priced.length?'US$'+money(r.cost).slice(1):'–','per kg, elements only',r.priced.length?'What the elements cost by mass at USGS 2025 prices'+(top.length?'; most of it from '+top.map(x=>x.k+' (US$'+money(x.w*x.pr.usd_kg).slice(1)+')').join(', '):'')+'.'+(r.unpriced.length?' No price for '+r.unpriced.join(', ')+', counted as nothing.':'')+(r.gross.length?' '+r.gross.join(', ')+': gross-weight price, so a lower bound.':'')+(r.lab.length?' '+r.lab.join(', ')+': small-lot laboratory price.':''):'USGS prices none of these elements.')
-   +'</div><p class="small">'+(r.crit.length?'On a critical list: '+r.crit.join('; ')+'. ':'No element here is on the UK 2024 or EU 2024 critical list. ')+(r.rad.length?'Radioactive: '+r.rad.join(', ')+'. ':'')+'</p>'};
+   +'</div><p class="small">'+(r.crit.length?'On a critical list, in the form the list names: '+r.crit.join(', ')+'. ':'No element here is on the UK 2024 or EU 2024 critical list. ')+(r.rad.length?'Radioactive: '+r.rad.join(', ')+'. ':'')+'</p>'};
  h+=R.map(col).join('');
  if(R[0]&&R[1]&&!R[0].err&&!R[1].err){const a=R[0],b=R[1],cmp=[];
   if(a.Q&&b.Q)cmp.push('capacity '+fmt(100*(b.Q-a.Q)/a.Q,1)+'%');if(a.priced.length&&b.priced.length&&a.cost)cmp.push('element cost '+fmt(100*(b.cost-a.cost)/a.cost,1)+'%');
@@ -1201,7 +1206,7 @@ function tourCo(){const d=D.ions.Co3,m=d.m.find(x=>x[0]===6),ls=d.sh.find(x=>x[3
  const f=D.ions.Fe3,fm=f.m.find(x=>x[0]===6),fl=f.sh.find(x=>x[3]==='LS'&&x[0]===6),fh=f.sh.find(x=>x[3]==='HS'&&x[0]===6);
  return {t:'Measured Co³⁺–O bonds point to low spin',
   p:'Gagné measured '+m[3]+' Co³⁺O₆ octahedra: mean Co–O '+m[1].toFixed(3)+' Å. Shannon\'s low-spin radius plus 1.40 Å gives '+(ls[2]+1.4).toFixed(3)+' Å ('+pc1(ls[2]+1.4,m[1])+'); his high-spin radius gives '+(hs[2]+1.4).toFixed(3)+' Å ('+pc1(hs[2]+1.4,m[1])+'). The bond lengths say low spin: the high-spin prediction is '+(hs[2]+1.4-m[1]).toFixed(2)+' Å longer than measured, the low-spin one '+(ls[2]+1.4-m[1]).toFixed(2)+' Å.',
-  more:'<p>Fe³⁺ goes the other way: '+fm[3]+' octahedra average '+fm[1].toFixed(3)+' Å, close to high spin ('+(fh[2]+1.4).toFixed(3)+' Å with 1.40, '+(fh[2]+1.366).toFixed(3)+' with 1.366) and well away from low spin ('+(fl[2]+1.4).toFixed(3)+'). With 1.366 Å for oxygen, Co³⁺ low spin comes to '+(ls[2]+1.366).toFixed(3)+' Å, within '+Math.abs(100*(ls[2]+1.366-m[1])/m[1]).toFixed(1)+'% of the measured mean.</p><p>Shannon starred the low-spin Co³⁺ radius as his most reliable. Where he lists two spin states, this page and Eir both use the starred one (high spin where he starred neither, as for Cr²⁺); the calculators let you choose either and say which they used. The survey doesn\'t record each structure\'s spin: the bond lengths are the evidence.</p>',
+  more:'<p>Fe³⁺ goes the other way: '+fm[3]+' octahedra average '+fm[1].toFixed(3)+' Å, close to high spin ('+(fh[2]+1.4).toFixed(3)+' Å with 1.40, '+(fh[2]+1.366).toFixed(3)+' with 1.366) and well away from low spin ('+(fl[2]+1.4).toFixed(3)+'). With 1.366 Å for oxygen, Co³⁺ low spin comes to '+(ls[2]+1.366).toFixed(3)+' Å, within '+Math.abs(100*(ls[2]+1.366-m[1])/m[1]).toFixed(1)+'% of the measured mean.</p><p>Shannon starred the low-spin Co³⁺ radius as his most reliable. Where he lists two spin states, this page and Eir both use the starred one (high spin where he starred neither, as for Cr²⁺); the perovskite and dopant calculators let you choose either; every calculator says which it used. The survey doesn\'t record each structure\'s spin: the bond lengths are the evidence.</p>',
   go:()=>openIon('O','Co',3),btn:'Show Co³⁺'}}
 function tourSe(){const d=D.ions.Se4,m3=d.m.find(x=>x[0]===3),m6=d.m.find(x=>x[0]===6),s=d.sh[0];const mins=d.m.filter(x=>x[3]>=3).map(x=>x[4]),cns3=d.m.filter(x=>x[3]>=3).map(x=>x[0]);
  return {t:'Se⁴⁺ has no single radius',
