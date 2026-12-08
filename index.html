@@ -991,7 +991,7 @@ Object.assign(CS,{
  bl:{k:'Mn3',cn:'6',X:'O',ox:'1.366',obs:''},
  ms:{cn:'6',rows:[['Ni2','1/3'],['Mn4','2/3']],dop:'Mg2',rep:'0',xmax:'0.1'},
  py:{A:[['Gd3','1']],B:[['Ti4','1']]},
- sp:{A:'Mg2',B:'Al3',inv:'0',ox:'1.38',a:'',u:''},
+ sp:{T:[['Mg2','1']],M:[['Al3','2']],ox:'1.38',a:'',u:''},
  cm:{f:['Na2/3Ni1/3Mn2/3O2','LiFePO4'],n:['2/3','1']}
 });
 const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'];
@@ -1108,21 +1108,22 @@ function pyHTML(){const S=CS.py,LA=CIP.filter(d=>hasCN(d,8)),LB=CIP.filter(d=>ha
 const spU=R=>{const R2=R*R;if(Math.abs(R2-1)<1e-9)return 6.3/24;return (3*R2-8+Math.sqrt(33*R2-8))/(24*(R2-1))};
 const spD=(a,u)=>[a*Math.sqrt(3)*(u-0.125),a*Math.sqrt(3*u*u-2*u+0.375)];
 const SPO=[['1.38','Shannon, four-coordinate O²⁻, as in spinel'],['1.366','Hawthorne and Gagné (2024)'],['1.40','Shannon, six-coordinate O²⁻']];
-function spHTML(){const S=CS.sp,LA=CIP.filter(d=>hasCN(d,4)),LB=CIP.filter(d=>hasCN(d,6));keep(S,'A',LA);keep(S,'B',LB);
- const A=D.ions[S.A],B=D.ions[S.B],canInv=hasCN(A,6)&&hasCN(B,4);
- let h='<div class="frm"><div class="f"><span>A, tetrahedral</span>'+selP('sp.A','A cation',ionOpts(LA),S.A)+'</div><div class="f"><span>B, octahedral</span>'+selP('sp.B','B cation',ionOpts(LB),S.B)+'</div>'
-  +'<div class="f"><span>Inversion</span>'+txtP('sp.inv','Inversion parameter, 0 to 1',S.inv,'5.5em','0 to 1')+'</div>'
-  +'<div class="f"><span>Oxygen</span>'+selP('sp.ox','Oxygen radius',SPO.map(([v,l])=>[v,v+' Å, '+l]),S.ox)+'</div></div>';
- let i=String(S.inv).trim()===''?0:amt(S.inv);const msg=[];
- if(!(i>=0&&i<=1)){msg.push('Inversion is a fraction from 0 (normal) to 1 (inverse); 0 is used.');i=0}
- if(i>0&&!canInv){msg.push('Inversion puts B on the tetrahedral site and A on the octahedral one, but Shannon lists no '+(hasCN(B,4)?'CN VI radius for '+ionL(A):'CN IV radius for '+ionL(B))+'; 0 is used.');i=0}
- const aT=shPick(A,4),bM=shPick(B,6),bT=i>0?shPick(B,4):null,aM=i>0?shPick(A,6):null,rO=+S.ox;
- const rT=(1-i)*aT[2]+(i?i*bT[2]:0),rM=(i?i/2*aM[2]:0)+(1-i/2)*bM[2],dT=rT+rO,dM=rM+rO,u=spU(dM/dT),a=dT/(Math.sqrt(3)*(u-0.125));
- if(A.v+2*B.v!==8)msg.push(ionL(A)+' and two '+ionL(B)+' carry '+(A.v+2*B.v)+'+, not 8+, so AB₂O₄ is not charge-balanced.');
- if(/^(Mn3|Cu2|Cr2)$/.test(S.B)||/^(Cu2)$/.test(S.A))msg.push('A Jahn–Teller ion: many such spinels are tetragonal, and these relations hold for cubic spinels only.');
- h+=(msg.length?W(msg.join(' ')):'')+'<div class="out">'+fig('a = '+a.toFixed(3)+' Å','predicted cell edge','From the two bond lengths, for a cubic spinel (Fd3̄m).')
+function spHTML(){const S=CS.sp,LT=CIP.filter(d=>hasCN(d,4)),LM=CIP.filter(d=>hasCN(d,6));
+ let h='<div class="frm"><div class="f"><span>Tetrahedral site, CN IV</span>'+rowsUI('sp.T','Tetrahedral site',LT)+'</div><div class="f"><span>Octahedral site, CN VI</span>'+rowsUI('sp.M','Octahedral site',LM)+'</div>'
+  +'<div class="f"><span>Oxygen</span>'+selP('sp.ox','Oxygen radius',SPO.map(([v,l])=>[v,v+' Å, '+l]),S.ox)+'</div></div>'
+  +'<p class="small">Amounts per AB₂O₄, so the tetrahedral site holds 1 and the octahedral 2: LiMn₂O₄ is Li 1 | Mn³⁺ 1, Mn⁴⁺ 1, and inverse NiFe₂O₄ is Fe³⁺ 1 | Ni²⁺ 1, Fe³⁺ 1. Amounts per a larger formula, such as Li 1, Co 1 | Li 1, Ti 3 for Li₂CoTi₃O₈, are scaled down.</p>';
+ const T=site(S.T,4),M=site(S.M,6),msg=[...T.bad,...M.bad].map(s=>s+'.');
+ if(!T.tot||!M.tot)return h+W((msg.length?msg.join(' ')+' ':'')+'Give each site at least one ion with an amount above zero.');
+ const per=M.tot/T.tot;
+ if(Math.abs(per-2)>0.01)msg.push('The octahedral site should hold twice as much as the tetrahedral one, but yours hold '+(+M.tot.toFixed(4))+' and '+(+T.tot.toFixed(4))+'; each site is averaged as given, so check the amounts.');
+ else if(Math.abs(T.tot-1)>1e-6)msg.push('Read per formula with '+(+(4*T.tot).toFixed(3))+' oxygens and scaled to AB₂O₄.');
+ const q=T.q+2*M.q;
+ if(Math.abs(q-8)>0.005)msg.push('The cations carry '+(+q.toFixed(3))+'+ per AB₂O₄, not 8+, so it is not charge-balanced.');
+ if(M.parts.some(p=>/^(Mn3|Cu2|Cr2)$/.test(IK(p.d)))||T.parts.some(p=>IK(p.d)==='Cu2'))msg.push('A Jahn–Teller ion: many such spinels are tetragonal, at least at low temperature, and these relations hold for cubic spinels only.');
+ const rO=+S.ox,dT=T.r+rO,dM=M.r+rO,u=spU(dM/dT),a=dT/(Math.sqrt(3)*(u-0.125));
+ h+=(msg.length?W(msg.join(' ')):'')+'<div class="out">'+fig('a = '+a.toFixed(3)+' Å','predicted cell edge','From the two mean bond lengths, for a cubic spinel (Fd3̄m).')
   +fig('u = '+u.toFixed(4),'oxygen parameter','Origin at the centre of symmetry, where an ideal close-packed array has u = 0.25; with the origin on the tetrahedral site this is '+(u+0.125).toFixed(4)+' (ideal 0.375).')
-  +fig(dT.toFixed(3)+' / '+dM.toFixed(3)+' Å','tetrahedral / octahedral bond','Mean radii '+rT.toFixed(3)+' and '+rM.toFixed(3)+' Å, plus O²⁻ at '+rO+' Å.')+'</div>';
+  +fig(dT.toFixed(3)+' / '+dM.toFixed(3)+' Å','tetrahedral / octahedral bond','Mean radii '+T.r.toFixed(3)+' and '+M.r.toFixed(3)+' Å, weighted by amount, plus O²⁻ at '+rO+' Å.')+'</div>';
  // the reverse: bond lengths from a refined a and u
  h+='<div class="frm"><div class="f"><span>Your a (Å)</span>'+txtP('sp.a','Your refined cell edge in Å',S.a,'6.5em','e.g. 8.0832')+'</div><div class="f"><span>and u</span>'+txtP('sp.u','Your refined oxygen parameter',S.u,'6.5em','e.g. 0.2624')+'</div></div>';
  const ya=amt(S.a),yu0=amt(S.u);
@@ -1130,12 +1131,11 @@ function spHTML(){const S=CS.sp,LA=CIP.filter(d=>hasCN(d,4)),LB=CIP.filter(d=>ha
   else{const ch1=yu0>0.3,yu=ch1?yu0-0.125:yu0,[yT,yM]=spD(ya,yu);
    if(yu<0.235||yu>0.29)h+=W('Oxide spinels have u between about 0.24 and 0.28 with the origin at the centre of symmetry (0.365 to 0.405 with it on the tetrahedral site), so '+esc(S.u.trim())+' looks wrong: check which origin your refinement used.');
    else h+='<p>'+(ch1?'Read as origin on the tetrahedral site (u > 0.3), so u = '+yu.toFixed(4)+' at the centre of symmetry. ':'')+'Your a and u give tetrahedral bonds of <b>'+yT.toFixed(3)+' Å</b> ('+fmt(100*(yT-dT)/dT,1)+'% from the radii above) and octahedral bonds of <b>'+yM.toFixed(3)+' Å</b> ('+fmt(100*(yM-dM)/dM,1)+'%). A large difference on one site points to the cation distribution, a valence or spin state, or the refinement.</p>'}}
- h+='<div class="used"><h3>What it used</h3><ul>'+usedR('A on T',A,aT)+(i?usedR('B on T',B,bT)+usedR('A on M',A,aM):'')+usedR('B on M',B,bM)
-  +'<li>Inversion i puts (1 − i)A + iB on the tetrahedral site and (i/2)A + (1 − i/2)B on the octahedral one; radii are averaged by occupancy.</li>'
+ h+='<div class="used"><h3>What it used</h3><ul>'+usedList('T',T.parts)+usedList('M',M.parts)
+  +'<li>Each site\'s radius is the amount-weighted mean of its cations\' radii. Where ordering splits a site into several positions, as in Li₂CoTi₃O₈ (P4₃32), this uses their average.</li>'
   +'<li>Cubic spinel geometry (O\'Neill and Navrotsky, 1983), origin at the centre of symmetry: d<sub>T</sub> = a√3 (u − 1/8) and d<sub>M</sub> = a√(3u² − 2u + 3/8). Given d<sub>T</sub> and d<sub>M</sub>, u = [3R² − 8 + √(33R² − 8)] / [24(R² − 1)] with R = d<sub>M</sub>/d<sub>T</sub>, and a follows from d<sub>T</sub>.</li></ul>'
   +'<p class="small">Sums of Shannon\'s radii only approximate spinel bond lengths, which is why O\'Neill and Navrotsky fitted their own spinel radii. With oxygen at 1.38 Å the predicted a is usually within a few hundredths of an ångström for simple oxide spinels; with the other two oxygen radii it is further off.</p></div>';
  return h}
-
 // ----- composition: molar mass, theoretical capacity, element cost -----
 const SUBD='₀₁₂₃₄₅₆₇₈₉';
 function parseF(s){s=String(s||'').replace(/[₀-₉]/g,c=>String(SUBD.indexOf(c))).replace(/\s+/g,'').replace(/\.(\d*)(H2O|D2O)(?=$|[·•*])/g,'·$1$2');const out={};let err=null,i=0;
