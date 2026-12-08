@@ -33,8 +33,9 @@
 
 /* Find a dopant on a wide screen: size controls left, table centre, filters right */
 .tlay>#filtCtl{margin:-8px 0 14px}
-@media (min-width:1480px){
-#dopant .tlay{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,2.3fr) minmax(300px,1fr);grid-template-areas:"a t f";gap:0 22px;align-items:start;margin-top:16px}
+@media (min-width:1800px){
+#dopant #tablesec>.wrap{max-width:2000px}
+#dopant .tlay{display:grid;grid-template-columns:minmax(280px,330px) minmax(0,1fr) minmax(280px,330px);grid-template-areas:"a t f";gap:0 22px;align-items:start;margin-top:16px}
 #dopant #ctlA{grid-area:a}#dopant .tmain{grid-area:t}#dopant #filtCtl{grid-area:f}
 #dopant #ctlA,#dopant #filtCtl{margin:0;padding:14px 14px 16px;background:var(--band);border:1px solid var(--div);border-radius:12px;gap:10px}
 #dopant .tlay .row{gap:6px}
@@ -115,7 +116,7 @@ details p{font-size:15.5px}
 .pt{display:grid;grid-template-columns:repeat(18,minmax(36px,1fr));gap:3px;min-width:690px}
 .pt button{aspect-ratio:auto;min-height:max(36.2px,calc((100cqi - 51px)/18*1.02));border:0;border-radius:4px;padding:2px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;transition:transform .15s}
 .pt button b{font-size:clamp(13px,1.45cqi,22px)}
-.pt button i{font-style:normal;font-size:clamp(11px,1cqi,16px);font-variant-numeric:tabular-nums}
+.pt button i{font-style:normal;white-space:pre-line;font-size:clamp(11px,1cqi,16px);font-variant-numeric:tabular-nums}
 .pt button.none{background:transparent;border:1px dashed var(--rule);color:var(--quiet);cursor:default}
 .pt button.lp{box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 3px currentColor}
 .pt button.sel{outline:3px solid var(--acc);outline-offset:1px;transform:scale(1.06);z-index:1}
@@ -213,7 +214,7 @@ footer .wrap{border-top:1px solid var(--div);padding-top:14px}
 @media (max-width:370px){.tabs{padding:0 4px}.tabs a{padding:9px 6px 6px;font-size:14px}}
 #cands table{min-width:900px}
 .tabs a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--acc)}
-.pt button.out{margin:0;background:transparent;border:1px dotted var(--quiet);color:var(--quiet);opacity:.55}
+.pt button.out{margin:0;gap:0;background:transparent;border:1px dotted var(--quiet);color:var(--quiet);opacity:.55}
 .filt{display:grid;gap:6px;margin-top:6px;padding-top:12px;border-top:1px solid var(--div)}
 .filt .ck{display:flex;flex-wrap:wrap;gap:6px}
 .filt .ck label,.filt label.tg{display:flex;align-items:center;gap:7px;min-height:36px;padding:4px 12px;border:1px solid var(--rule);border-radius:18px;font-size:14px;color:var(--ink);cursor:pointer}
@@ -595,11 +596,11 @@ function drawTable(){
     const lpI=IONS.filter(d=>d.el===e.s&&d.lp&&okCharge(d)&&meas(d,an).length);if(a&&lpI.length){cls+=' lp';lab+='; includes the lone-pair cation'+(lpI.length>1?'s ':' ')+lpI.map(d=>ion(d.el,d.v)).join(', ')}}
    else{const z=sizeEl(e.s);
     if(!z){cls='none';lab+=': no ion tabulated at CN '+scn}
-    else if(!z.cand.length){cls='out';txt=z.outs.map(k=>SUP[k.d.v]).join(' ');lab+=' at CN '+scn+': ruled out by your filters ('+z.outs.map(k=>ion(k.d.el,k.d.v)+': '+k.w.join(', ')).join('; ')+')'}
-    else if(target==null){cls='lit';txt=z.cand.map(k=>SUP[k.d.v]).join(' ');lab+=' at CN '+scn+': '+z.cand.map(k=>ion(k.d.el,k.d.v)+' '+k.x.toFixed(3)+' Å').join(', ')}
+    else if(!z.cand.length){cls='out';txt=runs([...new Set(z.outs.map(k=>k.d.v))].sort((a,b)=>a-b));lab+=' at CN '+scn+': ruled out by your filters ('+z.outs.map(k=>ion(k.d.el,k.d.v)+': '+k.w.join(', ')).join('; ')+')'}
+    else if(target==null){cls='lit';txt=runs([...new Set(z.cand.map(k=>k.d.v))].sort((a,b)=>a-b));lab+=' at CN '+scn+': '+z.cand.map(k=>ion(k.d.el,k.d.v)+' '+k.x.toFixed(3)+' Å').join(', ')}
     else{const b=z.best,inn=Math.abs(b.dp)<=tol;
      if(inn){const col=vik(.5+.5*b.dp/tol);sty='background:'+col+';color:'+(lum(col)>.28?'#0D1925':'#ECEDEE')}else cls='far';
-     txt=SUP[b.d.v]+(inn?' '+fmt(b.dp,1):'');
+     txt='+'+b.d.v+(inn?'\n'+fmt(b.dp,1)+'%':'');
      lab+=': '+ion(b.d.el,b.d.v)+' '+b.x.toFixed(3)+' Å, '+fmt(b.dp,1)+'% from the target'+(inn?'':', outside ±'+tol+'%')}}
    if(e.s===selEl||(view==='size'&&host&&D.ions[host].el===e.s))cls+=' sel';
    cells.push('<button data-s="'+e.s+'" data-r="'+r+'" data-c="'+c+'" class="'+cls.trim()+'" style="'+sty+'" aria-label="'+esc(lab)+'"><b>'+e.s+'</b><i>'+esc(txt)+'</i></button>')}}
