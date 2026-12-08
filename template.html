@@ -49,6 +49,27 @@
 #dopant .filt>p.small{margin:4px 0 0;font-size:12.5px}
 #dopant .tmain .key{margin-top:10px}
 }
+
+/* calculator groups, site editors and the layered-oxide map */
+#ctab{display:grid;gap:2px;margin:10px 0 14px}
+.cg{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
+.cg>span{min-width:9.5em;font-size:14px;color:var(--lab)}
+.cg .chips{margin:4px 0}
+#cpanel input[type=text],#cpanel input[type=number]{background:var(--band);color:var(--ink);border:1px solid var(--rule);border-radius:8px;font:inherit;font-size:15px;min-height:40px;padding:6px 10px;max-width:100%}
+.rws{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.rw{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rws button{min-height:36px;border-radius:18px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:4px 12px;cursor:pointer}
+.rws button.rm{min-width:36px;padding:0}
+.f .small{color:var(--lab)}
+table.ct{border-collapse:collapse;font-size:14.5px;margin:4px 0 8px}
+table.ct th,table.ct td{padding:4px 12px;border-bottom:1px solid var(--div)}
+table.ct th{color:var(--lab);font-weight:400}
+table.ct .n{text-align:right;font-variant-numeric:tabular-nums}
+.cmh{font-size:17px;margin:16px 0 0;color:var(--ink)}
+.lyfig{margin:6px 0 10px;max-width:600px}
+.lyfig svg{width:100%;height:auto;font-size:12px;fill:var(--lab)}
+.lyfig svg text{fill:var(--lab)}
+.lyfig figcaption{margin-top:4px}
 </style>
 <style>
 /* VOICE work: an audit for a crystallographer, graphics-desk calm, every number traceable
@@ -313,7 +334,7 @@ header.band h1{max-width:32ch;font-size:clamp(30px,3.6vw,44px)}
 <h2>Calculators that say what they used</h2>
 <p class="lede">Each answer comes with the radii, flags and anion radius behind it. The menus offer only ions that work at that site; where Shannon lists no radius at the usual coordination, the calculator says which one it used instead. The dopant size comparison is under <a href="#dopant">Find a dopant</a>.</p>
 <details class="terms"><summary>Terms used here</summary><p><b>CN</b>, coordination number: how many anions surround the cation. Shannon writes it in Roman numerals (XII is 12) and marks square-planar and pyramidal shapes. <b>Flags</b>: Shannon's note on how he got each radius; starred ones are his most reliable. <b>v.u.</b>, valence units: the share of a cation's charge each bond carries, so a cation's bonds should add up to its charge. <b>R₀ and b</b>: the two constants fitted for each cation–anion pair in the bond valence formula. Older sets fix b at 0.37 Å.</p></details>
-<div class="chips" id="ctab" aria-label="Calculator"><button aria-pressed="true" data-k="pv">Perovskite factors</button><button aria-pressed="false" data-k="bs">Bond valence sum, one site</button></div>
+<div id="ctab" aria-label="Calculator"><div class="cg"><span>Structure fields</span><div class="chips"><button aria-pressed="true" data-k="pv">Perovskite factors</button><button aria-pressed="false" data-k="py">Pyrochlore or fluorite</button><button aria-pressed="false" data-k="sp">Spinel</button><button aria-pressed="false" data-k="ly">Layered sodium oxide</button></div></div><div class="cg"><span>Sites and bonds</span><div class="chips"><button aria-pressed="false" data-k="bl">Expected bond length</button><button aria-pressed="false" data-k="ms">Mixed site and doping</button><button aria-pressed="false" data-k="bs">Bond valence sum, one site</button></div></div><div class="cg"><span>Composition</span><div class="chips"><button aria-pressed="false" data-k="cm">Molar mass, capacity and cost</button></div></div></div>
 <div id="cpanel"></div>
 </div></section>
 </div>
@@ -820,7 +841,7 @@ const IDEAS=[['An ion page for every cation','The ion panel, with its own addres
 ['Downloads and citation','Versioned CSV and JSON with a DOI for each release, a cite-this box, and sources at every value. Cookie-free visitor counts from day one.']];
 document.getElementById('ideas').innerHTML=IDEAS.map(i=>'<div><h3>'+esc(i[0])+'</h3><p>'+esc(i[1])+'</p></div>').join('');
 
-const REFS=['R. D. Shannon, Acta Cryst. A32 (1976) 751–767, doi:10.1107/S0567739476001551.','F. C. Hawthorne and O. C. Gagné, Acta Cryst. B80 (2024) 326–339, doi:10.1107/S2052520624005080 (CC BY).','O. C. Gagné and F. C. Hawthorne, Acta Cryst. B71 (2015) 562–578; B72 (2016) 602–625; B74 (2018) 63–78 and 79–96; IUCrJ 7 (2020) 581–629. O. C. Gagné, Acta Cryst. B74 (2018) 49–62.','O. C. Gagné, Chem. Sci. 12 (2021) 4599–4622, doi:10.1039/D0SC06028C (Table 1).','I. D. Brown, bvparm2020.cif, International Union of Crystallography (iucr.org/resources/data/datasets/bond-valence-parameters). Copyright I. D. Brown; used and redistributed here without fee for non-profit purposes under his notice, which the repository reproduces with the changes made: one row read as Pm³⁺–I rather than Pm³⁺–Cl, only rows at each anion\'s usual charge kept, and notes reworded. N. E. Brese and M. O\'Keeffe, Acta Cryst. B47 (1991) 192–197.','H. Chen and S. Adams, IUCrJ 4 (2017) 614–625.','I. D. Brown and D. Altermatt, Acta Cryst. B41 (1985) 244–247. Other bond valence parameters in the calculator: as cited in bvparm2020 (hover over a source).','V. M. Goldschmidt, Naturwissenschaften 14 (1926) 477–485.','C. J. Bartel, C. Sutton, B. R. Goldsmith, R. Ouyang, C. B. Musgrave, L. M. Ghiringhelli and M. Scheffler, Sci. Adv. 5 (2019) eaav0693, doi:10.1126/sciadv.aav0693.','Supporting information of the five Gagné and Gagné and Hawthorne papers: raw bond lengths per polyhedron (journals.iucr.org).','Eir 2.0.51, Data folder (github.com/SuperBladesman/Eir, doi:10.5281/zenodo.24755882); Eir 2.0.50 for the before; mendeleev 1.4.0; pymatgen 2026.10.24; pyrolite 0.3.9; github.com/prtkm/ionic-radii.','Colour: F. Crameri, Scientific colour maps, Zenodo (2018), doi:10.5281/zenodo.1243862; Geosci. Model Dev. 11 (2018) 2541–2562; F. Crameri, G. E. Shephard and P. J. Heron, Nat. Commun. 11 (2020) 5444. Vik and batlow, v8.0.','U.S. Geological Survey, Mineral Commodity Summaries 2026, doi:10.3133/mcs2026; data release, doi:10.5066/P1WKQ63T (public domain). Prices and world production behind the cost and supply flags.','Regulation (EC) No 1272/2008 (CLP), Annex VI, Table 3, as amended to its 23rd adaptation to technical progress; entries found with ECHA\'s unofficial table of Annex VI (ATP23).','IARC Monographs on the Identification of Carcinogenic Hazards to Humans, list of classifications, monographs.iarc.who.int (read 7 December 2026).','Directive 2011/65/EU (RoHS), Annex II as amended by Commission Delegated Directive (EU) 2015/863, and Annex III.','F. G. Kondev, M. Wang, W. J. Huang, S. Naimi and G. Audi, Chin. Phys. C 45 (2021) 030001 (NUBASE2020), and W. M. Haynes (ed.), CRC Handbook of Chemistry and Physics, 95th edn (CRC Press, 2014), both as given in the mendeleev Python package.','G. Mudd et al., UK 2024 Criticality Assessment, British Geological Survey Open Report OR/24/047 (2024).','Regulation (EU) 2024/1252 (Critical Raw Materials Act), Annex II.'];
+const REFS=['R. D. Shannon, Acta Cryst. A32 (1976) 751–767, doi:10.1107/S0567739476001551.','F. C. Hawthorne and O. C. Gagné, Acta Cryst. B80 (2024) 326–339, doi:10.1107/S2052520624005080 (CC BY).','O. C. Gagné and F. C. Hawthorne, Acta Cryst. B71 (2015) 562–578; B72 (2016) 602–625; B74 (2018) 63–78 and 79–96; IUCrJ 7 (2020) 581–629. O. C. Gagné, Acta Cryst. B74 (2018) 49–62.','O. C. Gagné, Chem. Sci. 12 (2021) 4599–4622, doi:10.1039/D0SC06028C (Table 1).','I. D. Brown, bvparm2020.cif, International Union of Crystallography (iucr.org/resources/data/datasets/bond-valence-parameters). Copyright I. D. Brown; used and redistributed here without fee for non-profit purposes under his notice, which the repository reproduces with the changes made: one row read as Pm³⁺–I rather than Pm³⁺–Cl, only rows at each anion\'s usual charge kept, and notes reworded. N. E. Brese and M. O\'Keeffe, Acta Cryst. B47 (1991) 192–197.','H. Chen and S. Adams, IUCrJ 4 (2017) 614–625.','I. D. Brown and D. Altermatt, Acta Cryst. B41 (1985) 244–247. Other bond valence parameters in the calculator: as cited in bvparm2020 (hover over a source).','V. M. Goldschmidt, Naturwissenschaften 14 (1926) 477–485.','C. J. Bartel, C. Sutton, B. R. Goldsmith, R. Ouyang, C. B. Musgrave, L. M. Ghiringhelli and M. Scheffler, Sci. Adv. 5 (2019) eaav0693, doi:10.1126/sciadv.aav0693.','Supporting information of the five Gagné and Gagné and Hawthorne papers: raw bond lengths per polyhedron (journals.iucr.org).','Eir 2.0.51, Data folder (github.com/SuperBladesman/Eir, doi:10.5281/zenodo.24755882); Eir 2.0.50 for the before; mendeleev 1.4.0; pymatgen 2026.10.24; pyrolite 0.3.9; github.com/prtkm/ionic-radii.','Colour: F. Crameri, Scientific colour maps, Zenodo (2018), doi:10.5281/zenodo.1243862; Geosci. Model Dev. 11 (2018) 2541–2562; F. Crameri, G. E. Shephard and P. J. Heron, Nat. Commun. 11 (2020) 5444. Vik and batlow, v8.0.','U.S. Geological Survey, Mineral Commodity Summaries 2026, doi:10.3133/mcs2026; data release, doi:10.5066/P1WKQ63T (public domain). Prices and world production behind the cost and supply flags.','Regulation (EC) No 1272/2008 (CLP), Annex VI, Table 3, as amended to its 23rd adaptation to technical progress; entries found with ECHA\'s unofficial table of Annex VI (ATP23).','IARC Monographs on the Identification of Carcinogenic Hazards to Humans, list of classifications, monographs.iarc.who.int (read 7 December 2026).','Directive 2011/65/EU (RoHS), Annex II as amended by Commission Delegated Directive (EU) 2015/863, and Annex III.','F. G. Kondev, M. Wang, W. J. Huang, S. Naimi and G. Audi, Chin. Phys. C 45 (2021) 030001 (NUBASE2020), and W. M. Haynes (ed.), CRC Handbook of Chemistry and Physics, 95th edn (CRC Press, 2014), both as given in the mendeleev Python package.','G. Mudd et al., UK 2024 Criticality Assessment, British Geological Survey Open Report OR/24/047 (2024).','Regulation (EU) 2024/1252 (Critical Raw Materials Act), Annex II.','C. Zhao, Q. Wang, Z. Yao et al., Science 370 (2020) 708–711, doi:10.1126/science.aay9972. The cationic potential and the P2/O3 dividing line.','M. A. Subramanian, G. Aravamudan and G. V. Subba Rao, Prog. Solid State Chem. 15 (1983) 55–143. Oxide pyrochlores, a review: the rA/rB window.','H. St. C. O\'Neill and A. Navrotsky, Am. Mineral. 68 (1983) 181–194. Simple spinels: bond lengths from a and u.','Y. Zhang, Y. J. Zhou, J. P. Lin, G. L. Chen and P. K. Liaw, Adv. Eng. Mater. 10 (2008) 534–538. The size mismatch δ.','Standard atomic weights as given in the mendeleev Python package; Faraday constant from CODATA 2018.'];
 document.getElementById('refs').innerHTML=REFS.map(r=>'<li>'+esc(r)+'</li>').join('');
 
 drawCtl();drawTable();drawIon();
@@ -967,15 +988,253 @@ function bsHTML(){
  return h}
 
 const cpanel=document.getElementById('cpanel'),dpanel=document.getElementById('dpanel');
+// ---------- calculators added December 2026: bond length, mixed site, pyrochlore, spinel, layered Na oxide, composition ----------
+Object.assign(CS,{
+ bl:{k:'Mn3',cn:'6',X:'O',ox:'1.366',obs:''},
+ ms:{cn:'6',rows:[['Ni2','1/3'],['Mn4','2/3']],dop:'Mg2',rep:'0',xmax:'0.1'},
+ py:{A:[['Gd3','1']],B:[['Ti4','1']]},
+ sp:{A:'Mg2',B:'Al3',inv:'0',ox:'1.38',a:'',u:''},
+ ly:{x:'2/3',rows:[['Ni2','1/3'],['Mn4','2/3']]},
+ cm:{f:['Na2/3Ni1/3Mn2/3O2','LiFePO4'],n:['2/3','1']}
+});
+const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'];
+const W=s=>'<div class="warn">'+s+'</div>';
+// amounts: 0.25, 1/3 or ,25; anything else is NaN and reported
+const amt=s=>{s=String(s==null?'':s).trim().replace(',','.');const m=s.match(/^(\d*\.?\d+)\s*\/\s*(\d*\.?\d+)$/);if(m)return +m[2]?+m[1]/+m[2]:NaN;return /^\d*\.?\d+$/.test(s)?+s:NaN};
+const getP=path=>path.split('.').reduce((o,k)=>o==null?o:o[k],CS);
+const setP=(path,v)=>{const ks=path.split('.'),last=ks.pop();ks.reduce((o,k)=>o[k],CS)[last]=v};
+const pid=path=>'in_'+path.replace(/\./g,'_');
+const selP=(path,lab,opts,cur)=>'<select data-p="'+path+'" id="'+pid(path)+'" aria-label="'+lab+'">'+opts.map(([v,t])=>'<option value="'+esc(String(v))+'"'+(String(v)===String(cur)?' selected':'')+'>'+t+'</option>').join('')+'</select>';
+const txtP=(path,lab,cur,w,ph,type)=>'<input type="'+(type||'text')+'" data-p="'+path+'" id="'+pid(path)+'" aria-label="'+lab+'" value="'+esc(String(cur))+'" style="width:'+(w||'7em')+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+(type==='number'?' min="0" max="1" step="0.05"':' inputmode="decimal"')+' spellcheck="false" autocomplete="off">';
+const ionOpts=list=>list.map(d=>[IK(d),ionL(d)]);
+const keep=(obj,key,list)=>{if(!list.some(d=>IK(d)===obj[key]))obj[key]=list.length?IK(list[0]):obj[key]};
+function rowsUI(path,lab,list){const rows=getP(path);rows.forEach(r=>{if(!list.some(d=>IK(d)===r[0]))r[0]=IK(list[0])});
+ return '<div class="rws">'+rows.map((r,i)=>'<div class="rw">'+selP(path+'.'+i+'.0',lab+', ion '+(i+1),ionOpts(list),r[0])+txtP(path+'.'+i+'.1',lab+', amount of ion '+(i+1),r[1],'5.5em')
+  +(rows.length>1?'<button type="button" class="rm" data-rm="'+path+'.'+i+'" aria-label="Remove ion '+(i+1)+'">×</button>':'')+'</div>').join('')
+  +(rows.length<8?'<button type="button" class="add" data-add="'+path+'">+ add an ion</button>':'')+'</div>'}
+// a site of several ions at one CN: amount-weighted mean radius and charge
+function site(rows,cn){const parts=[],bad=[];let tot=0;
+ for(const [k,a] of rows){const d=D.ions[k],w=amt(a);if(!d)continue;
+  if(!(w>=0)){bad.push('“'+esc(String(a))+'” for '+ionL(d)+' isn\'t an amount');continue}
+  const x=shPick(d,cn);if(!x){bad.push('Shannon lists no CN '+ROM[cn]+' radius for '+ionL(d));continue}
+  if(w>0){parts.push({d,w,x});tot+=w}}
+ const r=tot?parts.reduce((s,p)=>s+p.w*p.x[2],0)/tot:NaN,q=tot?parts.reduce((s,p)=>s+p.w*p.d.v,0)/tot:NaN;
+ return {parts,bad,tot,r,q}}
+const sumNote=(st,what)=>Math.abs(st.tot-1)>1e-6&&st.tot?' The amounts'+(what?' on the '+what:'')+' add up to '+(+st.tot.toFixed(4))+', so they are scaled to 1.':'';
+const usedList=(role,parts)=>parts.map(p=>usedR(role,p.d,p.x).replace('<li>','<li>'+(parts.length>1?'<span class="small">'+(+p.w.toFixed(4))+' ×</span> ':''))).join('');
+
+// ----- expected bond length -----
+function blHTML(){const S=CS.bl;let d=D.ions[S.k];if(!d||!CI.includes(d)){S.k='Mn3';d=D.ions.Mn3}
+ const X=ANI[S.X]?S.X:'O',MS=X==='O'?d.m:X==='N'?(d.mN||[]):[];
+ const cns=[...new Set([...d.sh.map(x=>x[0]),...MS.map(m=>m[0])])].sort((a,b)=>a-b);
+ if(!cns.includes(+S.cn))S.cn=String(cns.includes(6)?6:cns[0]);const cn=+S.cn,ar=X==='O'?+S.ox:ANI[X].r;
+ let h='<div class="frm"><div class="f"><span>Cation</span>'+selP('bl.k','Cation',ionOpts(CI),S.k)+selP('bl.cn','Coordination',cns.map(c=>[String(c),'CN '+ROM[c]]),S.cn)+'</div>'
+  +'<div class="f"><span>Anion</span>'+selP('bl.X','Anion',D.anions.map(a=>[a.s,ANAME[a.s]]),X)+(X==='O'?selP('bl.ox','Oxygen radius',OXR.map(([v,l])=>[v,v+' Å, '+l]),S.ox):'')+'</div>'
+  +'<div class="f wide"><label for="'+pid('bl.obs')+'">Your bond lengths (Å), if you want them checked</label><textarea data-p="bl.obs" id="'+pid('bl.obs')+'" rows="1" spellcheck="false" placeholder="e.g. 1.92×4 2.15×2">'+esc(S.obs)+'</textarea></div></div>';
+ const v=d.v,sh=shPick(d,cn),alt=d.sh.filter(x=>x[0]===cn&&x!==sh),P=(D.P[S.k+'|'+X]||[]),m=MS.find(x=>x[0]===cn);
+ const eir=P.find(p=>p[4]),gen=P.filter(p=>!p[5]),Lp=p=>bvL(p,v,cn);
+ const exp=[];let out='';
+ if(sh){const L=sh[2]+ar;exp.push(['Shannon sum',L]);
+  out+=fig(L.toFixed(3)+' Å','Shannon\'s radius plus the anion\'s',ionL(d)+' at '+shName(sh)+', '+R3(sh[2])+' Å, plus '+ANAME[X]+' at '+ar+' Å.'+(alt.length?' He also lists '+alt.map(x=>R3(x[2])+' Å ('+(x[3]?SPIN[x[3]]:geo(x[1]))+'), giving '+(x[2]+ar).toFixed(3)+' Å').join(' and ')+'.':''))}
+ else out+=fig('–','Shannon\'s radius plus the anion\'s','Shannon lists no CN '+ROM[cn]+' radius for '+ionL(d)+'.');
+ if(P.length){const main=eir||P[0],L=Lp(main),ls=(gen.length?gen:P).map(Lp),lo=Math.min(...ls),hi=Math.max(...ls);exp.push(['bond valence prediction',L]);
+  out+=fig(L.toFixed(3)+' Å','bond valence, regular polyhedron','Each of '+cn+' bonds carrying '+v+'/'+cn+' = '+(v/cn).toFixed(3)+' v.u., with '+(eir?'the parameters Eir uses ('+esc(D.PS[main[2]][0])+')':esc(D.PS[main[2]][0])+'; Eir holds none for this pair')+'.'+(ls.length>1?' The '+ls.length+' '+(gen.length?'general-purpose ':'')+'parameter sets for this pair give '+lo.toFixed(3)+' to '+hi.toFixed(3)+' Å.':''))}
+ else out+=fig('–','bond valence, regular polyhedron','No published bond valence parameters for '+ionL(d)+'–'+ANAME[X]+'.');
+ if(m){exp.push(['measured mean',m[1]]);
+  out+=fig(m[1].toFixed(3)+' Å','Gagné\'s measured mean','Over '+pl(m[3],'polyhedron','polyhedra')+', standard deviation '+m[2].toFixed(3)+' Å'+(m[4]!=null&&m[5]!=null?', from '+m[4].toFixed(3)+' to '+m[5].toFixed(3)+' Å':'')+'.'+(m[3]<10?' That is a small sample.':''))}
+ else out+=fig('–','Gagné\'s measured mean',MEASURED.has(X)?'Gagné measured no '+ionL(d)+'–'+ANAME[X]+' bonds at CN '+ROM[cn]+'.':'Gagné\'s surveys cover bonds to O²⁻ and N³⁻ only.');
+ h+=(d.lp?W(ionL(d)+' has a lone pair: its short bonds and its long contacts on the lone-pair side differ, so no single length describes them. Compare like with like.'):'')+(cn===6&&/^(Mn3|Cr2|Cu2)$/.test(S.k)?W(ionL(d)+' is a Jahn–Teller ion: its octahedra are usually elongated, with four short bonds and two long, so compare a mean with a mean.'):'')+'<div class="out">'+out+'</div>';
+ const pb=parseBonds(S.obs);
+ if(pb.bad.length)h+=W('Couldn\'t read '+pb.bad.slice(0,4).map(t=>'“'+esc(t)+'”').join(', ')+'; left out. Use plain numbers in Å, such as 2.01 or 2.01×4.');
+ if(pb.L.length){const L=pb.L,mean=L.reduce((a,b)=>a+b,0)/L.length;
+  if(L.length!==cn)h+=W('You entered '+pl(L.length,'bond','bonds')+' for CN '+ROM[cn]+'; the comparison uses their mean all the same.');
+  h+='<div class="used"><h3>Your bonds against these</h3><p>Mean of your '+pl(L.length,'bond','bonds')+': <b>'+mean.toFixed(3)+' Å</b>.</p><ul>'
+   +exp.map(([n,e])=>'<li>'+(mean-e>=0?'+':'−')+Math.abs(mean-e).toFixed(3)+' Å ('+fmt(100*(mean-e)/e,1)+'%) from the '+n+(n==='measured mean'&&m[2]>0?', or '+Math.abs((mean-e)/m[2]).toFixed(1)+' standard deviations of Gagné\'s polyhedra':'')+'.</li>').join('')
+   +'</ul><p class="small">A mean can hide a distorted polyhedron, and the bond valence sum is a better test of a whole site: try <b>Bond valence sum, one site</b>.</p></div>'}
+ h+='<div class="used"><h3>What it used</h3><ul>'+(sh?usedR('Cation',d,sh):'')+'<li><b>Anion</b> '+ANAME[X]+', '+ar+' Å'+(X==='O'?'':': Shannon\'s radius at CN '+ROM[ANI[X].cn])+'.</li><li>Bond valence: R = R₀ − b ln(s), with s = '+v+'/'+cn+', the valence each bond carries if all are equal.</li></ul><p class="small">For the value to use and why, with every coordination at once, open '+ionL(d)+' under <a href="#lookup">Look up</a>.</p></div>';
+ return h}
+
+// ----- mixed site and doping series -----
+function msHTML(){const S=CS.ms;
+ const cnsAll=[...new Set(CI.flatMap(d=>d.sh.map(x=>x[0])))].sort((a,b)=>a-b);if(!cnsAll.includes(+S.cn))S.cn='6';
+ const cn=+S.cn,list=CI.filter(d=>hasCN(d,cn));
+ let h='<div class="frm"><div class="f"><span>Coordination</span>'+selP('ms.cn','Coordination',cnsAll.map(c=>[String(c),'CN '+ROM[c]]),S.cn)+'</div>'
+  +'<div class="f"><span>Site</span>'+rowsUI('ms.rows','Site',list)+'</div></div>';
+ const st=site(S.rows,cn);
+ if(st.bad.length)h+=W(st.bad.join('; ')+'.');
+ if(!st.tot)return h+W('Give at least one ion an amount above zero.');
+ const c=p=>p.w/st.tot,delta=100*Math.sqrt(st.parts.reduce((s,p)=>s+c(p)*(1-p.x[2]/st.r)**2,0));
+ const meas=st.parts.map(p=>p.d.m.find(x=>x[0]===cn)),allm=meas.every(Boolean),mb=allm?st.parts.reduce((s,p,i)=>s+c(p)*meas[i][1],0):null;
+ h+=(sumNote(st)?W(sumNote(st).trim()):'')+'<div class="out">'
+  +fig(st.r.toFixed(3)+' Å','mean radius at CN '+ROM[cn],'Shannon\'s radii weighted by amount.')
+  +fig(st.q.toFixed(3).replace(/\.?0+$/,''),'mean charge','Weighted by amount; compare it with what the rest of the formula needs.')
+  +fig(delta.toFixed(1)+'%','size mismatch δ','√Σ cᵢ(1 − rᵢ/r̄)², the spread of radii about the mean, as used for high-entropy materials.'+(st.parts.length<2?' One ion, so none.':''))
+  +fig(allm?mb.toFixed(3)+' Å':'–','mean bond to O²⁻, measured',allm?'Gagné\'s mean bond lengths at CN '+ROM[cn]+', weighted by amount.':'Gagné measured no '+st.parts.filter((p,i)=>!meas[i]).map(p=>ionL(p.d)).join(', ')+' at CN '+ROM[cn]+'.')
+  +'</div>';
+ // doping series: a dopant replaces part of one ion
+ keep(S,'dop',list);const dd=D.ions[S.dop],dx=shPick(dd,cn),ri=Math.min(+S.rep||0,S.rows.length-1),rp=st.parts.find(p=>IK(p.d)===S.rows[ri][0]);
+ h+='<div class="frm"><div class="f"><span>Dopant</span>'+selP('ms.dop','Dopant',ionOpts(list),S.dop)+'</div><div class="f"><span>replacing</span>'+selP('ms.rep','Ion it replaces',S.rows.map((r,i)=>[String(i),ionL(D.ions[r[0]])+' ('+esc(String(r[1]))+')']),String(ri))+'</div><div class="f"><span>up to x =</span>'+txtP('ms.xmax','Largest amount of dopant',S.xmax,'5em')+'</div></div>';
+ const xm=amt(S.xmax);
+ if(!rp)h+=W('The ion to replace has no amount on the site.');
+ else if(!(xm>0))h+=W('Give the largest amount of dopant, such as 0.1 or 1/6.');
+ else{const cap=Math.min(xm,rp.w),steps=[0,.25,.5,.75,1].map(f=>f*cap);
+  const row=x=>{const r=(st.r*st.tot+x*(dx[2]-rp.x[2]))/st.tot,q=(st.q*st.tot+x*(dd.v-rp.d.v))/st.tot;return [x,r,q]};
+  h+=(xm>rp.w?W('Only '+(+rp.w.toFixed(4))+' of '+ionL(rp.d)+' is there to replace, so the series stops at x = '+(+rp.w.toFixed(4))+'.'):'')
+   +'<div class="scroll"><table class="ct"><thead><tr><th class="n">x</th><th class="n">mean radius (Å)</th><th class="n">change</th><th class="n">mean charge</th></tr></thead><tbody>'
+   +steps.map(row).map(([x,r,q])=>'<tr><td class="n">'+(+x.toFixed(4))+'</td><td class="n">'+r.toFixed(4)+'</td><td class="n">'+fmt(100*(r-st.r)/st.r,2)+'%</td><td class="n">'+(+q.toFixed(4))+'</td></tr>').join('')+'</tbody></table></div>'
+   +'<p class="small">Each 0.01 of '+ionL(dd)+' ('+R3(dx[2])+' Å) in place of '+ionL(rp.d)+' ('+R3(rp.x[2])+' Å) moves the mean radius by '+fmt(0.01*(dx[2]-rp.x[2])/st.tot,4)+' Å'+(dd.v!==rp.d.v?' and the mean charge by '+fmt(0.01*(dd.v-rp.d.v)/st.tot,4)+', which something else has to balance':'')+'. Mean radii only hint at how the cell will change: a lattice parameter also depends on the other sites and on any change of valence, spin or order.</p>'}
+ h+='<div class="used"><h3>What it used</h3><ul>'+usedList('Site',st.parts)+(rp?usedR('Dopant',dd,dx):'')+'<li>Size mismatch after Zhang and co-workers (2008), with radii in place of atomic sizes.</li></ul></div>';
+ return h}
+
+// ----- pyrochlore or defect fluorite -----
+function pyHTML(){const S=CS.py,LA=CI.filter(d=>hasCN(d,8)),LB=CI.filter(d=>hasCN(d,6));
+ let h='<div class="frm"><div class="f"><span>A site, CN VIII</span>'+rowsUI('py.A','A site',LA)+'</div><div class="f"><span>B site, CN VI</span>'+rowsUI('py.B','B site',LB)+'</div></div>';
+ const a=site(S.A,8),b=site(S.B,6),bad=[...a.bad,...b.bad];
+ if(bad.length)h+=W(bad.join('; ')+'.');
+ if(!a.tot||!b.tot)return h+W('Give each site at least one ion with an amount above zero.');
+ const q=a.q+b.q,ratio=a.r/b.r,nm=[sumNote(a,'A site'),sumNote(b,'B site')].join('').trim();
+ const ab=a.parts.every(p=>p.d.v===3)&&b.parts.every(p=>p.d.v===4);
+ const t=ratio<1.46?'Below 1.46: expect a defect (disordered) fluorite rather than an ordered pyrochlore.':ratio<=1.78?'Inside 1.46 to 1.78, the window in which A₂B₂O₇ oxides of A³⁺ and B⁴⁺ usually form ordered pyrochlores.':'Above 1.78: A³⁺₂B⁴⁺₂O₇ oxides here usually take a lower-symmetry structure instead, such as the monoclinic layered perovskite of La₂Ti₂O₇.';
+ const edge=Math.min(Math.abs(ratio-1.46),Math.abs(ratio-1.78));
+ h+=(nm?W(nm):'')+(Math.abs(q-7)>1e-6?W('The mean charges add up to '+(+q.toFixed(3))+', not 7, so A₂B₂O₇ is not charge-balanced: the formula needs fewer or more anions, or other charges.'):'')
+  +'<div class="out">'+fig('r<sub>A</sub>/r<sub>B</sub> = '+ratio.toFixed(3),'mean A radius over mean B radius',t+(edge<0.03?' It sits within 0.03 of a boundary, where synthesis temperature and thermal history decide as much as size.':'')+(ab?'':' The window was drawn for A³⁺ and B⁴⁺; with other charges, treat it as a rough guide.'))
+  +fig(R3(a.r)+' Å','mean A radius, CN VIII','Shannon\'s radii weighted by amount.')+fig(R3(b.r)+' Å','mean B radius, CN VI','Shannon\'s radii weighted by amount.')+'</div>'
+  +'<div class="used"><h3>What it used</h3><ul>'+usedList('A',a.parts)+usedList('B',b.parts)+'<li>The window 1.46 ≤ r<sub>A</sub>/r<sub>B</sub> ≤ 1.78 for A³⁺₂B⁴⁺₂O₇ pyrochlores, from Subramanian and co-workers\' review (1983), with Shannon\'s radii at CN VIII for A and CN VI for B.</li></ul>'
+  +'<p class="small">Size is not the whole story: many compositions near the lower boundary come out as defect fluorites when quenched, milled or irradiated, and order on annealing.</p></div>';
+ return h}
+
+// ----- spinel: a and u from the two bond lengths, and back -----
+// Origin choice 2 (u = 1/4 for an ideal close-packed array): d_T = a√3(u − 1/8), d_M = a√(3u² − 2u + 3/8).
+const spU=R=>{const R2=R*R;if(Math.abs(R2-1)<1e-9)return 6.3/24;return (3*R2-8+Math.sqrt(33*R2-8))/(24*(R2-1))};
+const spD=(a,u)=>[a*Math.sqrt(3)*(u-0.125),a*Math.sqrt(3*u*u-2*u+0.375)];
+const SPO=[['1.38','Shannon, four-coordinate O²⁻, as in spinel'],['1.366','Hawthorne and Gagné (2024)'],['1.40','Shannon, six-coordinate O²⁻']];
+function spHTML(){const S=CS.sp,LA=CI.filter(d=>hasCN(d,4)),LB=CI.filter(d=>hasCN(d,6));keep(S,'A',LA);keep(S,'B',LB);
+ const A=D.ions[S.A],B=D.ions[S.B],canInv=hasCN(A,6)&&hasCN(B,4);
+ let h='<div class="frm"><div class="f"><span>A, tetrahedral</span>'+selP('sp.A','A cation',ionOpts(LA),S.A)+'</div><div class="f"><span>B, octahedral</span>'+selP('sp.B','B cation',ionOpts(LB),S.B)+'</div>'
+  +'<div class="f"><span>Inversion</span>'+txtP('sp.inv','Inversion parameter, 0 to 1',S.inv,'5.5em','0 to 1','number')+'</div>'
+  +'<div class="f"><span>Oxygen</span>'+selP('sp.ox','Oxygen radius',SPO.map(([v,l])=>[v,v+' Å, '+l]),S.ox)+'</div></div>';
+ let i=amt(S.inv);const msg=[];
+ if(!(i>=0&&i<=1)){msg.push('Inversion is a fraction from 0 (normal) to 1 (inverse); 0 is used.');i=0}
+ if(i>0&&!canInv){msg.push('Inversion puts B on the tetrahedral site and A on the octahedral one, but Shannon lists no '+(hasCN(B,4)?'CN VI radius for '+ionL(A):'CN IV radius for '+ionL(B))+'; 0 is used.');i=0}
+ const aT=shPick(A,4),bM=shPick(B,6),bT=i>0?shPick(B,4):null,aM=i>0?shPick(A,6):null,rO=+S.ox;
+ const rT=(1-i)*aT[2]+(i?i*bT[2]:0),rM=(i?i/2*aM[2]:0)+(1-i/2)*bM[2],dT=rT+rO,dM=rM+rO,u=spU(dM/dT),a=dT/(Math.sqrt(3)*(u-0.125));
+ if(A.v+2*B.v!==8)msg.push(ionL(A)+' and two '+ionL(B)+' carry '+(A.v+2*B.v)+'+, not 8+, so AB₂O₄ is not charge-balanced.');
+ if(/^(Mn3|Cu2|Cr2)$/.test(S.B)||/^(Cu2)$/.test(S.A))msg.push('A Jahn–Teller ion: many such spinels are tetragonal, and these relations hold for cubic spinels only.');
+ h+=(msg.length?W(msg.join(' ')):'')+'<div class="out">'+fig('a = '+a.toFixed(3)+' Å','predicted cell edge','From the two bond lengths, for a cubic spinel (Fd3̄m).')
+  +fig('u = '+u.toFixed(4),'oxygen parameter','Origin at the centre of symmetry, where an ideal close-packed array has u = 0.25; with the origin on the tetrahedral site this is '+(u+0.125).toFixed(4)+' (ideal 0.375).')
+  +fig(dT.toFixed(3)+' / '+dM.toFixed(3)+' Å','tetrahedral / octahedral bond','Mean radii '+rT.toFixed(3)+' and '+rM.toFixed(3)+' Å, plus O²⁻ at '+rO+' Å.')+'</div>';
+ // the reverse: bond lengths from a refined a and u
+ h+='<div class="frm"><div class="f"><span>Your a (Å)</span>'+txtP('sp.a','Your refined cell edge in Å',S.a,'6.5em','e.g. 8.0832')+'</div><div class="f"><span>and u</span>'+txtP('sp.u','Your refined oxygen parameter',S.u,'6.5em','e.g. 0.2624')+'</div></div>';
+ const ya=amt(S.a),yu0=amt(S.u);
+ if(S.a.trim()||S.u.trim()){if(!(ya>0)||!(yu0>0))h+=W('Give both a, in Å, and u.');
+  else{const ch1=yu0>0.3,yu=ch1?yu0-0.125:yu0,[yT,yM]=spD(ya,yu);
+   if(yu<=0.125||yu>=0.375)h+=W('That u gives no sensible spinel.');
+   else h+='<p>'+(ch1?'Read as origin on the tetrahedral site (u > 0.3), so u = '+yu.toFixed(4)+' at the centre of symmetry. ':'')+'Your a and u give tetrahedral bonds of <b>'+yT.toFixed(3)+' Å</b> ('+fmt(100*(yT-dT)/dT,1)+'% from the radii above) and octahedral bonds of <b>'+yM.toFixed(3)+' Å</b> ('+fmt(100*(yM-dM)/dM,1)+'%). A large difference on one site points to the cation distribution, a valence or spin state, or the refinement.</p>'}}
+ h+='<div class="used"><h3>What it used</h3><ul>'+usedR('A on T',A,aT)+(i?usedR('B on T',B,bT)+usedR('A on M',A,aM):'')+usedR('B on M',B,bM)
+  +'<li>Inversion i puts (1 − i)A + iB on the tetrahedral site and (i/2)A + (1 − i/2)B on the octahedral one; radii are averaged by occupancy.</li>'
+  +'<li>Cubic spinel geometry (O\'Neill and Navrotsky, 1983), origin at the centre of symmetry: d<sub>T</sub> = a√3 (u − 1/8) and d<sub>M</sub> = a√(3u² − 2u + 3/8). Given d<sub>T</sub> and d<sub>M</sub>, u = [3R² − 8 + √(33R² − 8)] / [24(R² − 1)] with R = d<sub>M</sub>/d<sub>T</sub>, and a follows from d<sub>T</sub>.</li></ul>'
+  +'<p class="small">Sums of Shannon\'s radii only approximate spinel bond lengths; O\'Neill and Navrotsky fitted their own spinel radii for that reason, so expect the predicted a to be off by a few hundredths of an ångström.</p></div>';
+ return h}
+
+// ----- layered sodium oxide: P2 or O3 by the cationic potential -----
+// Zhao et al., Science 370 (2020) 708: Φcation = Φ_TM Φ_Na / Φ_O, ionic potentials n/R with R in nm (Shannon, CN VI);
+// Φ_TM = Σ wᵢnᵢ/Rᵢ, Φ_Na = x/R_Na, Φ_O = 2×2/R_O. Their dividing line in Fig. 1B: Φ_Na = 0.4065 Φcation + 1.572.
+const LYREF=[['NaFeO₂',1,[['Fe3',1]],'O3'],['NaCrO₂',1,[['Cr3',1]],'O3'],['NaCoO₂',1,[['Co3',1]],'O3'],['NaNi₁/₂Mn₁/₂O₂',1,[['Ni2',.5],['Mn4',.5]],'O3'],
+ ['Na₂/₃Ni₁/₃Mn₂/₃O₂',2/3,[['Ni2',1/3],['Mn4',2/3]],'P2'],['Na₂/₃MnO₂',2/3,[['Mn3',2/3],['Mn4',1/3]],'P2'],['Na₀.₇CoO₂',.7,[['Co3',.7],['Co4',.3]],'P2'],
+ ['Na₂/₃Ni₁/₃Ti₂/₃O₂',2/3,[['Ni2',1/3],['Ti4',2/3]],'P2'],['Na₂/₃Mg₁/₃Ti₂/₃O₂',2/3,[['Mg2',1/3],['Ti4',2/3]],'O3']];
+const RNA=()=>shPick(D.ions.Na1,6)[2],PHIO=2*2/0.140;
+const lyPhi=(x,parts)=>{const tm=parts.reduce((s,p)=>s+p.w*p.d.v/(p.x[2]/10),0),na=x/(RNA()/10),c=tm*na/PHIO;return {tm,na,c,line:0.4065*c+1.572}};
+function lyHTML(){const S=CS.ly,L=CI.filter(d=>hasCN(d,6));
+ let h='<div class="frm"><div class="f"><span>Na content x</span>'+txtP('ly.x','Sodium content x in NaxTMO2',S.x,'5.5em','e.g. 2/3')+'</div><div class="f"><span>TM layer, CN VI</span>'+rowsUI('ly.rows','Transition metal layer',L)+'</div></div>';
+ const x=amt(S.x),st=site(S.rows,6);
+ if(st.bad.length)h+=W(st.bad.join('; ')+'.');
+ if(!(x>0&&x<=1.2))return h+W('Give the sodium content x in Na<sub>x</sub>TMO₂, such as 0.67 or 2/3.');
+ if(!st.tot)return h+W('Give the transition metal layer at least one ion with an amount above zero.');
+ const ch=st.parts.reduce((s,p)=>s+p.w*p.d.v,0),msg=[];
+ if(Math.abs(st.tot-1)>0.005)msg.push('The transition metal layer adds up to '+(+st.tot.toFixed(4))+', not 1; the amounts are used as given, as the cationic potential counts them per formula unit.');
+ if(Math.abs(ch-(4-x))>0.005)msg.push('Charges: the layer carries '+(+ch.toFixed(3))+'+ but Na'+'<sub>'+(+x.toFixed(3))+'</sub> needs '+(+(4-x).toFixed(3))+'+ to balance O₂. Check the oxidation states.');
+ const r=lyPhi(x,st.parts),mg=r.na-r.line,near=Math.abs(mg)<0.1;
+ const verdict=mg>0?'O3':'P2';
+ h+=(msg.length?W(msg.join(' ')):'')+'<div class="out">'+fig(verdict,'predicted stacking','Φ<sub>Na</sub> is '+Math.abs(mg).toFixed(2)+' '+(mg>0?'above':'below')+' the dividing line Zhao and co-workers drew, on the '+verdict+' side.'+(near?' That is close to the line, though Na₂/₃Ni₁/₃Ti₂/₃O₂ (P2) and Na₂/₃Mg₁/₃Ti₂/₃O₂ (O3), which they placed either side of it, sit within 0.04 of it.':''))
+  +fig('Φ<sub>cation</sub> = '+r.c.toFixed(2),'cationic potential','Φ<sub>TM</sub> Φ<sub>Na</sub> / Φ<sub>O</sub> = '+r.tm.toFixed(2)+' × '+r.na.toFixed(2)+' / '+PHIO.toFixed(2)+'.')
+  +fig('Φ<sub>Na</sub> = '+r.na.toFixed(2),'sodium ionic potential','x / R<sub>Na</sub>, with R<sub>Na</sub> = '+(RNA()/10).toFixed(3)+' nm. The line is at '+r.line.toFixed(2)+' for this Φ<sub>cation</sub>.')+'</div>';
+ // the map: reference compositions computed the same way, and this one
+ const pts=LYREF.map(([n,xx,rows,t])=>{const s=site(rows.map(([k,w])=>[k,String(w)]),6),q=lyPhi(xx,s.parts);return {n,t,c:q.c,na:q.na}});
+ const all=[...pts,{c:r.c,na:r.na}],x0=Math.min(8,...all.map(p=>p.c))-0.5,x1=Math.max(22,...all.map(p=>p.c))+0.5,y0=Math.min(5,...all.map(p=>p.na))-0.3,y1=Math.max(10.5,...all.map(p=>p.na))+0.3;
+ const Wd=560,Ht=320,ml=48,mr=14,mt=12,mb=40,X=v=>ml+(v-x0)/(x1-x0)*(Wd-ml-mr),Y=v=>mt+(1-(v-y0)/(y1-y0))*(Ht-mt-mb);
+ let g='<line x1="'+X(x0)+'" y1="'+Y(0.4065*x0+1.572)+'" x2="'+X(x1)+'" y2="'+Y(0.4065*x1+1.572)+'" stroke="var(--lab)" stroke-dasharray="5 4"/>';
+ for(let v=Math.ceil(x0/2)*2;v<=x1;v+=2)g+='<text x="'+X(v)+'" y="'+(Ht-mb+16)+'" text-anchor="middle">'+v+'</text>';
+ for(let v=Math.ceil(y0);v<=y1;v+=1)g+='<text x="'+(ml-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>';
+ g+=pts.map(p=>'<circle cx="'+X(p.c)+'" cy="'+Y(p.na)+'" r="5" fill="'+(p.t==='O3'?'var(--acc)':'var(--quiet)')+'"><title>'+p.n+', '+p.t+'</title></circle>').join('');
+ g+='<path d="M'+X(r.c)+' '+(Y(r.na)-9)+'l8 9-8 9-8-9z" fill="var(--ink)" stroke="var(--bg)"><title>This composition</title></path>';
+ g+='<text x="'+(ml+(Wd-ml-mr)/2)+'" y="'+(Ht-6)+'" text-anchor="middle">Φcation</text><text x="12" y="'+(mt+(Ht-mt-mb)/2)+'" transform="rotate(-90 12 '+(mt+(Ht-mt-mb)/2)+')" text-anchor="middle">ΦNa</text>';
+ g+='<text x="'+(ml+8)+'" y="'+(mt+14)+'" fill="var(--acc)">O3 side</text><text x="'+(X(x1)-4)+'" y="'+(Ht-mb-8)+'" text-anchor="end" fill="var(--quiet)">P2 side</text>';
+ h+='<figure class="lyfig"><svg viewBox="0 0 '+Wd+' '+Ht+'" role="img" aria-label="Sodium ionic potential against cationic potential, with the dividing line, nine reference compositions and this one">'+g+'</svg>'
+  +'<figcaption class="small">Diamond: this composition. Orange dots are known O3 phases, blue P2: '+pts.map(p=>p.n+' ('+p.t+')').join(', ')+', computed the same way; hover for names. Dashed: Zhao and co-workers\' dividing line.</figcaption></figure>';
+ h+='<div class="used"><h3>What it used</h3><ul>'+usedList('TM',st.parts)+'<li><b>Na</b> Na⁺ at CN VI, '+R3(RNA())+' Å; <b>O</b> O²⁻ at 1.40 Å. Radii in nm, as Zhao and co-workers used them.</li>'
+  +'<li>Φ<sub>TM</sub> = Σ wᵢnᵢ/Rᵢ over the transition metal layer, Φ<sub>Na</sub> = x/R<sub>Na</sub>, Φ<sub>O</sub> = 2 × 2/R<sub>O</sub>, Φ<sub>cation</sub> = Φ<sub>TM</sub>Φ<sub>Na</sub>/Φ<sub>O</sub>, and their dividing line Φ<sub>Na</sub> = 0.4065 Φ<sub>cation</sub> + 1.572 (Zhao and co-workers, <i>Science</i> 370, 708, 2020, Fig. 1B).</li></ul>'
+  +'<p class="small">It separates P2 from O3 only: P3, O\'3 and mixed phases, which synthesis temperature and quenching often decide, are outside it.</p></div>';
+ return h}
+
+// ----- composition: molar mass, theoretical capacity, element cost -----
+const SUBD='₀₁₂₃₄₅₆₇₈₉';
+function parseF(s){s=String(s||'').replace(/[₀-₉]/g,c=>String(SUBD.indexOf(c))).replace(/\s+/g,'');const out={};let err=null,i=0;
+ const num=()=>{const m=s.slice(i).match(/^(\d*\.?\d+)(?:\/(\d*\.?\d+))?/);if(!m)return 1;i+=m[0].length;return m[2]!=null?(+m[2]?+m[1]/+m[2]:NaN):+m[1]};
+ const group=(mult,depth)=>{const acc={};
+  while(i<s.length){const ch=s[i];
+   if(ch==='('||ch==='['){i++;const g=group(1,depth+1);if(err)return acc;if(s[i]!==')'&&s[i]!==']'){err='a bracket isn\'t closed';return acc}i++;const n=num();for(const k in g)acc[k]=(acc[k]||0)+g[k]*n}
+   else if(ch===')'||ch===']'){if(!depth){err='a closing bracket has no opening one';i++;return acc}break}
+   else if(/[A-Z]/.test(ch)){const m=s.slice(i).match(/^[A-Z][a-z]?/);let sym=m[0];if(!(F.el[sym]&&F.el[sym].aw)&&sym.length===2&&F.el[sym[0]]&&F.el[sym[0]].aw)sym=sym[0];
+    if(!(F.el[sym]&&F.el[sym].aw)){err='“'+esc(m[0])+'” isn\'t an element';return acc}i+=sym.length;const n=num();acc[sym]=(acc[sym]||0)+n}
+   else{err='“'+esc(ch)+'” can\'t be read';return acc}}
+  for(const k in acc)acc[k]*=mult;return acc};
+ const parts=s.split(/[·•*]/);
+ for(const p of parts){if(!p)continue;i=0;const sv=s;s=p;const c=num();const g=group(1,0);s=sv;if(err)break;for(const k in g)out[k]=(out[k]||0)+g[k]*c}
+ if(!err&&!Object.keys(out).length)err='no elements found';
+ if(!err&&Object.values(out).some(v=>!(v>0)))err='an amount isn\'t a positive number';
+ return {el:out,err}}
+const FARADAY=96485.33212;
+function cmOne(j){const S=CS.cm,f=S.f[j],p=parseF(f);if(p.err)return {err:p.err};
+ const M=Object.entries(p.el).reduce((s,[k,n])=>s+n*F.el[k].aw,0),n=amt(S.n[j]),Q=n>0?n*FARADAY/3.6/M:null;
+ const parts=Object.entries(p.el).map(([k,c])=>({k,c,w:c*F.el[k].aw/M,pr:F.el[k].price}));
+ const priced=parts.filter(x=>x.pr),cost=priced.reduce((s,x)=>s+x.w*x.pr.usd_kg,0);
+ return {el:p.el,M,n,Q,parts,priced,cost,unpriced:parts.filter(x=>!x.pr).map(x=>x.k),gross:priced.filter(x=>x.pr.gross).map(x=>x.k),lab:priced.filter(x=>x.pr.lab).map(x=>x.k),
+  crit:parts.filter(x=>F.el[x.k].uk||F.el[x.k].eu).map(x=>x.k+' ('+[F.el[x.k].uk&&'UK',F.el[x.k].eu&&'EU'].filter(Boolean).join(', ')+')'),
+  rad:parts.filter(x=>F.el[x.k].radio&&F.el[x.k].radio.level).map(x=>x.k)}}
+function cmHTML(){const S=CS.cm;
+ let h=[0,1].map(j=>'<div class="frm"><div class="f"><span>'+(j?'Compare with':'Formula')+'</span>'+txtP('cm.f.'+j,j?'Formula to compare with':'Formula',S.f[j],'16em',j?'optional, e.g. LiCoO2':'e.g. Na2/3Ni1/3Mn2/3O2')+'</div>'
+  +'<div class="f"><span>electrons</span>'+txtP('cm.n.'+j,'Electrons transferred per formula unit',S.n[j],'5em','1')+'</div></div>').join('');
+ const R=[0,1].map(j=>S.f[j].trim()?cmOne(j):null);
+ const col=(r,j)=>{if(!r)return '';if(r.err)return W((j?'Compare with: ':'')+'Couldn\'t read the formula: '+r.err+'. Write it like LiFePO4, Na0.67Ni0.33Mn0.67O2, Ni1/3 or Ca3(PO4)2.');
+  const nm=esc(S.f[j]),top=r.priced.slice().sort((a,b)=>b.w*b.pr.usd_kg-a.w*a.pr.usd_kg).slice(0,3);
+  return '<h3 class="cmh">'+nm+'</h3><div class="out">'+fig(r.M.toFixed(2),'g/mol','From standard atomic weights.')
+   +fig(r.Q!=null?r.Q.toFixed(1):'–','mAh/g, theoretical',r.Q!=null?'For '+(+r.n.toFixed(4))+' electron'+(r.n===1?'':'s')+' per formula unit: nF / (3.6 M).':'Give the electrons transferred per formula unit.')
+   +fig(r.priced.length?'US$'+money(r.cost).slice(1):'–','per kg, elements only',r.priced.length?'What the elements cost by mass at USGS 2025 prices'+(top.length?'; most of it from '+top.map(x=>x.k+' (US$'+money(x.w*x.pr.usd_kg).slice(1)+')').join(', '):'')+'.'+(r.unpriced.length?' No price for '+r.unpriced.join(', ')+', counted as nothing.':'')+(r.gross.length?' '+r.gross.join(', ')+': gross-weight price, so a lower bound.':'')+(r.lab.length?' '+r.lab.join(', ')+': small-lot laboratory price.':''):'USGS prices none of these elements.')
+   +'</div><p class="small">'+(r.crit.length?'On a critical list: '+r.crit.join('; ')+'. ':'No element here is on the UK 2024 or EU 2024 critical list. ')+(r.rad.length?'Radioactive: '+r.rad.join(', ')+'. ':'')+'</p>'};
+ h+=R.map(col).join('');
+ if(R[0]&&R[1]&&!R[0].err&&!R[1].err){const a=R[0],b=R[1],cmp=[];
+  if(a.Q&&b.Q)cmp.push('capacity '+fmt(100*(b.Q-a.Q)/a.Q,1)+'%');if(a.priced.length&&b.priced.length&&a.cost)cmp.push('element cost '+fmt(100*(b.cost-a.cost)/a.cost,1)+'%');
+  if(cmp.length)h+='<p>'+esc(S.f[1])+' against '+esc(S.f[0])+': '+cmp.join(', ')+'.</p>'}
+ h+='<div class="used"><h3>What it used</h3><ul><li>Standard atomic weights (for elements with no stable isotope, the mass of the longest-lived one), as given in the mendeleev package.</li><li>Theoretical capacity = nF / (3.6 M) in mAh/g, with F = '+FARADAY+' C/mol.</li><li>Prices: USGS Mineral Commodity Summaries 2026, per kg of the element; see <a href="#flagsrc">where the flags come from</a>.</li></ul>'
+  +'<p class="small">The element cost is a floor, not a price: precursors, purity, synthesis and processing usually cost far more, and commodity prices move a lot from year to year.</p></div>';
+ return h}
+
 function drawCalc(){if(CS.tab==='dp')CS.tab='pv';
  document.querySelectorAll('#ctab button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===CS.tab)));
- cpanel.innerHTML=CS.tab==='pv'?pvHTML():bsHTML();dpanel.innerHTML=dpHTML()}
+ cpanel.innerHTML=({pv:pvHTML,bs:bsHTML,bl:blHTML,ms:msHTML,py:pyHTML,sp:spHTML,ly:lyHTML,cm:cmHTML}[CS.tab]||pvHTML)();dpanel.innerHTML=dpHTML()}
 document.getElementById('ctab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;CS.tab=b.dataset.k;drawCalc()});
 function calcChange(e){const t=e.target,v=t.value;
+ if(t.dataset.p){setP(t.dataset.p,v);const p=t.dataset.p;drawCalc();document.querySelector('#cpanel [data-p="'+p+'"]')?.focus();return}
  const set={pvA:()=>{CS.A=v;CS.Ai=null},pvAi:()=>CS.Ai=v===''?null:v,pvB:()=>{CS.B=v;CS.Bi=null},pvBi:()=>CS.Bi=v===''?null:v,pvX:()=>CS.X=v,pvO:()=>CS.ox=v,
   dpH:()=>{CS.H=v;CS.Hi=null;CS.Di=null},dpHi:()=>{CS.Hi=v===''?null:v;CS.Di=null},dpD:()=>{CS.Dk=v;CS.Di=null},dpDi:()=>CS.Di=v,bsS:()=>CS.S=v,bsX:()=>CS.SX=v}[t.id];
  if(set){set();const id=t.id;drawCalc();document.getElementById(id)?.focus()}}
 cpanel.addEventListener('change',calcChange);dpanel.addEventListener('change',calcChange);
+let cT=null;
+cpanel.addEventListener('input',e=>{const t=e.target;if(!t.dataset.p||t.tagName==='SELECT')return;setP(t.dataset.p,t.value);clearTimeout(cT);
+ cT=setTimeout(()=>{const p=t.dataset.p;let a=null,b=null;try{a=t.selectionStart;b=t.selectionEnd}catch(_){}drawCalc();const n=document.querySelector('#cpanel [data-p="'+p+'"]');if(n){n.focus();try{if(a!=null)n.setSelectionRange(a,b)}catch(_){}}},350)});
+cpanel.addEventListener('click',e=>{const a=e.target.closest('[data-add],[data-rm]');if(!a)return;
+ if(a.dataset.add)getP(a.dataset.add).push(['','0']);else{const ks=a.dataset.rm.split('.'),i=+ks.pop();getP(ks.join('.')).splice(i,1)}
+ drawCalc()});
 let bsT=null;
 cpanel.addEventListener('input',e=>{if(e.target.id!=='bsL')return;CS.bonds=e.target.value;clearTimeout(bsT);bsT=setTimeout(()=>{const ta=document.getElementById('bsL'),a=ta.selectionStart,b=ta.selectionEnd;drawCalc();const n=document.getElementById('bsL');n.focus();n.setSelectionRange(a,b)},350)});
 drawCalc();

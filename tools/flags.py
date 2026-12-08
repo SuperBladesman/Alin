@@ -200,6 +200,8 @@ def build():
             rec['eu'] = EU_2024[s]
         if r['abundance_crust_mg_per_kg']:
             rec['abund'] = num(r['abundance_crust_mg_per_kg'])
+        if r['atomic_weight']:   # standard atomic weight; for elements with no stable isotope, the mass of the longest-lived one
+            rec['aw'] = round(float(r['atomic_weight']), 5)
         if s in R:
             rec['radio'] = R[s]
         if rec:
