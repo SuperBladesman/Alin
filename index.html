@@ -311,7 +311,7 @@ header.band h1{max-width:32ch;font-size:clamp(30px,3.6vw,44px)}
 <div class="tab" id="calculators" role="tabpanel" aria-labelledby="t-calculators">
 <section class="band" id="calc"><div class="wrap">
 <h2>Calculators that say what they used</h2>
-<p class="lede">Each answer comes with the radii, flags and anion radius behind it. Ask for a coordination number Shannon didn't list and the calculator says so, rather than borrowing a nearby one. The dopant size comparison is under <a href="#dopant">Find a dopant</a>.</p>
+<p class="lede">Each answer comes with the radii, flags and anion radius behind it. The menus offer only ions that work at that site; where Shannon lists no radius at the usual coordination, the calculator says which one it used instead. The dopant size comparison is under <a href="#dopant">Find a dopant</a>.</p>
 <details class="terms"><summary>Terms used here</summary><p><b>CN</b>, coordination number: how many anions surround the cation. Shannon writes it in Roman numerals (XII is 12) and marks square-planar and pyramidal shapes. <b>Flags</b>: Shannon's note on how he got each radius; starred ones are his most reliable. <b>v.u.</b>, valence units: the share of a cation's charge each bond carries, so a cation's bonds should add up to its charge. <b>R₀ and b</b>: the two constants fitted for each cation–anion pair in the bond valence formula. Older sets fix b at 0.37 Å.</p></details>
 <div class="chips" id="ctab" aria-label="Calculator"><button aria-pressed="true" data-k="pv">Perovskite factors</button><button aria-pressed="false" data-k="bs">Bond valence sum, one site</button></div>
 <div id="cpanel"></div>
@@ -864,23 +864,30 @@ const defIdx=(d,c)=>{const p=shPick(d,c);return p?d.sh.indexOf(p):-1};
 const ionSel=(id,lab,cur,list)=>'<select id="'+id+'" aria-label="'+lab+'">'+list.map(d=>'<option value="'+IK(d)+'"'+(IK(d)===cur?' selected':'')+'>'+ionL(d)+'</option>').join('')+'</select>';
 const shSel=(id,lab,d,idx,only)=>'<select id="'+id+'" aria-label="'+lab+'">'+(idx<0?'<option value="" selected>choose a coordination</option>':'')+d.sh.map((x,i)=>only&&!only(x)?'':'<option value="'+i+'"'+(i===idx?' selected':'')+'>'+shName(x)+': '+R3(x[2])+' Å</option>').join('')+'</select>';
 const cnList=d=>[...new Set(d.sh.map(x=>x[1]))].map(geo).join(', ');
+const ionSelG=(id,lab,cur,groups)=>'<select id="'+id+'" aria-label="'+lab+'">'+groups.filter(g=>g[1].length).map(([gl,list])=>'<optgroup label="'+esc(gl)+'">'+list.map(d=>'<option value="'+IK(d)+'"'+(IK(d)===cur?' selected':'')+'>'+ionL(d)+'</option>').join('')+'</optgroup>').join('')+'</select>';
+const hasCN=(d,c)=>d.sh.some(x=>x[0]===c);
 const nearest=(d,c)=>d.sh.slice().sort((a,b)=>Math.abs(a[0]-c)-Math.abs(b[0]-c)||b[0]-a[0])[0];
+// Shannon's radius at CN c, or else at the listed CN nearest to c (ties go to the larger CN), as Bartel and co-workers chose theirs
+const pickCN=(d,c)=>{let i=defIdx(d,c);if(i<0){const n=nearest(d,c);i=defIdx(d,n[0]);if(i<0)i=d.sh.indexOf(n)}return i};
+// A site: cations Shannon lists at CN XII, then those he lists at VIII or more; cations he never places above VII are too small for it
+const PVA=[['Shannon lists CN XII',CI.filter(d=>hasCN(d,12))],['Largest CN he lists is VIII to XI: the nearest to XII is used, as Bartel and co-workers did',CI.filter(d=>!hasCN(d,12)&&d.sh.some(x=>x[0]>=8))]];
+const PVB=[['Shannon lists CN VI',CI.filter(d=>hasCN(d,6))]];
 const usedR=(role,d,x)=>'<li><b>'+role+'</b> '+ion(d.el,d.v)+', '+shName(x)+': '+R3(x[2])+' Å. Shannon (1976), '+flagTxt(x[4])+'.</li>';
 const fig=(big,lab,txt)=>'<div class="fig1"><b>'+big+'</b><span>'+lab+'</span><p>'+txt+'</p></div>';
 
 function pvHTML(){
  const A=D.ions[CS.A],B=D.ions[CS.B],X=ANI[CS.X];
- const ai=CS.Ai!=null?+CS.Ai:defIdx(A,12),bi=CS.Bi!=null?+CS.Bi:defIdx(B,6);
+ const ai=CS.Ai!=null?+CS.Ai:pickCN(A,12),bi=CS.Bi!=null?+CS.Bi:pickCN(B,6);
  let h='<div class="frm">'
-  +'<div class="f"><span>A site</span>'+ionSel('pvA','A-site cation',CS.A,CI)+shSel('pvAi','A-site coordination',A,ai)+'</div>'
-  +'<div class="f"><span>B site</span>'+ionSel('pvB','B-site cation',CS.B,CI)+shSel('pvBi','B-site coordination',B,bi)+'</div>'
+  +'<div class="f"><span>A site</span>'+ionSelG('pvA','A-site cation',CS.A,PVA)+shSel('pvAi','A-site coordination',A,ai)+'</div>'
+  +'<div class="f"><span>B site</span>'+ionSelG('pvB','B-site cation',CS.B,PVB)+shSel('pvBi','B-site coordination',B,bi)+'</div>'
   +'<div class="f"><span>Anion</span><select id="pvX" aria-label="Anion">'+PVX.map(s=>'<option value="'+s+'"'+(s===CS.X?' selected':'')+'>'+ANAME[s]+'</option>').join('')+'</select>'
   +(CS.X==='O'?'<select id="pvO" aria-label="Oxygen radius">'+OXR.map(([v,l])=>'<option value="'+v+'"'+(v===CS.ox?' selected':'')+'>'+v+' Å, '+l+'</option>').join('')+'</select>':'')+'</div></div>';
- const miss=[];
- if(ai<0){const n=nearest(A,12);miss.push('Shannon lists no CN XII radius for '+ion(A.el,A.v)+' (he lists '+cnList(A)+'). Bartel and co-workers used the listed radius closest to CN 12; to do the same, choose CN '+geo(n[1])+'.')}
- if(bi<0)miss.push('Shannon lists no CN VI radius for '+ion(B.el,B.v)+' (he lists '+cnList(B)+'). A perovskite B site is six-coordinate, so choose another B cation or say which coordination you mean.');
- if(miss.length)return h+'<div class="warn">'+miss.join('<br>')+'</div>';
- const a=A.sh[ai],b=B.sh[bi],rA=a[2],rB=b[2],rX=CS.X==='O'?+CS.ox:X.r,nA=A.v;
+ const a=A.sh[ai],b=B.sh[bi],note=[];
+ if(CS.Ai==null&&a[0]!==12)note.push('Shannon lists no CN XII radius for '+ion(A.el,A.v)+', so this uses CN '+geo(a[1])+', the closest he lists, as Bartel and co-workers did.');
+ if(CS.Bi==null&&b[0]!==6)note.push('Shannon lists no CN VI radius for '+ion(B.el,B.v)+', so this uses CN '+geo(b[1])+', the closest he lists.');
+ if(note.length)h+='<div class="warn">'+note.join(' ')+' Choose another coordination beside the ion to change it.</div>';
+ const rA=a[2],rB=b[2],rX=CS.X==='O'?+CS.ox:X.r,nA=A.v;
  const t=(rA+rX)/(Math.SQRT2*(rB+rX)),mu=rB/rX,tau=rA>rB?rX/rB-nA*(nA-(rA/rB)/Math.log(rA/rB)):null;
  const tin=t>.825&&t<1.059;
  let tt=(tin?'Inside':'Outside')+' 0.825 to 1.059, the range Bartel and co-workers found works best. Used that way, t sorts 74% of their 576 compounds, perovskite or not, correctly.';
@@ -898,15 +905,20 @@ function pvHTML(){
  return h}
 
 function dpHTML(){
- const Hd=D.ions[CS.H],Dd=D.ions[CS.Dk];
- const hi=CS.Hi!=null?+CS.Hi:defIdx(Hd,6);
- let h='<div class="frm"><div class="f"><span>Host</span>'+ionSel('dpH','Host cation',CS.H,CI)+shSel('dpHi','Host coordination',Hd,hi)+'</div>';
- if(hi<0)return h+'<div class="f"><span>Dopant</span>'+ionSel('dpD','Dopant cation',CS.Dk,CI)+'</div></div><div class="warn">Shannon lists no CN VI radius for '+ion(Hd.el,Hd.v)+' (he lists '+cnList(Hd)+'). Choose one of those for the host.</div>';
+ const Hd=D.ions[CS.H];
+ const hi=CS.Hi!=null?+CS.Hi:pickCN(Hd,6);
  const hx=Hd.sh[hi],c=hx[0];
+ // only dopants Shannon lists at the host's coordination and shape, so every choice gives an answer
+ const DL=CI.filter(d=>d!==Hd&&d.sh.some(x=>x[0]===c&&x[1]===hx[1]));
+ if(!DL.some(d=>IK(d)===CS.Dk)&&DL.length){CS.Dk=IK(DL.reduce((m,d)=>{const r=x=>Math.abs(x.sh.find(y=>y[0]===c&&y[1]===hx[1])[2]-hx[2]);return r(d)<r(m)?d:m}));CS.Di=null}
+ const Dd=D.ions[CS.Dk];
+ let h='<div class="frm"><div class="f"><span>Host</span>'+ionSel('dpH','Host cation',CS.H,CI)+shSel('dpHi','Host coordination',Hd,hi)+'</div>';
+ const hn=CS.Hi==null&&c!==6?'<div class="warn">Shannon lists no CN VI radius for '+ion(Hd.el,Hd.v)+', so the host is at CN '+geo(hx[1])+', the closest he lists. Choose another coordination beside the host to change it.</div>':'';
+ if(!DL.length)return h+'</div>'+hn+'<div class="warn">No other cation has a '+shName(hx).replace(/,.*/,'')+' radius in Shannon\'s table, so there is nothing to compare with. Choose another coordination for the host.</div>';
  const atc=Dd.sh.filter(x=>x[0]===c),same=Dd.sh.map((x,i)=>[x,i]).filter(([x])=>x[0]===c&&x[1]===hx[1]);
  let di=CS.Di!=null&&same.some(([,i])=>i===+CS.Di)?+CS.Di:null;
  if(di==null&&same.length)di=((hx[3]&&same.find(([x])=>x[3]===hx[3]))||same.find(([x])=>/\*/.test(x[4]||''))||same.find(([x])=>x[3]==='HS')||same[0])[1];
- h+='<div class="f"><span>Dopant</span>'+ionSel('dpD','Dopant cation',CS.Dk,CI)+(same.length>1?shSel('dpDi','Dopant radius',Dd,di,x=>x[0]===c&&x[1]===hx[1]):'')+'</div></div>';
+ h+='<div class="f"><span>Dopant</span>'+ionSelG('dpD','Dopant cation',CS.Dk,[[DL.length+' cations Shannon lists at '+shName(hx).replace(/,.*/,''),DL]])+(same.length>1?shSel('dpDi','Dopant radius',Dd,di,x=>x[0]===c&&x[1]===hx[1]):'')+'</div></div>'+hn;
  if(!same.length)return h+'<div class="warn">'+(atc.length?'Shannon\'s only CN '+c+' radius for '+ion(Dd.el,Dd.v)+' is for '+[...new Set(atc.map(x=>'CN '+geo(x[1])+(/^(IV)$/.test(x[1])?' (tetrahedral)':'')))].join(' or ')+', while the host entry is '+shName(hx).replace(/,.*/,'')+(hx[1]==='IV'?' (tetrahedral)':'')+'. Radii for different shapes don\'t compare, so choose another host entry or another dopant.':'Shannon lists no '+shName(hx).replace(/,.*/,'')+' radius for '+ion(Dd.el,Dd.v)+' (he lists '+cnList(Dd)+'). Size mismatch needs both ions at the same coordination, so choose another host coordination or another dopant.')+'</div>';
  const dx=Dd.sh[di],dr=dx[2]-hx[2],pc=100*dr/hx[2],dv=Dd.v-Hd.v,ap=Math.abs(pc);
  const st=ap<15?'Under 15%: by the usual rule of thumb, size alone won\'t stop the substitution.':ap<30?'Between 15 and 30%: by the usual rule of thumb, expect limited substitution.':'Over 30%: the usual rule of thumb expects little substitution, though charge balance and the rest of the structure can overrule it.';
