@@ -50,7 +50,7 @@
 #dopant .tmain .key{margin-top:10px}
 }
 
-/* calculator groups, site editors and the layered-oxide map */
+/* calculator groups and site editors */
 #ctab{display:grid;gap:2px;margin:10px 0 14px}
 .cg{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
 .cg>span{min-width:9.5em;font-size:14px;color:var(--lab)}
@@ -66,10 +66,6 @@ table.ct th,table.ct td{padding:4px 12px;border-bottom:1px solid var(--div)}
 table.ct th{color:var(--lab);font-weight:400}
 table.ct .n{text-align:right;font-variant-numeric:tabular-nums}
 .cmh{font-size:17px;margin:16px 0 0;color:var(--ink)}
-.lyfig{margin:6px 0 10px;max-width:600px}
-.lyfig svg{width:100%;height:auto;font-size:12px;fill:var(--lab)}
-.lyfig svg text{fill:var(--lab)}
-.lyfig figcaption{margin-top:4px}
 </style>
 <style>
 /* VOICE work: an audit for a crystallographer, graphics-desk calm, every number traceable
@@ -334,7 +330,7 @@ header.band h1{max-width:32ch;font-size:clamp(30px,3.6vw,44px)}
 <h2>Calculators that say what they used</h2>
 <p class="lede">Each answer comes with the radii, flags and anion radius behind it. The menus offer only ions that work at that site; where Shannon lists no radius at the usual coordination, the calculator says which one it used instead. The dopant size comparison is under <a href="#dopant">Find a dopant</a>.</p>
 <details class="terms"><summary>Terms used here</summary><p><b>CN</b>, coordination number: how many anions surround the cation. Shannon writes it in Roman numerals (XII is 12) and marks square-planar and pyramidal shapes. <b>Flags</b>: Shannon's note on how he got each radius; starred ones are his most reliable. <b>v.u.</b>, valence units: the share of a cation's charge each bond carries, so a cation's bonds should add up to its charge. <b>R₀ and b</b>: the two constants fitted for each cation–anion pair in the bond valence formula. Older sets fix b at 0.37 Å.</p></details>
-<div id="ctab" aria-label="Calculator"><div class="cg"><span>Structure fields</span><div class="chips"><button aria-pressed="true" data-k="pv">Perovskite factors</button><button aria-pressed="false" data-k="py">Pyrochlore or fluorite</button><button aria-pressed="false" data-k="sp">Spinel</button><button aria-pressed="false" data-k="ly">Layered sodium oxide</button></div></div><div class="cg"><span>Sites and bonds</span><div class="chips"><button aria-pressed="false" data-k="bl">Expected bond length</button><button aria-pressed="false" data-k="ms">Mixed site and doping</button><button aria-pressed="false" data-k="bs">Bond valence sum, one site</button></div></div><div class="cg"><span>Composition</span><div class="chips"><button aria-pressed="false" data-k="cm">Molar mass, capacity and cost</button></div></div></div>
+<div id="ctab" aria-label="Calculator"><div class="cg"><span>Structure fields</span><div class="chips"><button aria-pressed="true" data-k="pv">Perovskite factors</button><button aria-pressed="false" data-k="py">Pyrochlore or fluorite</button><button aria-pressed="false" data-k="sp">Spinel</button></div></div><div class="cg"><span>Sites and bonds</span><div class="chips"><button aria-pressed="false" data-k="bl">Expected bond length</button><button aria-pressed="false" data-k="ms">Mixed site and doping</button><button aria-pressed="false" data-k="bs">Bond valence sum, one site</button></div></div><div class="cg"><span>Composition</span><div class="chips"><button aria-pressed="false" data-k="cm">Molar mass, capacity and cost</button></div></div></div>
 <div id="cpanel"></div>
 </div></section>
 </div>
@@ -841,7 +837,7 @@ const IDEAS=[['An ion page for every cation','The ion panel, with its own addres
 ['Downloads and citation','Versioned CSV and JSON with a DOI for each release, a cite-this box, and sources at every value. Cookie-free visitor counts from day one.']];
 document.getElementById('ideas').innerHTML=IDEAS.map(i=>'<div><h3>'+esc(i[0])+'</h3><p>'+esc(i[1])+'</p></div>').join('');
 
-const REFS=['R. D. Shannon, Acta Cryst. A32 (1976) 751–767, doi:10.1107/S0567739476001551.','F. C. Hawthorne and O. C. Gagné, Acta Cryst. B80 (2024) 326–339, doi:10.1107/S2052520624005080 (CC BY).','O. C. Gagné and F. C. Hawthorne, Acta Cryst. B71 (2015) 562–578; B72 (2016) 602–625; B74 (2018) 63–78 and 79–96; IUCrJ 7 (2020) 581–629. O. C. Gagné, Acta Cryst. B74 (2018) 49–62.','O. C. Gagné, Chem. Sci. 12 (2021) 4599–4622, doi:10.1039/D0SC06028C (Table 1).','I. D. Brown, bvparm2020.cif, International Union of Crystallography (iucr.org/resources/data/datasets/bond-valence-parameters). Copyright I. D. Brown; used and redistributed here without fee for non-profit purposes under his notice, which the repository reproduces with the changes made: one row read as Pm³⁺–I rather than Pm³⁺–Cl, only rows at each anion\'s usual charge kept, and notes reworded. N. E. Brese and M. O\'Keeffe, Acta Cryst. B47 (1991) 192–197.','H. Chen and S. Adams, IUCrJ 4 (2017) 614–625.','I. D. Brown and D. Altermatt, Acta Cryst. B41 (1985) 244–247. Other bond valence parameters in the calculator: as cited in bvparm2020 (hover over a source).','V. M. Goldschmidt, Naturwissenschaften 14 (1926) 477–485.','C. J. Bartel, C. Sutton, B. R. Goldsmith, R. Ouyang, C. B. Musgrave, L. M. Ghiringhelli and M. Scheffler, Sci. Adv. 5 (2019) eaav0693, doi:10.1126/sciadv.aav0693.','Supporting information of the five Gagné and Gagné and Hawthorne papers: raw bond lengths per polyhedron (journals.iucr.org).','Eir 2.0.51, Data folder (github.com/SuperBladesman/Eir, doi:10.5281/zenodo.24755882); Eir 2.0.50 for the before; mendeleev 1.4.0; pymatgen 2026.10.24; pyrolite 0.3.9; github.com/prtkm/ionic-radii.','Colour: F. Crameri, Scientific colour maps, Zenodo (2018), doi:10.5281/zenodo.1243862; Geosci. Model Dev. 11 (2018) 2541–2562; F. Crameri, G. E. Shephard and P. J. Heron, Nat. Commun. 11 (2020) 5444. Vik and batlow, v8.0.','U.S. Geological Survey, Mineral Commodity Summaries 2026, doi:10.3133/mcs2026; data release, doi:10.5066/P1WKQ63T (public domain). Prices and world production behind the cost and supply flags.','Regulation (EC) No 1272/2008 (CLP), Annex VI, Table 3, as amended to its 23rd adaptation to technical progress; entries found with ECHA\'s unofficial table of Annex VI (ATP23).','IARC Monographs on the Identification of Carcinogenic Hazards to Humans, list of classifications, monographs.iarc.who.int (read 7 December 2026).','Directive 2011/65/EU (RoHS), Annex II as amended by Commission Delegated Directive (EU) 2015/863, and Annex III.','F. G. Kondev, M. Wang, W. J. Huang, S. Naimi and G. Audi, Chin. Phys. C 45 (2021) 030001 (NUBASE2020), and W. M. Haynes (ed.), CRC Handbook of Chemistry and Physics, 95th edn (CRC Press, 2014), both as given in the mendeleev Python package.','G. Mudd et al., UK 2024 Criticality Assessment, British Geological Survey Open Report OR/24/047 (2024).','Regulation (EU) 2024/1252 (Critical Raw Materials Act), Annex II.','C. Zhao, Q. Wang, Z. Yao et al., Science 370 (2020) 708–711, doi:10.1126/science.aay9972. The cationic potential and the P2/O3 dividing line.','M. A. Subramanian, G. Aravamudan and G. V. Subba Rao, Prog. Solid State Chem. 15 (1983) 55–143. Oxide pyrochlores, a review: the rA/rB window.','H. St. C. O\'Neill and A. Navrotsky, Am. Mineral. 68 (1983) 181–194. Simple spinels: bond lengths from a and u.','Y. Zhang, Y. J. Zhou, J. P. Lin, G. L. Chen and P. K. Liaw, Adv. Eng. Mater. 10 (2008) 534–538. The size mismatch δ.','Standard atomic weights as given in the mendeleev Python package; Faraday constant from CODATA 2018.'];
+const REFS=['R. D. Shannon, Acta Cryst. A32 (1976) 751–767, doi:10.1107/S0567739476001551.','F. C. Hawthorne and O. C. Gagné, Acta Cryst. B80 (2024) 326–339, doi:10.1107/S2052520624005080 (CC BY).','O. C. Gagné and F. C. Hawthorne, Acta Cryst. B71 (2015) 562–578; B72 (2016) 602–625; B74 (2018) 63–78 and 79–96; IUCrJ 7 (2020) 581–629. O. C. Gagné, Acta Cryst. B74 (2018) 49–62.','O. C. Gagné, Chem. Sci. 12 (2021) 4599–4622, doi:10.1039/D0SC06028C (Table 1).','I. D. Brown, bvparm2020.cif, International Union of Crystallography (iucr.org/resources/data/datasets/bond-valence-parameters). Copyright I. D. Brown; used and redistributed here without fee for non-profit purposes under his notice, which the repository reproduces with the changes made: one row read as Pm³⁺–I rather than Pm³⁺–Cl, only rows at each anion\'s usual charge kept, and notes reworded. N. E. Brese and M. O\'Keeffe, Acta Cryst. B47 (1991) 192–197.','H. Chen and S. Adams, IUCrJ 4 (2017) 614–625.','I. D. Brown and D. Altermatt, Acta Cryst. B41 (1985) 244–247. Other bond valence parameters in the calculator: as cited in bvparm2020 (hover over a source).','V. M. Goldschmidt, Naturwissenschaften 14 (1926) 477–485.','C. J. Bartel, C. Sutton, B. R. Goldsmith, R. Ouyang, C. B. Musgrave, L. M. Ghiringhelli and M. Scheffler, Sci. Adv. 5 (2019) eaav0693, doi:10.1126/sciadv.aav0693.','Supporting information of the five Gagné and Gagné and Hawthorne papers: raw bond lengths per polyhedron (journals.iucr.org).','Eir 2.0.51, Data folder (github.com/SuperBladesman/Eir, doi:10.5281/zenodo.24755882); Eir 2.0.50 for the before; mendeleev 1.4.0; pymatgen 2026.10.24; pyrolite 0.3.9; github.com/prtkm/ionic-radii.','Colour: F. Crameri, Scientific colour maps, Zenodo (2018), doi:10.5281/zenodo.1243862; Geosci. Model Dev. 11 (2018) 2541–2562; F. Crameri, G. E. Shephard and P. J. Heron, Nat. Commun. 11 (2020) 5444. Vik and batlow, v8.0.','U.S. Geological Survey, Mineral Commodity Summaries 2026, doi:10.3133/mcs2026; data release, doi:10.5066/P1WKQ63T (public domain). Prices and world production behind the cost and supply flags.','Regulation (EC) No 1272/2008 (CLP), Annex VI, Table 3, as amended to its 23rd adaptation to technical progress; entries found with ECHA\'s unofficial table of Annex VI (ATP23).','IARC Monographs on the Identification of Carcinogenic Hazards to Humans, list of classifications, monographs.iarc.who.int (read 7 December 2026).','Directive 2011/65/EU (RoHS), Annex II as amended by Commission Delegated Directive (EU) 2015/863, and Annex III.','F. G. Kondev, M. Wang, W. J. Huang, S. Naimi and G. Audi, Chin. Phys. C 45 (2021) 030001 (NUBASE2020), and W. M. Haynes (ed.), CRC Handbook of Chemistry and Physics, 95th edn (CRC Press, 2014), both as given in the mendeleev Python package.','G. Mudd et al., UK 2024 Criticality Assessment, British Geological Survey Open Report OR/24/047 (2024).','Regulation (EU) 2024/1252 (Critical Raw Materials Act), Annex II.','M. A. Subramanian, G. Aravamudan and G. V. Subba Rao, Prog. Solid State Chem. 15 (1983) 55–143. Oxide pyrochlores, a review: the rA/rB window.','H. St. C. O\'Neill and A. Navrotsky, Am. Mineral. 68 (1983) 181–194. Simple spinels: bond lengths from a and u.','Y. Zhang, Y. J. Zhou, J. P. Lin, G. L. Chen and P. K. Liaw, Adv. Eng. Mater. 10 (2008) 534–538. The size mismatch δ.','Standard atomic weights as given in the mendeleev Python package; Faraday constant from CODATA 2018.'];
 document.getElementById('refs').innerHTML=REFS.map(r=>'<li>'+esc(r)+'</li>').join('');
 
 drawCtl();drawTable();drawIon();
@@ -994,7 +990,6 @@ Object.assign(CS,{
  ms:{cn:'6',rows:[['Ni2','1/3'],['Mn4','2/3']],dop:'Mg2',rep:'0',xmax:'0.1'},
  py:{A:[['Gd3','1']],B:[['Ti4','1']]},
  sp:{A:'Mg2',B:'Al3',inv:'0',ox:'1.38',a:'',u:''},
- ly:{x:'2/3',rows:[['Ni2','1/3'],['Mn4','2/3']]},
  cm:{f:['Na2/3Ni1/3Mn2/3O2','LiFePO4'],n:['2/3','1']}
 });
 const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'];
@@ -1136,46 +1131,6 @@ function spHTML(){const S=CS.sp,LA=CI.filter(d=>hasCN(d,4)),LB=CI.filter(d=>hasC
   +'<p class="small">Sums of Shannon\'s radii only approximate spinel bond lengths; O\'Neill and Navrotsky fitted their own spinel radii for that reason, so expect the predicted a to be off by a few hundredths of an ångström.</p></div>';
  return h}
 
-// ----- layered sodium oxide: P2 or O3 by the cationic potential -----
-// Zhao et al., Science 370 (2020) 708: Φcation = Φ_TM Φ_Na / Φ_O, ionic potentials n/R with R in nm (Shannon, CN VI);
-// Φ_TM = Σ wᵢnᵢ/Rᵢ, Φ_Na = x/R_Na, Φ_O = 2×2/R_O. Their dividing line in Fig. 1B: Φ_Na = 0.4065 Φcation + 1.572.
-const LYREF=[['NaFeO₂',1,[['Fe3',1]],'O3'],['NaCrO₂',1,[['Cr3',1]],'O3'],['NaCoO₂',1,[['Co3',1]],'O3'],['NaNi₁/₂Mn₁/₂O₂',1,[['Ni2',.5],['Mn4',.5]],'O3'],
- ['Na₂/₃Ni₁/₃Mn₂/₃O₂',2/3,[['Ni2',1/3],['Mn4',2/3]],'P2'],['Na₂/₃MnO₂',2/3,[['Mn3',2/3],['Mn4',1/3]],'P2'],['Na₀.₇CoO₂',.7,[['Co3',.7],['Co4',.3]],'P2'],
- ['Na₂/₃Ni₁/₃Ti₂/₃O₂',2/3,[['Ni2',1/3],['Ti4',2/3]],'P2'],['Na₂/₃Mg₁/₃Ti₂/₃O₂',2/3,[['Mg2',1/3],['Ti4',2/3]],'O3']];
-const RNA=()=>shPick(D.ions.Na1,6)[2],PHIO=2*2/0.140;
-const lyPhi=(x,parts)=>{const tm=parts.reduce((s,p)=>s+p.w*p.d.v/(p.x[2]/10),0),na=x/(RNA()/10),c=tm*na/PHIO;return {tm,na,c,line:0.4065*c+1.572}};
-function lyHTML(){const S=CS.ly,L=CI.filter(d=>hasCN(d,6));
- let h='<div class="frm"><div class="f"><span>Na content x</span>'+txtP('ly.x','Sodium content x in NaxTMO2',S.x,'5.5em','e.g. 2/3')+'</div><div class="f"><span>TM layer, CN VI</span>'+rowsUI('ly.rows','Transition metal layer',L)+'</div></div>';
- const x=amt(S.x),st=site(S.rows,6);
- if(st.bad.length)h+=W(st.bad.join('; ')+'.');
- if(!(x>0&&x<=1.2))return h+W('Give the sodium content x in Na<sub>x</sub>TMO₂, such as 0.67 or 2/3.');
- if(!st.tot)return h+W('Give the transition metal layer at least one ion with an amount above zero.');
- const ch=st.parts.reduce((s,p)=>s+p.w*p.d.v,0),msg=[];
- if(Math.abs(st.tot-1)>0.005)msg.push('The transition metal layer adds up to '+(+st.tot.toFixed(4))+', not 1; the amounts are used as given, as the cationic potential counts them per formula unit.');
- if(Math.abs(ch-(4-x))>0.005)msg.push('Charges: the layer carries '+(+ch.toFixed(3))+'+ but Na'+'<sub>'+(+x.toFixed(3))+'</sub> needs '+(+(4-x).toFixed(3))+'+ to balance O₂. Check the oxidation states.');
- const r=lyPhi(x,st.parts),mg=r.na-r.line,near=Math.abs(mg)<0.1;
- const verdict=mg>0?'O3':'P2';
- h+=(msg.length?W(msg.join(' ')):'')+'<div class="out">'+fig(verdict,'predicted stacking','Φ<sub>Na</sub> is '+Math.abs(mg).toFixed(2)+' '+(mg>0?'above':'below')+' the dividing line Zhao and co-workers drew, on the '+verdict+' side.'+(near?' That is close to the line, though Na₂/₃Ni₁/₃Ti₂/₃O₂ (P2) and Na₂/₃Mg₁/₃Ti₂/₃O₂ (O3), which they placed either side of it, sit within 0.04 of it.':''))
-  +fig('Φ<sub>cation</sub> = '+r.c.toFixed(2),'cationic potential','Φ<sub>TM</sub> Φ<sub>Na</sub> / Φ<sub>O</sub> = '+r.tm.toFixed(2)+' × '+r.na.toFixed(2)+' / '+PHIO.toFixed(2)+'.')
-  +fig('Φ<sub>Na</sub> = '+r.na.toFixed(2),'sodium ionic potential','x / R<sub>Na</sub>, with R<sub>Na</sub> = '+(RNA()/10).toFixed(3)+' nm. The line is at '+r.line.toFixed(2)+' for this Φ<sub>cation</sub>.')+'</div>';
- // the map: reference compositions computed the same way, and this one
- const pts=LYREF.map(([n,xx,rows,t])=>{const s=site(rows.map(([k,w])=>[k,String(w)]),6),q=lyPhi(xx,s.parts);return {n,t,c:q.c,na:q.na}});
- const all=[...pts,{c:r.c,na:r.na}],x0=Math.min(8,...all.map(p=>p.c))-0.5,x1=Math.max(22,...all.map(p=>p.c))+0.5,y0=Math.min(5,...all.map(p=>p.na))-0.3,y1=Math.max(10.5,...all.map(p=>p.na))+0.3;
- const Wd=560,Ht=320,ml=48,mr=14,mt=12,mb=40,X=v=>ml+(v-x0)/(x1-x0)*(Wd-ml-mr),Y=v=>mt+(1-(v-y0)/(y1-y0))*(Ht-mt-mb);
- let g='<line x1="'+X(x0)+'" y1="'+Y(0.4065*x0+1.572)+'" x2="'+X(x1)+'" y2="'+Y(0.4065*x1+1.572)+'" stroke="var(--lab)" stroke-dasharray="5 4"/>';
- for(let v=Math.ceil(x0/2)*2;v<=x1;v+=2)g+='<text x="'+X(v)+'" y="'+(Ht-mb+16)+'" text-anchor="middle">'+v+'</text>';
- for(let v=Math.ceil(y0);v<=y1;v+=1)g+='<text x="'+(ml-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>';
- g+=pts.map(p=>'<circle cx="'+X(p.c)+'" cy="'+Y(p.na)+'" r="5" fill="'+(p.t==='O3'?'var(--acc)':'var(--quiet)')+'"><title>'+p.n+', '+p.t+'</title></circle>').join('');
- g+='<path d="M'+X(r.c)+' '+(Y(r.na)-9)+'l8 9-8 9-8-9z" fill="var(--ink)" stroke="var(--bg)"><title>This composition</title></path>';
- g+='<text x="'+(ml+(Wd-ml-mr)/2)+'" y="'+(Ht-6)+'" text-anchor="middle">Φcation</text><text x="12" y="'+(mt+(Ht-mt-mb)/2)+'" transform="rotate(-90 12 '+(mt+(Ht-mt-mb)/2)+')" text-anchor="middle">ΦNa</text>';
- g+='<text x="'+(ml+8)+'" y="'+(mt+14)+'" fill="var(--acc)">O3 side</text><text x="'+(X(x1)-4)+'" y="'+(Ht-mb-8)+'" text-anchor="end" fill="var(--quiet)">P2 side</text>';
- h+='<figure class="lyfig"><svg viewBox="0 0 '+Wd+' '+Ht+'" role="img" aria-label="Sodium ionic potential against cationic potential, with the dividing line, nine reference compositions and this one">'+g+'</svg>'
-  +'<figcaption class="small">Diamond: this composition. Orange dots are known O3 phases, blue P2: '+pts.map(p=>p.n+' ('+p.t+')').join(', ')+', computed the same way; hover for names. Dashed: Zhao and co-workers\' dividing line.</figcaption></figure>';
- h+='<div class="used"><h3>What it used</h3><ul>'+usedList('TM',st.parts)+'<li><b>Na</b> Na⁺ at CN VI, '+R3(RNA())+' Å; <b>O</b> O²⁻ at 1.40 Å. Radii in nm, as Zhao and co-workers used them.</li>'
-  +'<li>Φ<sub>TM</sub> = Σ wᵢnᵢ/Rᵢ over the transition metal layer, Φ<sub>Na</sub> = x/R<sub>Na</sub>, Φ<sub>O</sub> = 2 × 2/R<sub>O</sub>, Φ<sub>cation</sub> = Φ<sub>TM</sub>Φ<sub>Na</sub>/Φ<sub>O</sub>, and their dividing line Φ<sub>Na</sub> = 0.4065 Φ<sub>cation</sub> + 1.572 (Zhao and co-workers, <i>Science</i> 370, 708, 2020, Fig. 1B).</li></ul>'
-  +'<p class="small">It separates P2 from O3 only: P3, O\'3 and mixed phases, which synthesis temperature and quenching often decide, are outside it.</p></div>';
- return h}
-
 // ----- composition: molar mass, theoretical capacity, element cost -----
 const SUBD='₀₁₂₃₄₅₆₇₈₉';
 function parseF(s){s=String(s||'').replace(/[₀-₉]/g,c=>String(SUBD.indexOf(c))).replace(/\s+/g,'');const out={};let err=null,i=0;
@@ -1221,7 +1176,7 @@ function cmHTML(){const S=CS.cm;
 
 function drawCalc(){if(CS.tab==='dp')CS.tab='pv';
  document.querySelectorAll('#ctab button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===CS.tab)));
- cpanel.innerHTML=({pv:pvHTML,bs:bsHTML,bl:blHTML,ms:msHTML,py:pyHTML,sp:spHTML,ly:lyHTML,cm:cmHTML}[CS.tab]||pvHTML)();dpanel.innerHTML=dpHTML()}
+ cpanel.innerHTML=({pv:pvHTML,bs:bsHTML,bl:blHTML,ms:msHTML,py:pyHTML,sp:spHTML,cm:cmHTML}[CS.tab]||pvHTML)();dpanel.innerHTML=dpHTML()}
 document.getElementById('ctab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;CS.tab=b.dataset.k;drawCalc()});
 function calcChange(e){const t=e.target,v=t.value;
  if(t.dataset.p){setP(t.dataset.p,v);const p=t.dataset.p;drawCalc();document.querySelector('#cpanel [data-p="'+p+'"]')?.focus();return}
